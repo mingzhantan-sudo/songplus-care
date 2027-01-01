@@ -957,11 +957,11 @@ function viewSettings() {
 
   '<div class="sec"><h2>关于</h2></div>' +
   '<div class="card set-card">' +
-    '<div class="bk-note">本工具为宋PLUS DM-i 车主自制，与比亚迪官方无关。默认保养周期依据随车《保养服务手册》中的「保养周期表」整理，仅作提醒参考；不同年款或官方 App 显示可能有差异，请以随车手册、比亚迪官方 App 和 4S 店建议为准。</div>' +
-    '<div class="bk-note" style="margin-top:8px">适用于宋PLUS DM-i 车型。所有记录和截图只保存在本机，不联网、不上传，欢迎车友群内自行分享。</div>' +
+    '<div class="bk-note">宋PLUS 养车记是给 <b>2021 款宋PLUS DM-i</b> 车主自用的本地养车工具：记录每次保养和维修，并按时间、总里程、HEV 里程（先到为准）提醒下次该做哪些保养项目。默认的 9 项保养周期依据该车型随车《保养服务手册》中的「保养周期表」整理，仅作提醒参考；请以随车手册、比亚迪官方 App 和 4S 店建议为准。</div>' +
+    '<div class="bk-note" style="margin-top:8px"><b>仅适配 2021 款宋PLUS DM-i</b>，其他年款或其他车型不保证适用，请自行核对并修改周期规则。本工具为车主自制，与比亚迪官方无关。所有记录和截图只保存在本机，不联网、不上传，欢迎车友群内自行分享。</div>' +
     '<div class="bk-note" style="margin-top:8px">记录页的「从精诚档案截图识别导入」使用内置离线 OCR（Tesseract，中文+英文语言包），识别结果会先列出来供你核对修改，再写入记录。</div>' +
     '<div class="bk-note" style="margin-top:8px">在设置等页面按系统返回键（或从屏幕边缘右划）会先回到首页，再返回一次即彻底退出应用，不保留后台运行。</div>' +
-    '<div class="bk-last">宋PLUS 养车记 v1.5 · 本地离线运行</div>' +
+    '<div class="bk-last">宋PLUS 养车记 v1.6 · 本地离线运行</div>' +
   '</div>';
 }
 
@@ -1096,8 +1096,8 @@ function openCarSheet() {
 }
 
 function openOnboarding() {
-  var ov = openSheet(sheetHead('欢迎使用宋PLUS 养车记', '宋PLUS DM-i 车主专用 · 数据只存本机', true) +
-    '<div class="ob-intro">按随车《保养服务手册》的周期表，填好提车日期和当前里程，就会自动算好首保和每次常规保养的倒计时；之后每次保养照着清单记一笔就行。所有数据只保存在这台手机，不联网、不上传。</div>' +
+  var ov = openSheet(sheetHead('欢迎使用宋PLUS 养车记', '仅适配 2021 款宋PLUS DM-i · 数据只存本机', true) +
+    '<div class="ob-intro">记保养、记维修、算下次该保养什么：填好提车日期和当前里程，就会按 2021 款宋PLUS DM-i 随车《保养服务手册》的周期表算好首保和每次常规保养的倒计时；之后每次保养照着清单记一笔就行。本应用仅适配 2021 款宋PLUS DM-i，其他年款或车型请自行核对并修改周期规则。所有数据只保存在这台手机，不联网、不上传。</div>' +
     '<form id="obForm" autocomplete="off">' +
       '<div class="field"><label for="ob-date">提车日期</label><input id="ob-date" type="date" max="' + todayStr() + '" value="' + esc(S.profile.purchaseDate || '') + '"></div>' +
       '<div class="grid2">' +

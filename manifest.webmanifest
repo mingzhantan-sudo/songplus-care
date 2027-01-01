@@ -1,7 +1,7 @@
 {
   "name": "宋PLUS 养车记",
   "short_name": "养车记",
-  "description": "宋PLUS DM-i 保养记录与下次保养清单，数据只保存在本机。",
+  "description": "仅适配 2021 款宋PLUS DM-i 的本地养车工具：保养/维修记录与下次保养提醒，数据只保存在本机。",
   "lang": "zh-CN",
   "start_url": "./index.html",
   "scope": "./",
