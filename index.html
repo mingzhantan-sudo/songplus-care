@@ -961,7 +961,7 @@ function viewSettings() {
     '<div class="bk-note" style="margin-top:8px"><b>仅适配 2021 款宋PLUS DM-i</b>，其他年款或其他车型不保证适用，请自行核对并修改周期规则。本工具为车主自制，与比亚迪官方无关。所有记录和截图只保存在本机，不联网、不上传，欢迎车友群内自行分享。</div>' +
     '<div class="bk-note" style="margin-top:8px">记录页的「截图 / 售后单照片识别导入」使用内置离线 OCR（Tesseract，中文+英文语言包），支持比亚迪 App 精诚养护档案截图（列表长图 / 记录详情 / 结算单详情）和手机拍摄或扫描的纸质「售后结算单」照片；识别结果会先列出来供你核对修改，再写入记录。</div>' +
     '<div class="bk-note" style="margin-top:8px">在设置等页面按系统返回键（或从屏幕边缘右划）会先回到首页，再返回一次即彻底退出应用，不保留后台运行。</div>' +
-    '<div class="bk-last">宋PLUS 养车记 v1.9 · 本地离线运行</div>' +
+    '<div class="bk-last">宋PLUS 养车记 v1.10 · 本地离线运行</div>' +
   '</div>';
 }
 
@@ -2155,6 +2155,7 @@ function startOcrImportSheet(files) {
     });
     $('#ocr-cancel', ov).onclick = function () { closeSheet(ov); };
     $('#ocr-ok', ov).onclick = function () {
+      if (sheetStack.indexOf(ov) < 0) return; // 已导入并关闭弹层时，忽略关闭动画期间的重复点击（避免快速连点导入两条一样的记录）
       var picked = [];
       for (var i = 0; i < rows.length; i++) {
         var r = rows[i]; if (!r.checked) continue;
