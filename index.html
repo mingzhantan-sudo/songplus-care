@@ -65,6 +65,8 @@ h2{margin:0}
 .hero-big{font-size:38px;font-weight:800;line-height:1.15;margin-top:4px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .hero-overdue .hero-big{color:#fecaca}
 .hero-soon .hero-big{color:#fde68a}
+.hero-missed .hero-big{font-size:26px;line-height:1.3;font-weight:800}
+.hero-missed .hero-pill{color:#e2e8f0;background:rgba(255,255,255,.16)}
 .hero-sub{font-size:13px;color:rgba(255,255,255,.80);margin-top:7px;line-height:1.55}
 .hero-extra{font-size:12.5px;color:rgba(255,255,255,.68);margin-top:3px}
 .hero-actions{display:flex;gap:10px;margin-top:18px}
@@ -109,12 +111,14 @@ h2{margin:0}
 .rem-overdue{color:var(--red)}
 .rem-soon{color:var(--amber)}
 .rem-ok{color:var(--green)}
+.rem-missedFirst{color:#5b6673}
 .chev{color:#c3cfda;flex:none;display:grid;place-items:center;align-self:center}
 .chev svg{width:18px;height:18px}
 .pill{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;line-height:1.5;flex:none}
 .pill-red{background:var(--red-bg);color:var(--red)}
 .pill-amber{background:var(--amber-bg);color:var(--amber)}
 .pill-green{background:var(--green-bg);color:var(--green)}
+.pill-gray{background:#e5e9ee;color:#5b6673}
 
 /* ---------- plan top ---------- */
 .plan-top{border-radius:22px;padding:18px;margin-top:6px;border:1px solid rgba(14,116,144,.10);box-shadow:var(--shadow);
@@ -307,8 +311,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0
 .sec-link.sm{font-size:12.5px}
 .gar-item{display:flex;align-items:center;gap:10px;padding:12px;border:1.5px solid var(--line);border-radius:16px;background:#fff;margin-bottom:10px;cursor:pointer}
 .gar-item.on{border-color:var(--brand);background:var(--brand-soft)}
-.gar-ico{width:84px;height:46px;border-radius:10px;background:#f3f6f9;display:grid;place-items:center;flex:none;overflow:hidden}
-.gar-ico img{width:100%;height:100%;object-fit:contain;display:block}
+.gar-ico{width:88px;height:48px;display:grid;place-items:center;flex:none;background:transparent;overflow:visible}
+.gar-ico img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 2px 3px rgba(15,40,60,.16))}
 .gar-ico.ph{color:var(--brand-d);width:40px;height:40px;border-radius:12px;background:var(--brand-soft)}
 .gar-main{flex:1;min-width:0}
 .gar-name{font-size:15px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -747,41 +751,64 @@ function greet() {
 function computeDue() {
   var today = todayStr();
   var p = S.profile, st = S.settings;
+  var maintRecs = S.records.filter(function (r) { return r.type !== 'repair'; });
   return S.rules.map(function (r) {
     var last = null;
-    for (var i = 0; i < S.records.length; i++) {
-      var rec = S.records[i];
-      if (rec.type !== 'repair' && rec.items && rec.items.indexOf(r.id) >= 0) {
+    for (var i = 0; i < maintRecs.length; i++) {
+      var rec = maintRecs[i];
+      if (rec.items && rec.items.indexOf(r.id) >= 0) {
         if (!last || rec.date > last.date || (rec.date === last.date && (rec.createdAt || 0) > (last.createdAt || 0))) last = rec;
       }
     }
     var metricVal = r.metric === 'hev' ? (Number(p.hevKm) || 0) : (Number(p.totalKm) || 0);
-    var dueDate, dueKm, isFirst;
+    // 已购车一段时间、但本机还没有任何保养记录：说明首保大概率已在 4S 店做过，只是没记进来。
+    // 这时首保项不再按「提车日期 + 首保时间」显示「已超 N 天」，而是提示：首保期已过，请补记第一次保养，之后按常规间隔算。
+    // （新买的车、还没到首保期时，仍按提车日期 + 首保时间/里程正常倒计时；有记录后一律以最新一条记录起算。）
+    var firstDueDate = addMonths(p.purchaseDate || today, r.firstM);
+    var firstRemDays = daysBetween(today, firstDueDate);
+    var firstRemKm = r.firstKm - metricVal;
+    // 仅当整台车还没有任何保养记录、且已过首保期时，才标为「待补记首保」；
+    // 已有记录但该项从没勾过 → 仍按首次周期算（该项可能确实还没做过）
+    var skippedFirst = !last && maintRecs.length === 0 && (firstRemDays < 0 || firstRemKm < 0);
+    var dueDate, dueKm, isFirst, state;
     if (last) {
       isFirst = false;
       dueDate = addMonths(last.date, r.m);
       dueKm = (r.metric === 'hev' ? (Number(last.hevKm) || 0) : (Number(last.totalKm) || 0)) + r.km;
+      state = 'normal';
+    } else if (skippedFirst) {
+      isFirst = true;
+      dueDate = firstDueDate;
+      dueKm = r.firstKm;
+      state = 'firstMissed';
     } else {
       isFirst = true;
-      dueDate = addMonths(p.purchaseDate || today, r.firstM);
+      dueDate = firstDueDate;
       dueKm = r.firstKm;
+      state = 'first';
     }
     var remDays = daysBetween(today, dueDate);
     var remKm = dueKm - metricVal;
-    var overdue = remDays < 0 || remKm < 0;
-    var kmLimit = r.metric === 'hev' ? st.remindHevKm : st.remindKm;
-    var soon = !overdue && (remDays <= st.remindDays || remKm <= kmLimit);
+    var overdue, soon;
+    if (state === 'firstMissed') {
+      // 首保期已过且无记录：项标记为「待补记首保」，不算到期也不会被建议「该做保养」
+      overdue = false; soon = false;
+    } else {
+      overdue = remDays < 0 || remKm < 0;
+      var kmLimit = r.metric === 'hev' ? st.remindHevKm : st.remindKm;
+      soon = !overdue && (remDays <= st.remindDays || remKm <= kmLimit);
+    }
     return {
       id: r.id, name: r.name, short: r.short, cat: r.cat, metric: r.metric, note: r.note,
       firstM: r.firstM, firstKm: r.firstKm, m: r.m, km: r.km,
-      last: last, metricVal: metricVal, first: isFirst,
+      last: last, metricVal: metricVal, first: isFirst, state: state,
       dueDate: dueDate, dueKm: dueKm, remDays: remDays, remKm: remKm,
-      status: overdue ? 'overdue' : (soon ? 'soon' : 'ok')
+      status: state === 'firstMissed' ? 'missedFirst' : (overdue ? 'overdue' : (soon ? 'soon' : 'ok'))
     };
   });
 }
 function sortDue(list) {
-  var rank = { overdue: 0, soon: 1, ok: 2 };
+  var rank = { overdue: 0, soon: 1, ok: 2, missedFirst: 3 };
   return list.slice().sort(function (a, b) {
     return (rank[a.status] - rank[b.status]) || (a.remDays - b.remDays) || (a.remKm - b.remKm);
   });
@@ -790,6 +817,7 @@ function dueList() { return sortDue(computeDue()); }
 function dueMap() { var m = {}; computeDue().forEach(function (d) { m[d.id] = d; }); return m; }
 
 function remText(d) {
+  if (d.state === 'firstMissed') return '首保期已过 · 补记一次首保后按常规周期算';
   var parts = [];
   if (d.remDays < 0) parts.push('已超 ' + (-d.remDays) + ' 天');
   else if (d.remDays === 0) parts.push('今天到期');
@@ -799,10 +827,11 @@ function remText(d) {
   else parts.push('里程还剩 ' + fmtKm(d.remKm) + ' km');
   return parts.join(' · ');
 }
-function pillClass(st) { return st === 'overdue' ? 'pill-red' : (st === 'soon' ? 'pill-amber' : 'pill-green'); }
+function pillClass(st) { return st === 'overdue' ? 'pill-red' : (st === 'soon' ? 'pill-amber' : (st === 'missedFirst' ? 'pill-gray' : 'pill-green')); }
 function pillText(d, plain) {
   if (d.status === 'overdue') return '已到期';
   if (d.status === 'soon') return '快到期';
+  if (d.status === 'missedFirst') return '待补记首保';
   return plain ? '正常' : ('还剩 ' + d.remDays + ' 天');
 }
 function stats() {
@@ -994,6 +1023,33 @@ function confirmSheet(o) {
 /* ------------------------------ 视图：首页 ------------------------------ */
 function heroHTML(d) {
   var mL = metricLabel(d.metric);
+  var due = dueList();
+  var od = due.filter(function (x) { return x.status === 'overdue'; }).length;
+  var sd = due.filter(function (x) { return x.status === 'soon'; }).length;
+  var missed = due.filter(function (x) { return x.state === 'firstMissed'; });
+
+  // 还没记过任何保养、且首保期已过：显示「补记首保」引导，而不是把首保期当作「已超 N 天」的到期项
+  if (d && d.state === 'firstMissed') {
+    var hint = '这台车还没有保养记录。首保一般在购车后 ' + d.firstM + ' 个月或 ' + fmtKm(d.firstKm) + ' km（' + mL + '）内完成，过了首保期的项目不再按首保提醒。';
+    var acts = '';
+    if (od) {
+      var top = due.filter(function (x) { return x.status === 'overdue'; })[0];
+      acts = '<div class="hero-sub" style="margin-top:8px">另有 ' + od + ' 项已到下次保养周期' + (top ? '，最近的是「' + esc(top.name) + '」' : '') + '</div>';
+    }
+    return '<section class="hero hero-missed">' +
+      '<div class="hero-top"><span class="hero-label">保养记录</span><span class="hero-pill">待补记首保</span></div>' +
+      '<div class="hero-name">先补记一次首保</div>' +
+      '<div class="hero-big">按第一次保养起算</div>' +
+      '<div class="hero-sub">' + esc(hint) + '</div>' +
+      acts +
+      '<div class="hero-extra">补记后，各项目会以那一次保养的日期和里程为起点，按常规周期计算下次到期。</div>' +
+      '<div class="hero-actions">' +
+        '<button class="hero-btn-main" data-act="recordFromPlan">补记首保</button>' +
+        '<button class="hero-btn-ghost" data-act="goPlan">看完整清单</button>' +
+      '</div>' +
+    '</section>';
+  }
+
   var big;
   if (d.remDays < 0) big = '已超 ' + (-d.remDays) + ' 天';
   else if (d.remKm < 0) big = '已超 ' + fmtKm(-d.remKm) + ' km';
@@ -1006,9 +1062,6 @@ function heroHTML(d) {
     : (d.remKm === 0 ? mL + '到期 ' + fmtKm(d.dueKm) + ' km，已到里程' : mL + '到期 ' + fmtKm(d.dueKm) + ' km，还差 ' + fmtKm(d.remKm) + ' km');
   var stLabel = d.status === 'overdue' ? '已到期' : (d.status === 'soon' ? '即将到期' : '状态良好');
 
-  var due = dueList();
-  var od = due.filter(function (x) { return x.status === 'overdue'; }).length;
-  var sd = due.filter(function (x) { return x.status === 'soon'; }).length;
   var extra = '';
   if (d.status === 'overdue') {
     var e1 = od - 1 > 0 ? '另有 ' + (od - 1) + ' 项已到期' : '';
@@ -1038,7 +1091,7 @@ function miniRowHTML(d) {
     '<span class="ico ' + (d.cat === '发动机' ? 'ico-eng' : 'ico-car') + '">' + esc(d.short) + '</span>' +
     '<span class="lrow-main">' +
       '<span class="lrow-top"><span class="lrow-t">' + esc(d.name) + '</span><span class="pill ' + pillClass(d.status) + '">' + pillText(d) + '</span></span>' +
-      '<span class="lrow-s">下次 ' + d.dueDate + ' · ' + mL + ' ' + fmtKm(d.dueKm) + ' km</span>' +
+      '<span class="lrow-s">' + (d.state === 'firstMissed' ? '首保期已过 · 待补记' : '下次 ' + d.dueDate + ' · ' + mL + ' ' + fmtKm(d.dueKm) + ' km') + '</span>' +
     '</span>' +
     '<span class="chev">' + ICON.chev + '</span>' +
   '</button>';
@@ -1145,9 +1198,12 @@ function planRowHTML(d, compact) {
     '<span class="lrow-main">' +
       '<span class="lrow-top"><span class="lrow-t">' + esc(d.name) + '</span><span class="pill ' + pillClass(d.status) + '">' + pillText(d, true) + '</span></span>' +
       (compact ? '' : '<span class="lrow-s">每 ' + d.m + ' 个月 或 ' + mL + ' ' + fmtKm(d.km) + ' km</span>') +
-      '<span class="lrow-s2">下次 ' + d.dueDate + ' · ' + mL + ' ' + fmtKm(d.dueKm) + ' km</span>' +
-      '<span class="lrow-rem rem-' + d.status + '">' + remText(d) + '</span>' +
-      (compact ? '' : '<span class="lrow-last">' + (d.last ? '上次保养 ' + d.last.date : '还没做过，按首次周期计算') + '</span>') +
+      (d.state === 'firstMissed'
+        ? '<span class="lrow-s2">首保 ' + d.firstM + ' 个月 / ' + mL + ' ' + fmtKm(d.firstKm) + ' km（已过）</span>' +
+          '<span class="lrow-rem rem-missedFirst">补记一次首保后按常规周期算</span>'
+        : '<span class="lrow-s2">下次 ' + d.dueDate + ' · ' + mL + ' ' + fmtKm(d.dueKm) + ' km</span>' +
+          '<span class="lrow-rem rem-' + d.status + '">' + remText(d) + '</span>') +
+      (compact ? '' : '<span class="lrow-last">' + (d.last ? '上次保养 ' + d.last.date : (d.state === 'firstMissed' ? '' : '还没做过，按首次周期计算')) + '</span>') +
     '</span>' +
     '<span class="chev">' + ICON.chev + '</span>' +
   '</button>';
@@ -1155,7 +1211,8 @@ function planRowHTML(d, compact) {
 
 function viewPlan() {
   var due = dueList();
-  var todo = due.filter(function (d) { return d.status !== 'ok'; });
+  var todo = due.filter(function (d) { return d.status === 'overdue' || d.status === 'soon'; });
+  var missed = due.filter(function (d) { return d.state === 'firstMissed'; });
   var rest = due.filter(function (d) { return d.status === 'ok'; });
   var od = todo.filter(function (d) { return d.status === 'overdue'; }).length;
   var sd = todo.length - od;
@@ -1173,11 +1230,20 @@ function viewPlan() {
     '</div>';
   } else {
     var n = rest[0];
+    if (missed.length) {
+      top = '<div class="plan-top plan-top-ok">' +
+        '<div class="plan-cap">本次保养清单</div>' +
+        '<div class="plan-big">先补记一次首保</div>' +
+        '<div class="plan-sub">首保期（' + missed[0].firstM + ' 个月 / ' + fmtKm(missed[0].firstKm) + ' km）已过，本机还没有保养记录。把第一次保养补记进来，之后各项目就按那次的时间和里程起算下次到期。</div>' +
+        '<button class="btn btn-primary" data-act="recordFromPlan">补记首保</button>' +
+      '</div>';
+    } else {
     top = '<div class="plan-top plan-top-ok">' +
       '<div class="plan-cap">本次保养清单</div>' +
       '<div class="plan-big">暂时不用保养</div>' +
       '<div class="plan-sub">' + (n ? '最近到期：' + esc(n.name) + '，' + remText(n) + '。' : '') + '</div>' +
     '</div>';
+    }
   }
 
   if (!due.length) {
@@ -1186,6 +1252,7 @@ function viewPlan() {
       '<button class="btn btn-ghost-line" data-act="pickModel">为当前车选择车型 / 载入官方手册周期</button>';
   }
   return top +
+    (missed.length ? '<div class="sec"><h2>待补记首保</h2><span class="sec-note">补记一次后按常规周期算</span></div><div class="card list-card">' + missed.map(function (d) { return planRowHTML(d, false); }).join('') + '</div>' : '') +
     (todo.length ? '<div class="sec"><h2>建议项目</h2><span class="sec-note">已到期 / 即将到期</span></div><div class="card list-card">' + todo.map(function (d) { return planRowHTML(d, false); }).join('') + '</div>' : '') +
     '<div class="sec"><h2>' + (todo.length ? '未到期项目' : '全部项目') + '</h2><span class="sec-note">共 ' + due.length + ' 项 · 点项目可改周期</span></div>' +
     '<div class="card list-card">' + (rest.map(function (d) { return planRowHTML(d, true); }).join('') || '<div class="mini-empty">没有未到期的项目</div>') + '</div>' +
@@ -1248,7 +1315,7 @@ function viewSettings() {
     '<div class="bk-note" style="margin-top:8px">记录页的「截图 / 售后单照片识别导入」使用内置离线 OCR（Tesseract，中文+英文语言包），支持比亚迪 App 精诚养护档案截图（列表长图 / 记录详情 / 结算单详情）和手机拍摄或扫描的纸质「售后结算单」照片；识别结果会先列出来供你核对修改，再写入记录。</div>' +
     '<div class="bk-note" style="margin-top:8px">支持多辆车：右上角车辆按钮（设置 / 计划 / 记录页也有入口）可添加、切换、编辑、删除车辆；每辆车各自保存车型、周期、里程与记录，备份按当前车导出，导入时可选「作为新车」或「覆盖当前车」。计划页的「其他项目」可改名当作自定义保养项（如轮胎换位、汽油清净剂）。</div>' +
     '<div class="bk-note" style="margin-top:8px">在设置等页面按系统返回键（或从屏幕边缘右划）会先回到首页，再返回一次即彻底退出应用，不保留后台运行。</div>' +
-    '<div class="bk-last">迪克养车 v1.16 · 本地离线运行</div>' +
+    '<div class="bk-last">迪克养车 v1.17 · 本地离线运行</div>' +
   '</div>';
 }
 
@@ -3103,7 +3170,13 @@ document.addEventListener('click', function (e) {
     render();
   }
   else if (act === 'recordFromPlan') {
-    var ids = dueList().filter(function (d) { return d.status !== 'ok'; }).map(function (d) { return d.id; });
+    var dl = dueList();
+    var ids = dl.filter(function (d) { return d.status === 'overdue' || d.status === 'soon'; }).map(function (d) { return d.id; });
+    // 还没有任何保养记录（待补记首保）：只预选首保常规几项，其他按实际保养单自行勾选
+    if (!ids.length) {
+      var rec0 = S.records.some(function (r) { return r.type !== 'repair'; });
+      if (!rec0) ids = ['check', 'oil'];
+    }
     openRecordForm({ items: ids });
   }
   else if (act === 'editRec') {
