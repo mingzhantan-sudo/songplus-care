@@ -1,5 +1,5 @@
 /* 宋PLUS 养车记 · Service Worker（离线缓存应用外壳） */
-const CACHE = 'songplus-care-v12';
+const CACHE = 'songplus-care-v13';
 const ASSETS = [
   './',
   './index.html',

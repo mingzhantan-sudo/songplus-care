@@ -82,6 +82,8 @@ rm -rf assets/www && mkdir -p assets/www/icons
 cp "$WEB/index.html" "$WEB/sw.js" "$WEB/manifest.webmanifest" assets/www/
 cp "$WEB"/icons/*.png assets/www/icons/
 cp -R "$WEB/ocr" assets/www/
+[ -d "$WEB/img" ] && cp -R "$WEB/img" assets/www/
+true
 
 rm -rf build
 mkdir -p build/classes build/dex
