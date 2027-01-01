@@ -1,0 +1,2178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>宋PLUS 养车记</title>
+<meta name="theme-color" content="#0c3640">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="养车记">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230f5564'/%3E%3Ctext%20x='32'%20y='45'%20font-size='36'%20font-weight='700'%20text-anchor='middle'%20fill='%23ffffff'%20font-family='Microsoft%20YaHei,PingFang%20SC,sans-serif'%3E%E5%AE%8B%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#eef1f5; --card:#ffffff; --ink:#0f1f2e; --ink2:#47566b; --muted:#8494a7; --line:#e6ebf1;
+  --brand:#0e7490; --brand-d:#0b5568; --brand-soft:#e3f2f6;
+  --amber:#b45309; --amber-bg:#fef3c7; --red:#b91c1c; --red-bg:#fee2e2; --green:#047857; --green-bg:#d1fae5;
+  --shadow:0 1px 2px rgba(15,31,46,.04),0 6px 18px rgba(15,31,46,.05);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1100px 560px at 50% -12%,#d9e7ee 0%,rgba(217,231,238,0) 62%)}
+button{font-family:inherit}
+h2{margin:0}
+#app{max-width:520px;margin:0 auto;min-height:100vh;padding:0 16px calc(96px + env(safe-area-inset-bottom));position:relative}
+
+/* ---------- topbar ---------- */
+#topbar{position:sticky;top:0;z-index:30;margin:0 -16px;padding:calc(14px + env(safe-area-inset-top)) 20px 12px;background:rgba(238,241,245,.88);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.tb-eyebrow{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-title{font-size:21px;font-weight:800;letter-spacing:.005em;margin-top:3px;line-height:1.3}
+.tb-left{min-width:0}
+
+/* ---------- generic ---------- */
+.card{background:var(--card);border-radius:18px;box-shadow:var(--shadow)}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:22px 4px 10px;gap:10px}
+.sec h2{font-size:16px;font-weight:700;letter-spacing:.01em}
+.sec-note{font-size:12px;color:var(--muted)}
+.sec-link{border:0;background:none;color:var(--brand);font-size:13px;font-weight:600;cursor:pointer;padding:0}
+.foot-note{font-size:12.5px;color:var(--muted);line-height:1.65;margin:18px 4px 0}
+.hint{font-size:12px;color:var(--muted);line-height:1.5}
+.mini-empty{padding:16px 0;text-align:center;font-size:13px;color:var(--muted)}
+.home-tip{font-size:12.5px;color:var(--muted);line-height:1.6;margin:16px 6px 0;text-align:center}
+
+/* ---------- hero ---------- */
+.hero{position:relative;border-radius:26px;padding:20px 20px 20px;color:#fff;overflow:hidden;margin-top:6px;
+  background:linear-gradient(150deg,#0b313b 0%,#0e4f5e 48%,#127a8e 100%);
+  box-shadow:0 18px 34px -16px rgba(10,44,54,.6)}
+.hero::before{content:"";position:absolute;width:250px;height:250px;border-radius:50%;right:-92px;top:-118px;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.20),rgba(255,255,255,0) 68%)}
+.hero::after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;left:-86px;bottom:-128px;pointer-events:none;
+  background:radial-gradient(circle,rgba(94,234,212,.24),rgba(94,234,212,0) 70%)}
+.hero>*{position:relative;z-index:1}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hero-label{font-size:12.5px;letter-spacing:.03em;color:rgba(255,255,255,.72);font-weight:500}
+.hero-pill{font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.13);color:#a7f3d0;border:1px solid rgba(255,255,255,.16);flex:none}
+.hero-overdue .hero-pill{color:#fecaca;background:rgba(248,113,113,.20)}
+.hero-soon .hero-pill{color:#fde68a;background:rgba(251,191,36,.20)}
+.hero-name{font-size:23px;font-weight:800;letter-spacing:.01em;margin-top:12px}
+.hero-big{font-size:38px;font-weight:800;line-height:1.15;margin-top:4px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.hero-overdue .hero-big{color:#fecaca}
+.hero-soon .hero-big{color:#fde68a}
+.hero-sub{font-size:13px;color:rgba(255,255,255,.80);margin-top:7px;line-height:1.55}
+.hero-extra{font-size:12.5px;color:rgba(255,255,255,.68);margin-top:3px}
+.hero-actions{display:flex;gap:10px;margin-top:18px}
+.hero-btn-main{flex:1.25;height:44px;border-radius:13px;border:0;background:#fff;color:#0b4a56;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px -6px rgba(0,0,0,.35)}
+.hero-btn-ghost{flex:1;height:44px;border-radius:13px;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.10);color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+
+/* ---------- mileage card ---------- */
+.mile-card{margin-top:12px;padding:16px 18px 14px}
+.mile-top{display:flex;justify-content:space-between;align-items:center}
+.mile-cap{font-size:13px;color:var(--ink2);font-weight:600}
+.link-btn{border:0;background:var(--brand-soft);color:var(--brand-d);font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;cursor:pointer}
+.mile-grid{display:flex;align-items:center;margin-top:8px}
+.mile-cell{flex:1;min-width:0}
+.mile-div{width:1px;height:38px;background:var(--line);margin:0 8px 0 14px;flex:none}
+.mile-num{font-size:27px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.2}
+.mile-num span{font-size:12.5px;font-weight:600;color:var(--muted);margin-left:4px}
+.mile-lab{font-size:12.5px;color:var(--ink2);margin-top:1px}
+.mile-foot{font-size:12px;color:var(--muted);margin-top:11px;border-top:1px dashed var(--line);padding-top:10px}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stat{background:var(--card);border-radius:16px;padding:12px 12px 11px;box-shadow:var(--shadow);min-width:0}
+.stat-v{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-v span{font-size:12px;font-weight:600;color:var(--muted);margin-left:2px}
+.stat-l{font-size:12px;color:var(--ink2);margin-top:2px;white-space:nowrap}
+
+/* ---------- list rows ---------- */
+.list-card{padding:4px 16px}
+.lrow{display:flex;align-items:center;gap:12px;width:100%;padding:14px 0;border:0;background:none;text-align:left;cursor:pointer;color:inherit}
+.lrow + .lrow{border-top:1px solid var(--line)}
+.plan-row{align-items:flex-start}
+.ico{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:15px;font-weight:800;flex:none}
+.ico-car{background:var(--brand-soft);color:var(--brand-d)}
+.ico-eng{background:#fef3c7;color:#b45309}
+.lrow-main{flex:1;min-width:0;display:block}
+.lrow-top{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.lrow-t{display:block;font-size:15px;font-weight:700;line-height:1.35}
+.lrow-s{display:block;font-size:12.5px;color:var(--ink2);margin-top:3px;line-height:1.45}
+.lrow-s2{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px;font-variant-numeric:tabular-nums}
+.lrow-rem{display:block;font-size:13px;font-weight:700;margin-top:5px;font-variant-numeric:tabular-nums}
+.lrow-last{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.rem-overdue{color:var(--red)}
+.rem-soon{color:var(--amber)}
+.rem-ok{color:var(--green)}
+.chev{color:#c3cfda;flex:none;display:grid;place-items:center;align-self:center}
+.chev svg{width:18px;height:18px}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;line-height:1.5;flex:none}
+.pill-red{background:var(--red-bg);color:var(--red)}
+.pill-amber{background:var(--amber-bg);color:var(--amber)}
+.pill-green{background:var(--green-bg);color:var(--green)}
+
+/* ---------- plan top ---------- */
+.plan-top{border-radius:22px;padding:18px;margin-top:6px;border:1px solid rgba(14,116,144,.10);box-shadow:var(--shadow);
+  background:linear-gradient(140deg,#ffffff 0%,#e9f5f8 100%)}
+.plan-cap{font-size:12.5px;color:var(--brand-d);font-weight:700;letter-spacing:.04em}
+.plan-big{font-size:26px;font-weight:800;margin-top:4px;letter-spacing:-.01em}
+.plan-sub{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.55}
+.plan-top .btn{margin-top:14px}
+.plan-top-ok .plan-big{color:var(--green)}
+
+/* ---------- records ---------- */
+.rec-list{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.rec{display:flex;gap:12px;padding:15px 14px;cursor:pointer}
+.rec-date{flex:none;width:48px;text-align:center;padding-top:1px}
+.rec-day{font-size:23px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.rec-ym{font-size:11px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.rec-body{flex:1;min-width:0}
+.rec-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.rec-title{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec-cost{font-size:15px;font-weight:800;color:var(--brand-d);flex:none;font-variant-numeric:tabular-nums}
+.rec-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.rchip{font-size:12px;font-weight:600;color:var(--ink2);background:#f1f5f9;padding:3px 9px;border-radius:8px}
+.rec-meta{font-size:12.5px;color:var(--ink2);margin-top:8px;font-variant-numeric:tabular-nums}
+.rec-note{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.5;overflow-wrap:anywhere}
+.rec-atts{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+.att-thumb{display:block;width:54px;height:54px;border-radius:10px;overflow:hidden;background:#eef2f6;flex:none;cursor:zoom-in}
+.att-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.att-missing{opacity:.35}
+.empty{text-align:center;padding:56px 24px 20px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.empty-ico{width:72px;height:72px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin-bottom:8px}
+.empty-ico svg{width:34px;height:34px}
+.empty-t{font-size:17px;font-weight:700}
+.empty-s{font-size:13.5px;color:var(--ink2);line-height:1.65;max-width:300px;margin-bottom:14px}
+.fab{position:fixed;bottom:calc(88px + env(safe-area-inset-bottom));right:max(16px,calc(50% - 260px + 16px));z-index:35;display:flex;align-items:center;gap:6px;height:50px;padding:0 20px 0 16px;border:0;border-radius:999px;background:linear-gradient(135deg,#0e7490,#0b5568);color:#fff;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 10px 24px -6px rgba(11,85,104,.55)}
+.fab svg{width:20px;height:20px}
+
+/* ---------- 保养 / 维修 区分 ---------- */
+.rtype{display:inline-block;font-size:11px;font-weight:700;line-height:1.5;padding:1px 7px;border-radius:6px;margin-right:6px;vertical-align:1.5px;letter-spacing:.02em}
+.rtype-maint{background:var(--brand-soft);color:var(--brand-d)}
+.rtype-repair{background:#fdf0dc;color:#b45309}
+.rec.is-repair{border-left:3px solid #f59e0b}
+.rec-filter{display:flex;gap:8px;margin:4px 0 10px}
+.rec-filter button{flex:1;height:36px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:13.5px;font-weight:650;color:var(--ink2);cursor:pointer;box-shadow:none}
+.rec-filter button.on{background:var(--brand-soft);border-color:transparent;color:var(--brand-d)}
+.rec-filter button .cnt{opacity:.6;margin-left:4px;font-weight:500;font-size:12px}
+.rec-sum{font-size:12.5px;color:var(--ink2);text-align:center;margin:0 0 10px;font-variant-numeric:tabular-nums}
+.stats.stats4{grid-template-columns:repeat(4,1fr);gap:8px}
+.stats4 .stat{padding:11px 9px 10px;border-radius:14px}
+.stats4 .stat-v{font-size:16px}
+.stats4 .stat-l{font-size:11px}
+
+/* ---------- 截图识别（离线 OCR） ---------- */
+.ocr-btn{margin:0 0 10px}
+.ocr-progress{padding:12px 2px 6px}
+.ocr-pbar{height:8px;border-radius:99px;background:#e8eef4;overflow:hidden;margin:12px 0 9px}
+.ocr-pbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#0e7490,#0891b2);transition:width .25s ease}
+.ocr-pmsg{font-size:14px;font-weight:600;color:var(--ink);line-height:1.5}
+.ocr-psum{font-size:13px;color:var(--ink2);line-height:1.65;background:#f6f9fb;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.ocr-item{border:1px solid var(--line);border-radius:16px;padding:12px 12px 2px;margin-bottom:12px;background:#fff}
+.ocr-item.dup{background:#fafbfc;border-style:dashed}
+.ocr-item-hd{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.ocr-chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650;color:var(--ink);cursor:pointer}
+.ocr-chk input{width:17px;height:17px;accent-color:var(--brand);margin:0}
+.ocr-tag{font-size:12px;font-weight:700;padding:1px 8px;border-radius:6px;line-height:1.5}
+.ocr-tag.maint{background:var(--brand-soft);color:var(--brand-d)}
+.ocr-tag.repair{background:#fdf0dc;color:#b45309}
+.ocr-tag.dup{background:#fee2e2;color:#b91c1c;font-weight:600}
+.ocr-sub{font-size:12px;color:var(--muted)}
+.ocr-item .field{margin-bottom:10px}
+.ocr-item .field label{font-size:12px;margin-bottom:4px}
+.ocr-item input[type=text],.ocr-item input[type=number],.ocr-item input[type=date]{height:40px;font-size:15px;border-radius:10px;padding:0 10px}
+.ocr-item .seg{height:40px;border-radius:10px}
+.ocr-item .seg button{font-size:13px}
+.ocr-item .chips{gap:6px}
+.ocr-item .chip{padding:5px 9px;font-size:12px}
+.ocr-actions{position:sticky;bottom:-1px;background:#fff;padding:10px 0 4px;margin-top:4px;display:flex;gap:10px;border-top:1px solid var(--line);z-index:2}
+.ocr-actions .btn{flex:1;height:46px;font-size:15px}
+.ocr-err{text-align:center;padding:16px 6px 6px}
+.ocr-err .t{font-size:15px;font-weight:700;margin-bottom:6px}
+.ocr-err .s{font-size:13px;color:var(--ink2);line-height:1.65;margin-bottom:16px}
+
+/* ---------- buttons ---------- */
+.btn{height:48px;border-radius:14px;border:0;font-size:16px;font-weight:650;width:100%;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-primary{background:linear-gradient(135deg,#0e7490,#0b5568);color:#fff;box-shadow:0 8px 18px -8px rgba(14,116,144,.6)}
+.btn-secondary{background:#eef2f6;color:var(--ink)}
+.btn-danger{background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff}
+.btn-danger-ghost{background:var(--red-bg);color:var(--red);flex:none;width:auto;padding:0 18px}
+.btn-ghost-line{background:transparent;border:1.5px dashed #c3cfda;color:var(--ink2);font-size:14px;height:46px;margin-top:14px}
+.btn-text{background:none;color:var(--ink2);height:42px;font-size:13.5px;font-weight:500;margin-top:6px}
+.btn-mini{width:auto;height:34px;padding:0 14px;border-radius:999px;background:var(--brand-soft);color:var(--brand-d);font-size:13px;font-weight:600;border:0;cursor:pointer;flex:none}
+
+/* ---------- settings ---------- */
+.car-card{padding:16px}
+.car-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.car-name{font-size:19px;font-weight:800}
+.car-sub{font-size:12.5px;color:var(--ink2);margin-top:3px}
+.kv-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px 10px;margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}
+.kv-v{font-size:16px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1.3}
+.kv-v span{font-size:11.5px;color:var(--muted);margin-left:3px;font-weight:600}
+.kv-l{font-size:12px;color:var(--muted);margin-top:2px}
+.bk-note{font-size:13px;color:var(--ink2);line-height:1.65}
+.bk-last{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+.set-card{padding:16px}
+
+/* ---------- tabbar ---------- */
+#tabbar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:520px;z-index:40;display:flex;padding:7px 10px calc(7px + env(safe-area-inset-bottom));background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-top:1px solid rgba(226,232,240,.85)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0 2px;border:0;background:none;color:#8a98a9;font-size:11px;font-weight:600;cursor:pointer;border-radius:14px}
+.tab-ico{display:grid;place-items:center;padding:3px 15px;border-radius:999px}
+.tab svg{width:22px;height:22px}
+.tab.on{color:var(--brand-d)}
+.tab.on .tab-ico{background:var(--brand-soft)}
+
+/* ---------- sheets ---------- */
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(10,22,34,.48);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .2s ease}
+.overlay.show{opacity:1}
+.sheet{width:100%;max-width:520px;background:#fff;border-radius:24px 24px 0 0;padding:10px 18px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto;overscroll-behavior:contain;transform:translateY(28px);transition:transform .26s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px rgba(10,22,34,.25)}
+.overlay.show .sheet{transform:none}
+.sheet-grip{width:40px;height:4px;border-radius:99px;background:#dbe3ec;margin:2px auto 12px}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:16px}
+.sheet-title{font-size:18px;font-weight:800;line-height:1.35}
+.sheet-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.x-btn{width:32px;height:32px;border-radius:50%;border:0;background:#f1f5f9;color:var(--ink2);display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+.x-btn svg{width:15px;height:15px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;color:var(--ink2);margin-bottom:6px;font-weight:500}
+input[type=text],input[type=number],input[type=date],textarea{width:100%;height:46px;border-radius:12px;border:1.5px solid var(--line);padding:0 12px;font-size:16px;font-family:inherit;color:var(--ink);background:#fff;appearance:none;-webkit-appearance:none}
+textarea{height:auto;padding:11px 12px;line-height:1.5;resize:vertical;min-height:74px}
+input::placeholder,textarea::placeholder{color:#a6b3c2}
+input:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(14,116,144,.13)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lbl-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;gap:8px}
+.lbl-row label{margin:0}
+.seg{display:flex;background:#eef2f6;border-radius:12px;padding:3px;height:46px}
+.seg button{flex:1;border:0;background:transparent;border-radius:9px;font-size:14px;font-weight:600;color:var(--ink2);cursor:pointer}
+.seg button.on{background:#fff;color:var(--brand-d);box-shadow:0 1px 4px rgba(15,31,46,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:999px;background:#f1f5f9;border:1.5px solid transparent;font-size:13.5px;color:var(--ink2);cursor:pointer;user-select:none;line-height:1.3}
+.chip.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-d);font-weight:600}
+.cdot{width:6px;height:6px;border-radius:50%;display:inline-block;flex:none}
+.cdot.overdue{background:#dc2626}
+.cdot.soon{background:#d97706}
+.atts{display:flex;flex-wrap:wrap;gap:10px}
+.att-edit{position:relative;width:76px;height:76px;border-radius:12px;overflow:hidden;background:#eef2f6;flex:none}
+.att-edit img{width:100%;height:100%;object-fit:cover;display:block}
+.att-x{position:absolute;right:3px;top:3px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(15,23,42,.72);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.att-x svg{width:11px;height:11px}
+.att-add{width:76px;height:76px;border-radius:12px;border:1.5px dashed #c3cfda;background:#f8fafc;color:var(--ink2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;cursor:pointer;flex:none;padding:0}
+.att-add svg{width:21px;height:21px;color:var(--brand)}
+.sheet-actions{display:flex;gap:10px;margin-top:8px}
+.sheet-actions .btn{flex:1}
+.sheet-actions .btn-danger-ghost{flex:none}
+.confirm-msg{font-size:14px;color:var(--ink2);line-height:1.65;margin:2px 0 18px}
+.ob-intro{font-size:14px;color:var(--ink2);line-height:1.65;margin:-4px 0 16px}
+.rule-info{background:#f6f8fb;border-radius:14px;padding:12px 14px;margin-bottom:14px;display:flex;flex-direction:column;gap:8px}
+.rule-info>div{display:flex;justify-content:space-between;gap:12px;font-size:13px}
+.rule-info span{color:var(--ink2);flex:none}
+.rule-info b{font-weight:650;text-align:right}
+.rule-block-t{font-size:13px;font-weight:700;color:var(--brand-d);margin:2px 0 8px}
+
+/* ---------- toast / lightbox ---------- */
+.toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:110;background:rgba(15,31,46,.93);color:#fff;font-size:14px;padding:10px 16px;border-radius:999px;max-width:86vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.22);animation:toastIn .2s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(6,14,22,.93);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;transition:opacity .2s ease;cursor:zoom-out}
+.lightbox.show{opacity:1}
+.lightbox img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lb-x{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.lb-x svg{width:18px;height:18px}
+
+@media (max-width:359px){
+  .hero-big{font-size:32px}
+  .mile-num{font-size:23px}
+  .stat-v{font-size:17px}
+  .grid2{gap:10px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="topbar"></header>
+  <main id="view"></main>
+  <nav id="tabbar" aria-label="主导航"></nav>
+</div>
+<div id="sheetRoot"></div>
+<div id="toastRoot"></div>
+<input type="file" id="filePick" accept="image/*" multiple hidden>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+
+<script src="ocr/tesseract.min.js"></script>
+<script>
+'use strict';
+
+/* ======================================================================
+ *  宋PLUS 养车记 · 单页本地应用
+ *  数据：localStorage（结构化数据） + IndexedDB（截图附件）
+ * ====================================================================== */
+
+/* ------------------------------ 图标 ------------------------------ */
+var ICON = {
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/></svg>',
+  records: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.2V3.2h6v1"/><path d="M9 10h6M9 14h6M9 18h3.5"/></svg>',
+  plan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v3.5M16 3v3.5M3.5 10h17"/><path d="m9 15 2.2 2.2L15.5 13"/></svg>',
+  settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h8M16 7h4M4 17h4M12 17h8"/><circle cx="14" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>',
+  chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
+  cam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3.2l1.4-2h6.8l1.4 2H20v11H4z"/><circle cx="12" cy="13.4" r="3.1"/></svg>'
+};
+
+/* ------------------------------ 默认规则 ------------------------------ */
+/* 标准来源：比亚迪 App → 用户手册 → 保养周期表（整车保养 43 项 / 发动机保养 8 项，整理见 manual_standard.json）。
+ * 发动机类按 HEV 里程计，整车类按总里程计；时间与里程以先到者为准，表中周期自购买日起算。 */
+function defaultRules() {
+  return [
+    { id: 'check',   name: '整车常规检查',   short: '检', cat: '整车',   metric: 'total', firstM: 6,  firstKm: 3500,   m: 12, km: 7500,   note: '手册整车保养：冷却水管、制动系统、底盘紧固、高压线束与充电接口、故障码/软件更新等 12 个月或 7500km；转向、悬架、灯光、EPS 等 24 个月或 15000km' },
+    { id: 'oil',     name: '机油及机滤',     short: '油', cat: '发动机', metric: 'hev',   firstM: 6,  firstKm: 3500,   m: 12, km: 5000,   note: '手册：更换机油及机油滤清器，首保 6 个月或 3500km，后续每 12 个月或 5000km（HEV 里程）' },
+    { id: 'aircon',  name: '空调滤芯/滤网',  short: '空', cat: '整车',   metric: 'total', firstM: 6,  firstKm: 3500,   m: 12, km: 7500,   note: '手册：普通滤网 / 高效过滤器 / PM2.5 滤网 / 静电过滤器（装有时）首保 6 个月或 3500km、后续每 12 个月或 7500km 检查，脏污或异味时更换' },
+    { id: 'air',     name: '空气滤清器滤芯', short: '气', cat: '发动机', metric: 'hev',   firstM: 42, firstKm: 18500,  m: 48, km: 30000,  note: '手册：更换空气滤清器滤芯，首次 42 个月或 18500km，后续每 48 个月或 30000km（HEV 里程）' },
+    { id: 'fuel',    name: '燃油滤清器',     short: '燃', cat: '发动机', metric: 'hev',   firstM: 30, firstKm: 13500,  m: 36, km: 15000,  note: '手册：更换燃油滤清器，首次 30 个月或 13500km，后续每 36 个月或 15000km（HEV 里程）' },
+    { id: 'spark',   name: '火花塞',         short: '火', cat: '发动机', metric: 'hev',   firstM: 42, firstKm: 18500,  m: 48, km: 30000,  note: '手册：火花塞，首次 42 个月或 18500km，后续每 48 个月或 30000km（HEV 里程）' },
+    { id: 'brake',   name: '制动液',         short: '刹', cat: '整车',   metric: 'total', firstM: 24, firstKm: 40000,  m: 24, km: 40000,  note: '手册：每 2 年或 40000km 更换制动液；另每 12 个月或 7500km 检查制动液' },
+    { id: 'coolant', name: '冷却液',         short: '冷', cat: '整车',   metric: 'total', firstM: 48, firstKm: 100000, m: 48, km: 100000, note: '手册：更换发动机冷却液及电控冷却液，每 4 年或 100000km 更换长效有机酸型冷却液' },
+    { id: 'ehs',     name: 'EHS 齿轮油',     short: '齿', cat: '整车',   metric: 'total', firstM: 48, firstKm: 60000,  m: 48, km: 60000,  note: '手册：EHS 专用齿轮油每 4 年或 60000km 换油，每次换油同步更换滤清器滤芯总成' }
+  ];
+}
+
+/* ------------------------------ 状态 ------------------------------ */
+var KEY = 'songplus_care_v1';
+function defaultState() {
+  return {
+    v: 1,
+    profile: { model: '宋PLUS DM-i', plate: '', purchaseDate: '', totalKm: 0, hevKm: 0, mileUpdatedAt: '' },
+    rules: defaultRules(),
+    records: [],
+    settings: { remindDays: 30, remindKm: 1000, remindHevKm: 500, onboarded: false, lastBackupAt: null }
+  };
+}
+function normalizeRule(r) {
+  function n(v, dv) { var x = Math.round(Number(v)); return isFinite(x) && x > 0 ? Math.min(x, 999999) : dv; }
+  r.firstM = n(r.firstM, 6); r.firstKm = n(r.firstKm, 5000);
+  r.m = n(r.m, 12); r.km = n(r.km, 5000);
+  r.metric = r.metric === 'hev' ? 'hev' : 'total';
+  return r;
+}
+function normalize(d) {
+  var base = defaultState();
+  d = d || {};
+  base.profile = Object.assign({}, base.profile, d.profile || {});
+  base.profile.totalKm = Math.max(0, Math.round(Number(base.profile.totalKm) || 0));
+  base.profile.hevKm = Math.max(0, Math.round(Number(base.profile.hevKm) || 0));
+  base.settings = Object.assign({}, base.settings, d.settings || {});
+  base.settings.remindDays = Math.min(365, Math.max(1, Math.round(Number(base.settings.remindDays) || 30)));
+  base.settings.remindKm = Math.min(100000, Math.max(0, Math.round(Number(base.settings.remindKm) || 1000)));
+  var _rh = base.settings.remindHevKm;
+  _rh = (_rh === null || _rh === undefined || _rh === '') ? 500 : Math.round(Number(_rh));
+  base.settings.remindHevKm = isFinite(_rh) ? Math.min(100000, Math.max(0, _rh)) : 500;
+  var saved = Array.isArray(d.rules) ? d.rules : [];
+  base.rules = defaultRules().map(function (dr) {
+    var sr = saved.find(function (r) { return r && r.id === dr.id; });
+    return sr ? normalizeRule(Object.assign({}, dr, sr)) : dr;
+  });
+  var ids = base.rules.map(function (r) { return r.id; });
+  base.records = Array.isArray(d.records) ? d.records.filter(function (r) { return r && r.id && r.date && /^\d{4}-\d{2}-\d{2}$/.test(r.date); }).map(function (r) {
+    var rawItems = Array.isArray(r.items) ? r.items.filter(function (id) { return ids.indexOf(id) >= 0; }) : [];
+    var note = String(r.note || '');
+    // 旧数据兼容：没有 type 的记录，来自精诚档案的维修或没有勾选保养项目的算「维修」，其余算「保养」
+    var typ = r.type === 'repair' ? 'repair' : (r.type === 'maint' ? 'maint' : ((note.indexOf('精诚养护档案·维修') >= 0 || !rawItems.length) ? 'repair' : 'maint'));
+    return {
+      id: String(r.id),
+      type: typ,
+      date: r.date,
+      totalKm: Math.max(0, Math.round(Number(r.totalKm) || 0)),
+      hevKm: Math.max(0, Math.round(Number(r.hevKm) || 0)),
+      items: typ === 'repair' ? [] : rawItems,
+      cost: (r.cost === null || r.cost === undefined || r.cost === '') ? null : (Math.round((Number(r.cost) || 0) * 100) / 100),
+      shop: String(r.shop || ''),
+      shopType: r.shopType === 'other' ? 'other' : '4s',
+      note: note,
+      attachments: Array.isArray(r.attachments) ? r.attachments.filter(function (a) { return a && a.id; }).map(function (a) { return { id: String(a.id), name: String(a.name || ''), size: Number(a.size) || 0 }; }) : [],
+      createdAt: Number(r.createdAt) || 0
+    };
+  }) : [];
+  return base;
+}
+function load() {
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (!raw) return defaultState();
+    return normalize(JSON.parse(raw));
+  } catch (e) {
+    console.warn('load failed', e);
+    return defaultState();
+  }
+}
+var S = load();
+
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(S));
+    return true;
+  } catch (e) {
+    console.warn('save failed', e);
+    toast('保存失败：浏览器存储空间不足');
+    return false;
+  }
+}
+
+/* QA 钩子：交付文件里保持关闭，仅截图自检时在副本中打开 */
+var QA = { seed: false, route: null, after: null };
+function demoState() {
+  var s = defaultState();
+  s.profile = { model: '宋PLUS DM-i', plate: '粤B·D12345', purchaseDate: '2025-01-15', totalKm: 18400, hevKm: 7850, mileUpdatedAt: '2026-12-28' };
+  s.settings.onboarded = true;
+  s.records = [
+    { id: 'r_demo1', type: 'maint', date: '2025-07-18', totalKm: 3900, hevKm: 3560, items: ['check', 'oil'], cost: 0, shop: '比亚迪 4S 店', shopType: '4s', note: '首保免费，更换机油机滤，全车检查', attachments: [], createdAt: 1752800000000 },
+    { id: 'r_demo2', type: 'maint', date: '2026-06-15', totalKm: 16000, hevKm: 7200, items: ['aircon'], cost: 98, shop: '途虎养车', shopType: 'other', note: '空调有异味，更换空调滤芯', attachments: [], createdAt: 1760000000000 },
+    { id: 'r_demo3', type: 'repair', date: '2026-08-02', totalKm: 17500, hevKm: 7500, items: [], cost: 0, shop: '比亚迪 4S 店', shopType: '4s', note: '左前门玻璃升降器卡滞，质保免费更换总成', attachments: [], createdAt: 1765000000000 }
+  ];
+  return normalize(s);
+}
+
+/* ------------------------------ 工具 ------------------------------ */
+function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+function todayStr() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function parseD(s) { var p = String(s || '').split('-').map(Number); return new Date(p[0] || 1970, (p[1] || 1) - 1, p[2] || 1); }
+function fmtDate(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function addDays(s, n) { var d = parseD(s); d.setDate(d.getDate() + n); return fmtDate(d); }
+function addMonths(s, n) {
+  var d = parseD(s); var day = d.getDate();
+  d.setDate(1); d.setMonth(d.getMonth() + n);
+  var last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+  d.setDate(Math.min(day, last));
+  return fmtDate(d);
+}
+function daysBetween(a, b) {
+  var A = parseD(a), B = parseD(b);
+  return Math.round((Date.UTC(B.getFullYear(), B.getMonth(), B.getDate()) - Date.UTC(A.getFullYear(), A.getMonth(), A.getDate())) / 86400000);
+}
+function fmtKm(n) { n = Number(n) || 0; return n.toLocaleString('en-US'); }
+function fmtMoney(n) { n = Number(n) || 0; return n.toLocaleString('en-US', { maximumFractionDigits: 2 }); }
+function esc(s) {
+  return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function metricLabel(m) { return m === 'hev' ? 'HEV 里程' : '总里程'; }
+function $(sel, root) { return (root || document).querySelector(sel); }
+function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+function greet() {
+  var h = new Date().getHours();
+  if (h < 5) return '夜深了';
+  if (h < 9) return '早上好';
+  if (h < 12) return '上午好';
+  if (h < 14) return '中午好';
+  if (h < 18) return '下午好';
+  return '晚上好';
+}
+
+/* ------------------------------ 周期引擎 ------------------------------ */
+function computeDue() {
+  var today = todayStr();
+  var p = S.profile, st = S.settings;
+  return S.rules.map(function (r) {
+    var last = null;
+    for (var i = 0; i < S.records.length; i++) {
+      var rec = S.records[i];
+      if (rec.type !== 'repair' && rec.items && rec.items.indexOf(r.id) >= 0) {
+        if (!last || rec.date > last.date || (rec.date === last.date && (rec.createdAt || 0) > (last.createdAt || 0))) last = rec;
+      }
+    }
+    var metricVal = r.metric === 'hev' ? (Number(p.hevKm) || 0) : (Number(p.totalKm) || 0);
+    var dueDate, dueKm, isFirst;
+    if (last) {
+      isFirst = false;
+      dueDate = addMonths(last.date, r.m);
+      dueKm = (r.metric === 'hev' ? (Number(last.hevKm) || 0) : (Number(last.totalKm) || 0)) + r.km;
+    } else {
+      isFirst = true;
+      dueDate = addMonths(p.purchaseDate || today, r.firstM);
+      dueKm = r.firstKm;
+    }
+    var remDays = daysBetween(today, dueDate);
+    var remKm = dueKm - metricVal;
+    var overdue = remDays < 0 || remKm < 0;
+    var kmLimit = r.metric === 'hev' ? st.remindHevKm : st.remindKm;
+    var soon = !overdue && (remDays <= st.remindDays || remKm <= kmLimit);
+    return {
+      id: r.id, name: r.name, short: r.short, cat: r.cat, metric: r.metric, note: r.note,
+      firstM: r.firstM, firstKm: r.firstKm, m: r.m, km: r.km,
+      last: last, metricVal: metricVal, first: isFirst,
+      dueDate: dueDate, dueKm: dueKm, remDays: remDays, remKm: remKm,
+      status: overdue ? 'overdue' : (soon ? 'soon' : 'ok')
+    };
+  });
+}
+function sortDue(list) {
+  var rank = { overdue: 0, soon: 1, ok: 2 };
+  return list.slice().sort(function (a, b) {
+    return (rank[a.status] - rank[b.status]) || (a.remDays - b.remDays) || (a.remKm - b.remKm);
+  });
+}
+function dueList() { return sortDue(computeDue()); }
+function dueMap() { var m = {}; computeDue().forEach(function (d) { m[d.id] = d; }); return m; }
+
+function remText(d) {
+  var parts = [];
+  if (d.remDays < 0) parts.push('已超 ' + (-d.remDays) + ' 天');
+  else if (d.remDays === 0) parts.push('今天到期');
+  else parts.push('还剩 ' + d.remDays + ' 天');
+  if (d.remKm < 0) parts.push('已超 ' + fmtKm(-d.remKm) + ' km');
+  else if (d.remKm === 0) parts.push('已达里程');
+  else parts.push('里程还剩 ' + fmtKm(d.remKm) + ' km');
+  return parts.join(' · ');
+}
+function pillClass(st) { return st === 'overdue' ? 'pill-red' : (st === 'soon' ? 'pill-amber' : 'pill-green'); }
+function pillText(d, plain) {
+  if (d.status === 'overdue') return '已到期';
+  if (d.status === 'soon') return '快到期';
+  return plain ? '正常' : ('还剩 ' + d.remDays + ' 天');
+}
+function stats() {
+  var recs = S.records || [], totalCost = 0, last = null;
+  var maintN = 0, repairN = 0, maintCost = 0, repairCost = 0;
+  for (var i = 0; i < recs.length; i++) {
+    var r = recs[i];
+    var c = Number(r.cost) || 0;
+    totalCost += c;
+    if (r.type === 'repair') { repairN++; repairCost += c; }
+    else {
+      maintN++; maintCost += c;
+      if (!last || r.date > last.date || (r.date === last.date && (r.createdAt || 0) > (last.createdAt || 0))) last = r;
+    }
+  }
+  return { n: recs.length, maintN: maintN, repairN: repairN, maintCost: maintCost, repairCost: repairCost, totalCost: totalCost, last: last, daysSinceLast: last ? daysBetween(last.date, todayStr()) : null };
+}
+
+/* ------------------------------ 附件存储（IndexedDB，带降级） ------------------------------ */
+var att = (function () {
+  var mem = {};
+  var dbp = null;
+  function db() {
+    if (!dbp) {
+      dbp = new Promise(function (res, rej) {
+        if (!('indexedDB' in window)) return rej(new Error('no indexedDB'));
+        var rq;
+        try { rq = indexedDB.open('songplus_care_att', 1); } catch (e) { return rej(e); }
+        rq.onupgradeneeded = function () { if (!rq.result.objectStoreNames.contains('att')) rq.result.createObjectStore('att'); };
+        rq.onsuccess = function () { res(rq.result); };
+        rq.onerror = function () { rej(rq.error || new Error('idb error')); };
+      });
+    }
+    return dbp;
+  }
+  function put(id, v) {
+    return db().then(function (d) {
+      return new Promise(function (res, rej) {
+        var tx = d.transaction('att', 'readwrite');
+        tx.objectStore('att').put(v, id);
+        tx.oncomplete = function () { res(); };
+        tx.onerror = function () { rej(tx.error); };
+      });
+    }).catch(function () {
+      try { localStorage.setItem('att_' + id, v); } catch (e) { mem[id] = v; }
+    });
+  }
+  function get(id) {
+    if (mem[id]) return Promise.resolve(mem[id]);
+    return db().then(function (d) {
+      return new Promise(function (res, rej) {
+        var tx = d.transaction('att', 'readonly');
+        var rq = tx.objectStore('att').get(id);
+        rq.onsuccess = function () { res(rq.result); };
+        rq.onerror = function () { rej(rq.error); };
+      });
+    }).catch(function () {
+      try { return localStorage.getItem('att_' + id); } catch (e) { return null; }
+    });
+  }
+  function del(id) {
+    delete mem[id];
+    try { localStorage.removeItem('att_' + id); } catch (e) {}
+    return db().then(function (d) {
+      return new Promise(function (res) {
+        var tx = d.transaction('att', 'readwrite');
+        tx.objectStore('att').delete(id);
+        tx.oncomplete = function () { res(); };
+        tx.onerror = function () { res(); };
+      });
+    }).catch(function () {});
+  }
+  return { put: put, get: get, del: del };
+})();
+var attCache = {};
+
+function compressImage(file, maxSide, quality) {
+  return new Promise(function (resolve, reject) {
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function () {
+      try {
+        var w = img.naturalWidth, h = img.naturalHeight;
+        var scale = Math.min(1, maxSide / Math.max(w, h));
+        w = Math.max(1, Math.round(w * scale)); h = Math.max(1, Math.round(h * scale));
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        var ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(c.toDataURL('image/jpeg', quality));
+      } catch (e) { reject(e); } finally { URL.revokeObjectURL(url); }
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('decode failed')); };
+    img.src = url;
+  });
+}
+
+var filePickCb = null;
+(function () {
+  var fp = document.getElementById('filePick');
+  fp.addEventListener('change', function () {
+    var files = Array.prototype.slice.call(fp.files || []);
+    fp.value = '';
+    if (filePickCb && files.length) filePickCb(files);
+  });
+})();
+function pickFiles(cb) { filePickCb = cb; document.getElementById('filePick').click(); }
+
+function hydrateThumbs(root) {
+  $all('[data-att]:not([data-loaded])', root || document).forEach(function (el) {
+    var id = el.getAttribute('data-att');
+    el.setAttribute('data-loaded', '1');
+    Promise.resolve(attCache[id] || att.get(id)).then(function (url) {
+      if (url) {
+        attCache[id] = url;
+        var img = el.querySelector('img');
+        if (img) img.src = url;
+      } else {
+        el.classList.add('att-missing');
+      }
+    });
+  });
+}
+
+function openLightbox(id) {
+  Promise.resolve(attCache[id] || att.get(id)).then(function (url) {
+    if (!url) return toast('图片读取失败');
+    attCache[id] = url;
+    var ov = document.createElement('div');
+    ov.className = 'lightbox';
+    ov.innerHTML = '<img src="' + url + '" alt="截图"><button class="lb-x" aria-label="关闭">' + ICON.x + '</button>';
+    document.body.appendChild(ov);
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    function close() { ov.remove(); document.removeEventListener('keydown', onKey); }
+    ov.addEventListener('click', close);
+    document.addEventListener('keydown', onKey);
+    requestAnimationFrame(function () { ov.classList.add('show'); });
+  });
+}
+
+/* ------------------------------ Toast / Sheet ------------------------------ */
+var toastTimer = null;
+function toast(msg) {
+  var root = document.getElementById('toastRoot');
+  root.innerHTML = '<div class="toast">' + esc(msg) + '</div>';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { root.innerHTML = ''; }, 2200);
+}
+
+var sheetStack = [];
+var backExitArmed = false;
+function openSheet(inner, opts) {
+  opts = opts || {};
+  var root = document.getElementById('sheetRoot');
+  var ov = document.createElement('div');
+  ov.className = 'overlay';
+  ov.innerHTML = '<div class="sheet" role="dialog" aria-modal="true">' + inner + '</div>';
+  root.appendChild(ov);
+  requestAnimationFrame(function () { requestAnimationFrame(function () { ov.classList.add('show'); }); });
+  ov.addEventListener('click', function (e) { if (e.target === ov && !opts.locked) closeSheet(ov); });
+  $all('[data-close]', ov).forEach(function (b) { b.addEventListener('click', function () { closeSheet(ov); }); });
+  ov._locked = !!opts.locked;
+  backExitArmed = false;
+  sheetStack.push(ov);
+  if (opts.onMount) opts.onMount(ov);
+  return ov;
+}
+function closeSheet(ov) {
+  ov = ov || sheetStack[sheetStack.length - 1];
+  if (!ov) return;
+  var i = sheetStack.indexOf(ov);
+  if (i >= 0) sheetStack.splice(i, 1);
+  ov.classList.remove('show');
+  setTimeout(function () { ov.remove(); }, 230);
+  if (typeof ov._onClose === 'function') { var f = ov._onClose; ov._onClose = null; try { f(); } catch (e) { console.warn(e); } }
+}
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sheetStack.length) closeSheet(sheetStack[sheetStack.length - 1]); });
+
+function sheetHead(title, sub, noClose) {
+  return '<div class="sheet-grip"></div><div class="sheet-head"><div><div class="sheet-title">' + title + '</div>' + (sub ? '<div class="sheet-sub">' + sub + '</div>' : '') + '</div>' + (noClose ? '' : '<button type="button" class="x-btn" data-close aria-label="关闭">' + ICON.x + '</button>') + '</div>';
+}
+function confirmSheet(o) {
+  var ov = openSheet(sheetHead(esc(o.title || '请确认')) +
+    '<div class="confirm-msg">' + esc(o.msg || '') + '</div>' +
+    '<div class="sheet-actions"><button type="button" class="btn btn-secondary" data-close>取消</button><button type="button" class="btn ' + (o.danger ? 'btn-danger' : 'btn-primary') + '" id="cf-ok">' + esc(o.okText || '确定') + '</button></div>');
+  $('#cf-ok', ov).addEventListener('click', function () { closeSheet(ov); if (o.onOk) o.onOk(); });
+}
+
+/* ------------------------------ 视图：首页 ------------------------------ */
+function heroHTML(d) {
+  var mL = metricLabel(d.metric);
+  var big;
+  if (d.remDays < 0) big = '已超 ' + (-d.remDays) + ' 天';
+  else if (d.remKm < 0) big = '已超 ' + fmtKm(-d.remKm) + ' km';
+  else if (d.remDays === 0) big = '今天到期';
+  else if (d.remKm === 0) big = '已到到期里程';
+  else big = '还剩 ' + d.remDays + ' 天';
+
+  var kmSub = d.remKm < 0
+    ? mL + '到期 ' + fmtKm(d.dueKm) + ' km，已超 ' + fmtKm(-d.remKm) + ' km'
+    : (d.remKm === 0 ? mL + '到期 ' + fmtKm(d.dueKm) + ' km，已到里程' : mL + '到期 ' + fmtKm(d.dueKm) + ' km，还差 ' + fmtKm(d.remKm) + ' km');
+  var stLabel = d.status === 'overdue' ? '已到期' : (d.status === 'soon' ? '即将到期' : '状态良好');
+
+  var due = dueList();
+  var od = due.filter(function (x) { return x.status === 'overdue'; }).length;
+  var sd = due.filter(function (x) { return x.status === 'soon'; }).length;
+  var extra = '';
+  if (d.status === 'overdue') {
+    var e1 = od - 1 > 0 ? '另有 ' + (od - 1) + ' 项已到期' : '';
+    var e2 = sd > 0 ? sd + ' 项 ' + S.settings.remindDays + ' 天内到期' : '';
+    extra = [e1, e2].filter(Boolean).join(' · ');
+  } else if (d.status === 'soon') {
+    extra = sd - 1 > 0 ? '另有 ' + (sd - 1) + ' 项即将到期' : '';
+  }
+
+  return '<section class="hero hero-' + d.status + '">' +
+    '<div class="hero-top"><span class="hero-label">下一次保养 · 最近到期项目</span><span class="hero-pill">' + stLabel + '</span></div>' +
+    '<div class="hero-name">' + esc(d.name) + (d.first ? '<span style="font-size:12px;font-weight:600;opacity:.7;margin-left:6px;vertical-align:3px">首保</span>' : '') + '</div>' +
+    '<div class="hero-big">' + big + '</div>' +
+    '<div class="hero-sub">' + kmSub + '</div>' +
+    '<div class="hero-sub" style="margin-top:2px">到期日 ' + d.dueDate + '</div>' +
+    (extra ? '<div class="hero-extra">' + extra + '</div>' : '') +
+    '<div class="hero-actions">' +
+      '<button class="hero-btn-main" data-act="recordFromPlan">登记本次保养</button>' +
+      '<button class="hero-btn-ghost" data-act="goPlan">看完整清单</button>' +
+    '</div>' +
+  '</section>';
+}
+
+function miniRowHTML(d) {
+  var mL = metricLabel(d.metric);
+  return '<button class="lrow" data-act="goPlan">' +
+    '<span class="ico ' + (d.cat === '发动机' ? 'ico-eng' : 'ico-car') + '">' + esc(d.short) + '</span>' +
+    '<span class="lrow-main">' +
+      '<span class="lrow-top"><span class="lrow-t">' + esc(d.name) + '</span><span class="pill ' + pillClass(d.status) + '">' + pillText(d) + '</span></span>' +
+      '<span class="lrow-s">下次 ' + d.dueDate + ' · ' + mL + ' ' + fmtKm(d.dueKm) + ' km</span>' +
+    '</span>' +
+    '<span class="chev">' + ICON.chev + '</span>' +
+  '</button>';
+}
+
+function viewHome() {
+  var due = dueList();
+  var hero = due[0];
+  var rest = due.slice(1, 4);
+  var p = S.profile, st = stats();
+
+  return heroHTML(hero) +
+  '<div class="card mile-card">' +
+    '<div class="mile-top"><span class="mile-cap">当前里程</span><button class="link-btn" data-act="editMile">更新里程</button></div>' +
+    '<div class="mile-grid">' +
+      '<div class="mile-cell"><div class="mile-num">' + fmtKm(p.totalKm) + '<span>km</span></div><div class="mile-lab">总里程</div></div>' +
+      '<div class="mile-div"></div>' +
+      '<div class="mile-cell"><div class="mile-num">' + fmtKm(p.hevKm) + '<span>km</span></div><div class="mile-lab">HEV 里程</div></div>' +
+    '</div>' +
+    '<div class="mile-foot">' + (p.mileUpdatedAt ? '更新于 ' + p.mileUpdatedAt + ' · ' : '') + '发动机保养按 HEV 里程算</div>' +
+  '</div>' +
+  '<div class="stats stats4">' +
+    '<div class="stat"><div class="stat-v">' + st.maintN + '<span>次</span></div><div class="stat-l">保养次数</div></div>' +
+    '<div class="stat"><div class="stat-v">' + st.repairN + '<span>次</span></div><div class="stat-l">维修次数</div></div>' +
+    (function () {
+      // 金额较长时缩小字号，避免在窄屏 4 格布局里被截断（≥1000 元取整显示，精确金额见「记录」页汇总）
+      var mt = '¥' + (st.totalCost >= 1000 ? Math.round(st.totalCost).toLocaleString('en-US') : fmtMoney(st.totalCost));
+      var mf = mt.length >= 7 ? 12.5 : (mt.length >= 6 ? 14 : 0);
+      return '<div class="stat"><div class="stat-v"' + (mf ? ' style="font-size:' + mf + 'px"' : '') + '>' + esc(mt) + '</div><div class="stat-l">累计花费</div></div>';
+    })() +
+    '<div class="stat"><div class="stat-v">' + (st.daysSinceLast === null ? '—' : st.daysSinceLast + '<span>天</span>') + '</div><div class="stat-l">距上次保养</div></div>' +
+  '</div>' +
+  '<div class="sec"><h2>接下来到期</h2><button class="sec-link" data-act="goPlan">全部 ' + due.length + ' 项</button></div>' +
+  '<div class="card list-card">' + (rest.length ? rest.map(miniRowHTML).join('') : '<div class="mini-empty">没有其他即将到期的项目</div>') + '</div>' +
+  '<div class="home-tip">保养后在「记录」里记一笔，这个项目的周期会自动从这次保养重新起算。</div>';
+}
+
+/* ------------------------------ 视图：记录 ------------------------------ */
+function recHTML(r) {
+  var isRepair = r.type === 'repair';
+  var dp = String(r.date || '').split('-');
+  var chips = (r.items || []).map(function (id) {
+    var ru = S.rules.find(function (x) { return x.id === id; });
+    return ru ? '<span class="rchip">' + esc(ru.name) + '</span>' : '';
+  }).join('');
+  var costTxt = (r.cost === null || r.cost === undefined || r.cost === '') ? '' : (Number(r.cost) === 0 ? '免费' : '¥' + fmtMoney(r.cost));
+  var atts = (r.attachments || []).map(function (a) { return '<span class="att-thumb" data-att="' + esc(a.id) + '"><img alt="截图"></span>'; }).join('');
+  var title = r.shop || (isRepair ? '维修记录' : (r.shopType === '4s' ? '4S 店保养' : '保养记录'));
+  var badge = isRepair ? '<span class="rtype rtype-repair">维修</span>' : '<span class="rtype rtype-maint">保养</span>';
+  return '<article class="card rec' + (isRepair ? ' is-repair' : '') + '" data-act="editRec" data-id="' + esc(r.id) + '">' +
+    '<div class="rec-date"><div class="rec-day">' + (dp[2] || '--') + '</div><div class="rec-ym">' + (dp[0] || '') + '.' + (dp[1] || '') + '</div></div>' +
+    '<div class="rec-body">' +
+      '<div class="rec-top"><div class="rec-title">' + badge + esc(title) + '</div>' + (costTxt ? '<div class="rec-cost">' + costTxt + '</div>' : '') + '</div>' +
+      (isRepair ? '' : '<div class="rec-chips">' + (chips || '<span class="rchip">未选项目</span>') + '</div>') +
+      '<div class="rec-meta">总里程 ' + fmtKm(r.totalKm) + ' km · HEV ' + fmtKm(r.hevKm) + ' km' + (r.shopType === 'other' ? ' · 非 4S 店' : '') + '</div>' +
+      (r.note ? '<div class="rec-note">' + (isRepair ? '<b>维修内容：</b>' : '') + esc(r.note) + '</div>' : '') +
+      (atts ? '<div class="rec-atts">' + atts + '</div>' : '') +
+    '</div>' +
+  '</article>';
+}
+
+var recFilter = 'all';
+function viewRecords() {
+  var all = S.records.slice().sort(function (a, b) { return b.date.localeCompare(a.date) || ((b.createdAt || 0) - (a.createdAt || 0)); });
+  if (!all.length) {
+    return '<div class="empty">' +
+      '<div class="empty-ico">' + ICON.records + '</div>' +
+      '<div class="empty-t">还没有保养或维修记录</div>' +
+      '<div class="empty-s">每次保养或维修后点「记一笔」，把日期、里程、项目和截图存进来；保养记录会让下次保养清单自动重新计算，维修记录只做存档，不影响倒计时。</div>' +
+      '<button class="btn btn-primary" style="max-width:220px" data-act="newRecord">记第一笔</button>' +
+      '<button class="btn btn-ghost-line" style="max-width:260px;margin-top:10px" data-act="ocrImport">从精诚档案截图识别导入</button>' +
+    '</div>' +
+    '<button class="fab" data-act="newRecord">' + ICON.plus + '<span>记一笔</span></button>';
+  }
+  var mN = 0, rN = 0, mCost = 0, rCost = 0;
+  all.forEach(function (r) {
+    var c = Number(r.cost) || 0;
+    if (r.type === 'repair') { rN++; rCost += c; } else { mN++; mCost += c; }
+  });
+  var recs = all.filter(function (r) {
+    if (recFilter === 'maint') return r.type !== 'repair';
+    if (recFilter === 'repair') return r.type === 'repair';
+    return true;
+  });
+  function fbtn(f, label, n) {
+    return '<button type="button" data-act="recFilter" data-f="' + f + '" class="' + (recFilter === f ? 'on' : '') + '">' + label + '<span class="cnt">' + n + '</span></button>';
+  }
+  var ocrBtn = '<button type="button" class="btn btn-ghost-line ocr-btn" data-act="ocrImport">从精诚档案截图识别导入</button>';
+  var bar = ocrBtn + '<div class="rec-filter" role="tablist">' + fbtn('all', '全部', all.length) + fbtn('maint', '保养', mN) + fbtn('repair', '维修', rN) + '</div>' +
+    '<div class="rec-sum">保养 ' + mN + ' 次 · ¥' + fmtMoney(mCost) + '　｜　维修 ' + rN + ' 次 · ¥' + fmtMoney(rCost) + '</div>';
+  var list = recs.length
+    ? '<div class="rec-list">' + recs.map(recHTML).join('') + '</div>'
+    : '<div class="empty" style="padding:30px 20px 10px"><div class="empty-t" style="font-size:15px">这个分类下还没有记录</div><div class="empty-s" style="margin-bottom:4px">换个分类看看，或点右下角「记一笔」新增。</div></div>';
+  return bar + list +
+    '<div class="foot-note" style="text-align:center">' + (recFilter === 'all' ? '共 ' + recs.length + ' 条' : '筛选出 ' + recs.length + ' 条') + ' · 点卡片可编辑或删除 · 点截图可放大</div>' +
+    '<button class="fab" data-act="newRecord">' + ICON.plus + '<span>记一笔</span></button>';
+}
+
+/* ------------------------------ 视图：计划 ------------------------------ */
+function planRowHTML(d, compact) {
+  var mL = metricLabel(d.metric);
+  return '<button class="lrow plan-row" data-act="editRule" data-id="' + d.id + '">' +
+    '<span class="ico ' + (d.cat === '发动机' ? 'ico-eng' : 'ico-car') + '">' + esc(d.short) + '</span>' +
+    '<span class="lrow-main">' +
+      '<span class="lrow-top"><span class="lrow-t">' + esc(d.name) + '</span><span class="pill ' + pillClass(d.status) + '">' + pillText(d, true) + '</span></span>' +
+      (compact ? '' : '<span class="lrow-s">每 ' + d.m + ' 个月 或 ' + mL + ' ' + fmtKm(d.km) + ' km</span>') +
+      '<span class="lrow-s2">下次 ' + d.dueDate + ' · ' + mL + ' ' + fmtKm(d.dueKm) + ' km</span>' +
+      '<span class="lrow-rem rem-' + d.status + '">' + remText(d) + '</span>' +
+      (compact ? '' : '<span class="lrow-last">' + (d.last ? '上次保养 ' + d.last.date : '还没做过，按首次周期计算') + '</span>') +
+    '</span>' +
+    '<span class="chev">' + ICON.chev + '</span>' +
+  '</button>';
+}
+
+function viewPlan() {
+  var due = dueList();
+  var todo = due.filter(function (d) { return d.status !== 'ok'; });
+  var rest = due.filter(function (d) { return d.status === 'ok'; });
+  var od = todo.filter(function (d) { return d.status === 'overdue'; }).length;
+  var sd = todo.length - od;
+
+  var top;
+  if (todo.length) {
+    var bits = [];
+    if (od) bits.push(od + ' 项已到期');
+    if (sd) bits.push(sd + ' 项 ' + S.settings.remindDays + ' 天内到期');
+    top = '<div class="plan-top">' +
+      '<div class="plan-cap">本次保养清单</div>' +
+      '<div class="plan-big">建议做 ' + todo.length + ' 项</div>' +
+      '<div class="plan-sub">' + bits.join(' · ') + '。做完后点下面按钮一键记入，周期自动重新起算。</div>' +
+      '<button class="btn btn-primary" data-act="recordFromPlan">按这份清单记一笔保养</button>' +
+    '</div>';
+  } else {
+    var n = rest[0];
+    top = '<div class="plan-top plan-top-ok">' +
+      '<div class="plan-cap">本次保养清单</div>' +
+      '<div class="plan-big">暂时不用保养</div>' +
+      '<div class="plan-sub">' + (n ? '最近到期：' + esc(n.name) + '，' + remText(n) + '。' : '') + '</div>' +
+    '</div>';
+  }
+
+  return top +
+    (todo.length ? '<div class="sec"><h2>建议项目</h2><span class="sec-note">已到期 / 即将到期</span></div><div class="card list-card">' + todo.map(function (d) { return planRowHTML(d, false); }).join('') + '</div>' : '') +
+    '<div class="sec"><h2>' + (todo.length ? '未到期项目' : '全部项目') + '</h2><span class="sec-note">共 ' + due.length + ' 项 · 点项目可改周期</span></div>' +
+    '<div class="card list-card">' + (rest.map(function (d) { return planRowHTML(d, true); }).join('') || '<div class="mini-empty">没有未到期的项目</div>') + '</div>' +
+    '<div class="foot-note">周期默认值参考比亚迪 DM-i 车型保养手册整理，不同年款可能有差异，请以随车《保养服务手册》和官方 App 为准；时间、里程以先到者为准。发动机类项目按 HEV 里程计算。</div>' +
+    '<button class="btn btn-ghost-line" data-act="exportICS">把到期日加入手机日历（.ics）</button>';
+}
+
+/* ------------------------------ 视图：设置 ------------------------------ */
+function viewSettings() {
+  var p = S.profile, st = S.settings;
+  return '<div class="card car-card">' +
+    '<div class="car-row">' +
+      '<div><div class="car-name">' + esc(p.model || '宋PLUS DM-i') + '</div><div class="car-sub">' + esc(p.plate || '未填车牌') + ' · ' + (p.purchaseDate ? '提车于 ' + p.purchaseDate : '未填提车日期') + '</div></div>' +
+      '<button class="btn-mini" data-act="editCar">编辑</button>' +
+    '</div>' +
+    '<div class="kv-grid">' +
+      '<div class="kv"><div class="kv-v">' + fmtKm(p.totalKm) + '<span>km</span></div><div class="kv-l">当前总里程</div></div>' +
+      '<div class="kv"><div class="kv-v">' + fmtKm(p.hevKm) + '<span>km</span></div><div class="kv-l">HEV 里程</div></div>' +
+      '<div class="kv"><div class="kv-v">' + (p.purchaseDate || '—') + '</div><div class="kv-l">提车日期</div></div>' +
+      '<div class="kv"><div class="kv-v">' + (p.mileUpdatedAt || '—') + '</div><div class="kv-l">里程更新于</div></div>' +
+    '</div>' +
+  '</div>' +
+
+  '<div class="sec"><h2>提醒阈值</h2></div>' +
+  '<div class="card set-card">' +
+    '<div class="grid2">' +
+      '<div class="field" style="margin:0"><label for="st-days">提前几天算“快到期”</label><input id="st-days" type="number" inputmode="numeric" min="1" max="365" step="1" value="' + st.remindDays + '"></div>' +
+      '<div class="field" style="margin:0"><label for="st-km">提前多少总里程算（km）</label><input id="st-km" type="number" inputmode="numeric" min="0" max="100000" step="100" value="' + st.remindKm + '"></div>' +
+    '</div>' +
+    '<div class="field" style="margin:12px 0 0"><label for="st-hev">提前多少 HEV 里程算（km）</label><input id="st-hev" type="number" inputmode="numeric" min="0" max="100000" step="100" value="' + st.remindHevKm + '"></div>' +
+    '<div class="hint" style="margin-top:10px">总里程项目（整车检查、制动液、冷却液、EHS 齿轮油等）用“总里程”阈值；发动机类项目（机油机滤每 5000 HEV km、火花塞、空滤、燃油滤）按 HEV 里程，用“HEV 里程”阈值。</div>' +
+    '<button class="btn btn-secondary" style="margin-top:12px" data-act="saveRemind">保存提醒设置</button>' +
+  '</div>' +
+
+  '<div class="sec"><h2>数据备份</h2></div>' +
+  '<div class="card set-card">' +
+    '<div class="bk-note">所有记录和截图都只存在这台设备的浏览器里，不联网、不上传。清理浏览器数据或换手机前，请先导出备份，备份文件里连截图一起打包。</div>' +
+    '<div class="grid2" style="margin-top:12px">' +
+      '<button class="btn btn-secondary" data-act="exportJSON">导出备份</button>' +
+      '<button class="btn btn-secondary" data-act="importJSON">导入备份</button>' +
+    '</div>' +
+    '<div class="bk-last">' + (st.lastBackupAt ? '上次导出：' + st.lastBackupAt : '还没有导出过备份') + '</div>' +
+  '</div>' +
+
+  '<div class="sec"><h2>关于</h2></div>' +
+  '<div class="card set-card">' +
+    '<div class="bk-note">本工具为宋PLUS DM-i 车主自制，与比亚迪官方无关。默认保养周期依据随车《保养服务手册》中的「保养周期表」整理，仅作提醒参考；不同年款或官方 App 显示可能有差异，请以随车手册、比亚迪官方 App 和 4S 店建议为准。</div>' +
+    '<div class="bk-note" style="margin-top:8px">适用于宋PLUS DM-i 车型。所有记录和截图只保存在本机，不联网、不上传，欢迎车友群内自行分享。</div>' +
+    '<div class="bk-note" style="margin-top:8px">记录页的「从精诚档案截图识别导入」使用内置离线 OCR（Tesseract，中文+英文语言包），识别结果会先列出来供你核对修改，再写入记录。</div>' +
+    '<div class="bk-note" style="margin-top:8px">在设置等页面按系统返回键（或从屏幕边缘右划）会先回到首页，再返回一次即彻底退出应用，不保留后台运行。</div>' +
+    '<div class="bk-last">宋PLUS 养车记 v1.5 · 本地离线运行</div>' +
+  '</div>';
+}
+
+/* ------------------------------ 顶栏 / 底栏 / 渲染 ------------------------------ */
+var route = 'home';
+function renderTopbar() {
+  var tb = document.getElementById('topbar');
+  var html = '';
+  if (route === 'home') {
+    var due = computeDue();
+    var od = due.filter(function (d) { return d.status === 'overdue'; }).length;
+    var sd = due.filter(function (d) { return d.status === 'soon'; }).length;
+    var word = od ? '有 ' + od + ' 项保养已到期' : (sd ? '有 ' + sd + ' 项保养快到期' : '车况状态良好');
+    html = '<div class="tb-left"><div class="tb-eyebrow">宋PLUS 养车记' + (S.profile.plate ? ' · ' + esc(S.profile.plate) : '') + '</div><div class="tb-title">' + greet() + '，' + word + '</div></div>';
+  } else if (route === 'records') {
+    var st = stats();
+    html = '<div class="tb-left"><div class="tb-eyebrow">保养 ' + st.maintN + ' 次 · 维修 ' + st.repairN + ' 次 · 累计 ¥' + fmtMoney(st.totalCost) + '</div><div class="tb-title">保养与维修记录</div></div>';
+  } else if (route === 'plan') {
+    html = '<div class="tb-left"><div class="tb-eyebrow">时间、里程以先到者为准</div><div class="tb-title">保养计划</div></div>';
+  } else {
+    html = '<div class="tb-left"><div class="tb-eyebrow">数据只保存在本机</div><div class="tb-title">设置</div></div>';
+  }
+  tb.innerHTML = html;
+}
+function renderTabs() {
+  var tabs = [['home', '首页', ICON.home], ['records', '记录', ICON.records], ['plan', '计划', ICON.plan], ['settings', '设置', ICON.settings]];
+  document.getElementById('tabbar').innerHTML = tabs.map(function (t) {
+    return '<button class="tab ' + (route === t[0] ? 'on' : '') + '" data-tab="' + t[0] + '"><span class="tab-ico">' + t[2] + '</span><span>' + t[1] + '</span></button>';
+  }).join('');
+}
+function render() {
+  renderTopbar();
+  var v = document.getElementById('view');
+  if (route === 'home') v.innerHTML = viewHome();
+  else if (route === 'records') v.innerHTML = viewRecords();
+  else if (route === 'plan') v.innerHTML = viewPlan();
+  else v.innerHTML = viewSettings();
+  hydrateThumbs(v);
+}
+function setRoute(r) {
+  if (['home', 'records', 'plan', 'settings'].indexOf(r) < 0) r = 'home';
+  route = r;
+  backExitArmed = false;
+  renderTabs();
+  render();
+  window.scrollTo(0, 0);
+}
+
+/* ------------------------------ 返回键（右划手势）：两次操作退出 ------------------------------ */
+// 第一次返回：关掉弹层并回到首页；紧接着再返回一次：返回 'exit'，由 APK 原生端彻底结束应用。
+// 如果本来就在首页，第一次返回会提示“再返回一次退出应用”，第二次返回才退出。
+function handleBack() {
+  var hasLocked = sheetStack.some(function (o) { return o._locked; });
+  // 引导页上还叠着确认框等弹层：先关掉上层
+  if (hasLocked && sheetStack.length > 1) {
+    closeSheet(sheetStack[sheetStack.length - 1]);
+    return 'handled';
+  }
+  // 不在首页，或者开着弹层：一次返回先回到首页
+  if (!hasLocked && (sheetStack.length || route !== 'home')) {
+    sheetStack.slice().forEach(function (o) { closeSheet(o); });
+    if (route !== 'home') setRoute('home');
+    backExitArmed = true;
+    return 'handled';
+  }
+  // 已在首页：再返回一次即退出
+  if (backExitArmed) { backExitArmed = false; return 'exit'; }
+  backExitArmed = true;
+  toast('再返回一次退出应用');
+  return 'handled';
+}
+window.handleBack = handleBack;
+
+/* ------------------------------ 弹窗：更新里程 / 车辆信息 / 引导 ------------------------------ */
+function openMileSheet() {
+  var p = S.profile;
+  var ov = openSheet(sheetHead('更新里程', '按仪表盘和中控屏显示填写') +
+    '<form id="mileForm" autocomplete="off">' +
+      '<div class="grid2">' +
+        '<div class="field"><label for="mf-total">总里程（km）</label><input id="mf-total" type="number" inputmode="numeric" min="0" step="1" value="' + (p.totalKm || 0) + '"></div>' +
+        '<div class="field"><label for="mf-hev">HEV 里程（km）</label><input id="mf-hev" type="number" inputmode="numeric" min="0" step="1" value="' + (p.hevKm || 0) + '"></div>' +
+      '</div>' +
+      '<div class="hint" style="margin:-2px 0 14px">HEV 里程可在仪表切换显示，或在中控屏的行车信息里查看。里程只增不减；填错了随时可以再改。</div>' +
+      '<button type="submit" class="btn btn-primary">保存里程</button>' +
+    '</form>');
+  $('#mileForm', ov).addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ts = ($('#mf-total', ov).value || '').trim(), hs = ($('#mf-hev', ov).value || '').trim();
+    var total = Number(ts), hev = Number(hs);
+    if (ts === '' || !isFinite(total) || total < 0) return toast('请填写总里程');
+    if (hs === '' || !isFinite(hev) || hev < 0) return toast('请填写 HEV 里程');
+    if (hev > total) return toast('HEV 里程不能大于总里程');
+    S.profile.totalKm = Math.round(total);
+    S.profile.hevKm = Math.round(hev);
+    S.profile.mileUpdatedAt = todayStr();
+    save();
+    closeSheet(ov); render(); toast('里程已更新');
+  });
+}
+
+function openCarSheet() {
+  var p = S.profile;
+  var ov = openSheet(sheetHead('车辆信息', '时间周期从提车日期起算') +
+    '<form id="carForm" autocomplete="off">' +
+      '<div class="field"><label for="cf-date">提车日期</label><input id="cf-date" type="date" max="' + todayStr() + '" value="' + esc(p.purchaseDate || '') + '"></div>' +
+      '<div class="grid2">' +
+        '<div class="field"><label for="cf-total">当前总里程（km）</label><input id="cf-total" type="number" inputmode="numeric" min="0" step="1" value="' + (p.totalKm || 0) + '"></div>' +
+        '<div class="field"><label for="cf-hev">当前 HEV 里程（km）</label><input id="cf-hev" type="number" inputmode="numeric" min="0" step="1" value="' + (p.hevKm || 0) + '"></div>' +
+      '</div>' +
+      '<div class="field"><label for="cf-plate">车牌号（选填）</label><input id="cf-plate" type="text" maxlength="12" placeholder="如 粤B·D12345" value="' + esc(p.plate || '') + '"></div>' +
+      '<button type="submit" class="btn btn-primary">保存</button>' +
+    '</form>');
+  $('#carForm', ov).addEventListener('submit', function (e) {
+    e.preventDefault();
+    var date = $('#cf-date', ov).value;
+    var ts = ($('#cf-total', ov).value || '').trim(), hs = ($('#cf-hev', ov).value || '').trim();
+    var total = Number(ts), hev = Number(hs);
+    if (!date) return toast('请选择提车日期');
+    if (date > todayStr()) return toast('提车日期不能晚于今天');
+    if (ts === '' || !isFinite(total) || total < 0) return toast('请填写总里程');
+    if (hs === '' || !isFinite(hev) || hev < 0) return toast('请填写 HEV 里程');
+    if (hev > total) return toast('HEV 里程不能大于总里程');
+    var changed = Math.round(total) !== p.totalKm || Math.round(hev) !== p.hevKm;
+    p.purchaseDate = date;
+    p.totalKm = Math.round(total);
+    p.hevKm = Math.round(hev);
+    p.plate = ($('#cf-plate', ov).value || '').trim();
+    if (changed || !p.mileUpdatedAt) p.mileUpdatedAt = todayStr();
+    save();
+    closeSheet(ov); render(); toast('车辆信息已更新');
+  });
+}
+
+function openOnboarding() {
+  var ov = openSheet(sheetHead('欢迎使用宋PLUS 养车记', '宋PLUS DM-i 车主专用 · 数据只存本机', true) +
+    '<div class="ob-intro">按随车《保养服务手册》的周期表，填好提车日期和当前里程，就会自动算好首保和每次常规保养的倒计时；之后每次保养照着清单记一笔就行。所有数据只保存在这台手机，不联网、不上传。</div>' +
+    '<form id="obForm" autocomplete="off">' +
+      '<div class="field"><label for="ob-date">提车日期</label><input id="ob-date" type="date" max="' + todayStr() + '" value="' + esc(S.profile.purchaseDate || '') + '"></div>' +
+      '<div class="grid2">' +
+        '<div class="field"><label for="ob-total">当前总里程（km）</label><input id="ob-total" type="number" inputmode="numeric" min="0" step="1" placeholder="如 18400" value="' + (S.profile.totalKm || '') + '"></div>' +
+        '<div class="field"><label for="ob-hev">当前 HEV 里程（km）</label><input id="ob-hev" type="number" inputmode="numeric" min="0" step="1" placeholder="如 7850" value="' + (S.profile.hevKm || '') + '"></div>' +
+      '</div>' +
+      '<div class="field"><label for="ob-plate">车牌号（选填）</label><input id="ob-plate" type="text" maxlength="12" placeholder="如 粤B·D12345" value="' + esc(S.profile.plate || '') + '"></div>' +
+      '<button type="submit" class="btn btn-primary">开始使用</button>' +
+      '<button type="button" class="btn btn-text" id="ob-skip">先随便看看，稍后再填</button>' +
+      '<button type="button" class="btn btn-text" id="ob-import">已有备份文件？直接导入</button>' +
+    '</form>', { locked: true });
+
+  $('#obForm', ov).addEventListener('submit', function (e) {
+    e.preventDefault();
+    var date = $('#ob-date', ov).value;
+    var ts = ($('#ob-total', ov).value || '').trim(), hs = ($('#ob-hev', ov).value || '').trim();
+    var total = ts === '' ? 0 : Number(ts), hev = hs === '' ? 0 : Number(hs);
+    if (!date) return toast('请选择提车日期');
+    if (date > todayStr()) return toast('提车日期不能晚于今天');
+    if (!isFinite(total) || total < 0) return toast('总里程格式不对');
+    if (!isFinite(hev) || hev < 0) return toast('HEV 里程格式不对');
+    if (hev > total) return toast('HEV 里程不能大于总里程');
+    S.profile.purchaseDate = date;
+    S.profile.totalKm = Math.round(total);
+    S.profile.hevKm = Math.round(hev);
+    S.profile.plate = ($('#ob-plate', ov).value || '').trim();
+    S.profile.mileUpdatedAt = todayStr();
+    S.settings.onboarded = true;
+    save();
+    closeSheet(ov); setRoute('home'); toast('保养计划已生成');
+  });
+  $('#ob-skip', ov).addEventListener('click', function () {
+    if (!S.profile.purchaseDate) S.profile.purchaseDate = todayStr();
+    S.settings.onboarded = true;
+    save();
+    closeSheet(ov); render(); toast('提车日期和里程之后可在「设置」里填');
+  });
+  $('#ob-import', ov).addEventListener('click', function () {
+    var inp = document.getElementById('importFile');
+    if (inp) inp.click();
+  });
+}
+
+/* ------------------------------ 弹窗：保养记录表单 ------------------------------ */
+function openRecordForm(opts) {
+  opts = opts || {};
+  var editing = opts.record || null;
+  var rec = editing || {
+    type: opts.type === 'repair' ? 'repair' : 'maint',
+    date: todayStr(), totalKm: S.profile.totalKm || '', hevKm: S.profile.hevKm || '',
+    items: opts.items || [], cost: '', shop: '', shopType: '4s', note: '', attachments: []
+  };
+  var form = {
+    type: rec.type === 'repair' ? 'repair' : 'maint',
+    date: rec.date || todayStr(),
+    totalKm: (rec.totalKm === 0 && editing) ? 0 : rec.totalKm,
+    hevKm: (rec.hevKm === 0 && editing) ? 0 : rec.hevKm,
+    items: (rec.items || []).slice(),
+    cost: (rec.cost === null || rec.cost === undefined) ? '' : String(rec.cost),
+    shop: rec.shop || '',
+    shopType: rec.shopType === 'other' ? 'other' : '4s',
+    note: rec.note || '',
+    attachments: (rec.attachments || []).map(function (a) { return { id: a.id, name: a.name || '', size: a.size || 0 }; })
+  };
+  var newAttIds = [], removedAttIds = [];
+  var due = dueMap();
+
+  var chipsHTML = S.rules.map(function (r) {
+    var d = due[r.id];
+    var sel = form.items.indexOf(r.id) >= 0;
+    var dot = (d && d.status !== 'ok') ? '<i class="cdot ' + d.status + '"></i>' : '';
+    return '<button type="button" class="chip ' + (sel ? 'on' : '') + '" data-chip="' + r.id + '">' + dot + esc(r.name) + '</button>';
+  }).join('');
+
+  var ov = openSheet(sheetHead('<span id="rf-title">' + (editing ? '编辑记录' : '记一笔') + '</span>', editing ? '' : '把这次做了什么、花了多少记下来') +
+    '<form id="recForm" autocomplete="off">' +
+      '<div class="field"><label>记录类型</label><div class="seg" id="rf-type">' +
+        '<button type="button" data-type="maint" class="' + (form.type === 'maint' ? 'on' : '') + '">保养</button>' +
+        '<button type="button" data-type="repair" class="' + (form.type === 'repair' ? 'on' : '') + '">维修</button>' +
+      '</div><div class="hint" style="margin-top:7px">保养会重新计算各项周期；维修只做记录，不影响保养倒计时。</div></div>' +
+      '<div class="field"><label for="rf-date" id="rf-date-lbl">保养日期</label><input id="rf-date" type="date" max="' + todayStr() + '" value="' + esc(form.date) + '"></div>' +
+      '<div class="grid2">' +
+        '<div class="field"><label for="rf-total">总里程（km）</label><input id="rf-total" type="number" inputmode="numeric" min="0" step="1" placeholder="如 18400" value="' + (form.totalKm === '' ? '' : esc(String(form.totalKm))) + '"></div>' +
+        '<div class="field"><label for="rf-hev">HEV 里程（km）</label><input id="rf-hev" type="number" inputmode="numeric" min="0" step="1" placeholder="如 7850" value="' + (form.hevKm === '' ? '' : esc(String(form.hevKm))) + '"></div>' +
+      '</div>' +
+      '<div class="field" id="rf-items-wrap">' +
+        '<div class="lbl-row"><label>保养项目</label><span class="hint">带圆点的是已到期 / 快到期</span></div>' +
+        '<div class="chips" id="rf-chips">' + chipsHTML + '</div>' +
+      '</div>' +
+      '<div class="grid2">' +
+        '<div class="field"><label for="rf-cost">费用（元）</label><input id="rf-cost" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0 表示免费" value="' + esc(form.cost) + '"></div>' +
+        '<div class="field"><label>门店类型</label><div class="seg" id="rf-seg">' +
+          '<button type="button" data-seg="4s" class="' + (form.shopType === '4s' ? 'on' : '') + '">4S 店</button>' +
+          '<button type="button" data-seg="other" class="' + (form.shopType === 'other' ? 'on' : '') + '">其他门店</button>' +
+        '</div></div>' +
+      '</div>' +
+      '<div class="field"><label for="rf-shop">门店（选填）</label><input id="rf-shop" type="text" maxlength="30" placeholder="如 比亚迪 XX 4S 店" value="' + esc(form.shop) + '"></div>' +
+      '<div class="field"><label for="rf-note" id="rf-note-lbl">备注（选填）</label><textarea id="rf-note" maxlength="200" rows="2" placeholder="换了什么件、用了什么机油、师傅建议下次…">' + esc(form.note) + '</textarea></div>' +
+      '<div class="field">' +
+        '<div class="lbl-row"><label>官方 App 截图 / 票据</label><span class="hint" id="rf-attN"></span></div>' +
+        '<div class="atts" id="rf-atts"></div>' +
+        '<div class="hint" style="margin-top:7px">截图只保存在本机，不会上传；添加后自动压缩</div>' +
+      '</div>' +
+      '<div class="sheet-actions">' +
+        (editing ? '<button type="button" class="btn btn-danger-ghost" id="rf-del">删除</button>' : '') +
+        '<button type="submit" class="btn btn-primary" id="rf-submit">' + (editing ? '保存修改' : '保存记录') + '</button>' +
+      '</div>' +
+    '</form>');
+
+  function redrawAtts() {
+    var box = $('#rf-atts', ov);
+    box.innerHTML = form.attachments.map(function (a) {
+      return '<div class="att-edit"><img alt="" data-aid="' + esc(a.id) + '"><button type="button" class="att-x" data-rm="' + esc(a.id) + '" aria-label="移除">' + ICON.x + '</button></div>';
+    }).join('') + '<button type="button" class="att-add" id="rf-add">' + ICON.cam + '<span>添加截图</span></button>';
+    $('#rf-attN', ov).textContent = form.attachments.length ? '已加 ' + form.attachments.length + ' 张' : '';
+    $all('img[data-aid]', box).forEach(function (img) {
+      var id = img.getAttribute('data-aid');
+      Promise.resolve(attCache[id] || att.get(id)).then(function (url) {
+        if (url) { attCache[id] = url; img.src = url; }
+        else img.parentNode.classList.add('att-missing');
+      });
+    });
+    $('#rf-add', box).addEventListener('click', function () {
+      pickFiles(async function (files) {
+        var added = 0;
+        for (var i = 0; i < files.length; i++) {
+          var f = files[i];
+          if (!f.type || f.type.indexOf('image/') !== 0) { toast('只支持图片文件'); continue; }
+          if (f.size > 25 * 1024 * 1024) { toast('这张图太大了（>25MB），先压缩或裁剪一下'); continue; }
+          try {
+            var dataUrl = await compressImage(f, 1400, 0.72);
+            var id = 'a_' + uid();
+            await att.put(id, dataUrl);
+            attCache[id] = dataUrl;
+            form.attachments.push({ id: id, name: f.name || '截图', size: Math.round(dataUrl.length * 0.75) });
+            newAttIds.push(id);
+            added++;
+          } catch (err) {
+            console.warn(err);
+            toast('这张图片读取失败，换一张试试');
+          }
+        }
+        if (added) redrawAtts();
+      });
+    });
+    $all('[data-rm]', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-rm');
+        var idx = form.attachments.findIndex(function (a) { return a.id === id; });
+        if (idx < 0) return;
+        form.attachments.splice(idx, 1);
+        if (newAttIds.indexOf(id) >= 0) { newAttIds.splice(newAttIds.indexOf(id), 1); att.del(id); delete attCache[id]; }
+        else removedAttIds.push(id);
+        redrawAtts();
+      });
+    });
+  }
+  redrawAtts();
+
+  $all('#rf-chips .chip', ov).forEach(function (c) {
+    c.addEventListener('click', function () {
+      var id = c.getAttribute('data-chip');
+      var i = form.items.indexOf(id);
+      if (i >= 0) form.items.splice(i, 1); else form.items.push(id);
+      c.classList.toggle('on');
+    });
+  });
+  $all('#rf-seg button', ov).forEach(function (b) {
+    b.addEventListener('click', function () {
+      form.shopType = b.getAttribute('data-seg') === 'other' ? 'other' : '4s';
+      $all('#rf-seg button', ov).forEach(function (x) { x.classList.toggle('on', x === b); });
+    });
+  });
+
+  function syncType() {
+    var rp = form.type === 'repair';
+    var tt = $('#rf-title', ov); if (tt) tt.textContent = editing ? (rp ? '编辑维修记录' : '编辑保养记录') : (rp ? '记一笔维修' : '记一笔保养');
+    var dl = $('#rf-date-lbl', ov); if (dl) dl.textContent = rp ? '维修日期' : '保养日期';
+    var iw = $('#rf-items-wrap', ov); if (iw) iw.style.display = rp ? 'none' : '';
+    var nl = $('#rf-note-lbl', ov); if (nl) nl.textContent = rp ? '维修内容（必填）' : '备注（选填）';
+    var nt = $('#rf-note', ov); if (nt) nt.placeholder = rp ? '如：空调不制冷，更换压缩机总成（质保免费）' : '换了什么件、用了什么机油、师傅建议下次…';
+    var sb = $('#rf-submit', ov); if (sb) sb.textContent = editing ? '保存修改' : (rp ? '保存维修记录' : '保存保养记录');
+    $all('#rf-type button', ov).forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-type') === form.type); });
+  }
+  $all('#rf-type button', ov).forEach(function (b) {
+    b.addEventListener('click', function () {
+      form.type = b.getAttribute('data-type') === 'repair' ? 'repair' : 'maint';
+      syncType();
+    });
+  });
+  syncType();
+
+  // 未保存就关闭：清理本次新加的截图
+  ov._onClose = function () { newAttIds.forEach(function (id) { att.del(id); delete attCache[id]; }); };
+
+  if (editing) {
+    $('#rf-del', ov).addEventListener('click', function () {
+      confirmSheet({
+        title: '删除这条记录？',
+        msg: (editing.type === 'repair' ? '删除后无法恢复；维修记录不影响保养周期。' : '删除后无法恢复，相关项目的周期会重新按上一条记录（或提车日期）计算。'),
+        okText: '删除', danger: true,
+        onOk: function () {
+          var i = S.records.findIndex(function (x) { return x.id === editing.id; });
+          if (i >= 0) {
+            var rm = S.records[i];
+            S.records.splice(i, 1);
+            save();
+            (rm.attachments || []).forEach(function (a) { att.del(a.id); delete attCache[a.id]; });
+          }
+          newAttIds.forEach(function (id) { att.del(id); delete attCache[id]; });
+          ov._onClose = null;
+          closeSheet(ov); render(); toast('记录已删除');
+        }
+      });
+    });
+  }
+
+  $('#recForm', ov).addEventListener('submit', function (e) {
+    e.preventDefault();
+    var date = $('#rf-date', ov).value;
+    var ts = ($('#rf-total', ov).value || '').trim(), hs = ($('#rf-hev', ov).value || '').trim();
+    var cs = ($('#rf-cost', ov).value || '').trim();
+    var isRep = form.type === 'repair';
+    var noteVal = ($('#rf-note', ov).value || '').trim();
+    var total = Number(ts), hev = Number(hs);
+    if (!date) return toast(isRep ? '请选择维修日期' : '请选择保养日期');
+    if (date > todayStr()) return toast(isRep ? '维修日期不能晚于今天' : '保养日期不能晚于今天');
+    if (ts === '' || !isFinite(total) || total < 0) return toast('请填写总里程');
+    if (hs === '' || !isFinite(hev) || hev < 0) return toast('请填写 HEV 里程');
+    if (hev > total) return toast('HEV 里程不能大于总里程');
+    if (!isRep && !form.items.length) return toast('至少选择一个保养项目');
+    if (isRep && !noteVal) return toast('请填写维修内容');
+    var cost = null;
+    if (cs !== '') {
+      cost = Number(cs);
+      if (!isFinite(cost) || cost < 0) return toast('费用格式不对');
+      cost = Math.round(cost * 100) / 100;
+    }
+    var payload = {
+      type: form.type,
+      date: date, totalKm: Math.round(total), hevKm: Math.round(hev),
+      items: isRep ? [] : form.items.slice(), cost: cost, shop: ($('#rf-shop', ov).value || '').trim(),
+      shopType: form.shopType, note: noteVal,
+      attachments: form.attachments.map(function (a) { return { id: a.id, name: a.name || '', size: a.size || 0 }; })
+    };
+    if (editing) {
+      var i = S.records.findIndex(function (x) { return x.id === editing.id; });
+      if (i >= 0) S.records[i] = Object.assign({}, S.records[i], payload);
+      removedAttIds.forEach(function (id) { att.del(id); delete attCache[id]; });
+    } else {
+      S.records.push(Object.assign({ id: 'r_' + uid(), createdAt: Date.now() }, payload));
+    }
+    if (payload.totalKm > (Number(S.profile.totalKm) || 0)) { S.profile.totalKm = payload.totalKm; S.profile.mileUpdatedAt = todayStr(); }
+    if (payload.hevKm > (Number(S.profile.hevKm) || 0)) { S.profile.hevKm = payload.hevKm; S.profile.mileUpdatedAt = todayStr(); }
+    save();
+    ov._onClose = null;
+    closeSheet(ov); render();
+    toast(editing ? '记录已更新' : (isRep ? '已记下这次维修' : '已记下这次保养'));
+  });
+}
+
+/* ------------------------------ 截图识别（离线 OCR · 精诚养护档案） ------------------------------ */
+var ocrWorker = null, ocrLogCb = null;
+
+function fixOcrText(s) {
+  return String(s || '')
+    .replace(/[\uFF10-\uFF19]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/[\uFF21-\uFF3A\uFF41-\uFF5A]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/：/g, ':').replace(/，/g, ',').replace(/。/g, '.');
+}
+function ocrAsset(path) { return new URL('ocr/' + path, location.href).href; }
+function ocrSimd() {
+  try {
+    return typeof WebAssembly === 'object' && WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 127, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11]));
+  } catch (e) { return false; }
+}
+function ensureOcrWorker() {
+  if (ocrWorker) return Promise.resolve(ocrWorker);
+  if (!window.Tesseract) return Promise.reject(new Error('离线识别引擎未加载'));
+  var opts = {
+    workerPath: ocrAsset('worker.min.js'),
+    corePath: ocrAsset(ocrSimd() ? 'tesseract-core-simd-lstm.wasm.js' : 'tesseract-core-lstm.wasm.js'),
+    langPath: ocrAsset('lang'),
+    gzip: true,
+    cacheMethod: 'none',
+    logger: function (m) { if (ocrLogCb) ocrLogCb(m); }
+  };
+  return window.Tesseract.createWorker('chi_sim+eng', 1, opts).then(function (w) { ocrWorker = w; return w; });
+}
+function ocrRecognize(worker, canvas, onLog) {
+  ocrLogCb = onLog || null;
+  return worker.recognize(canvas).then(function (r) {
+    ocrLogCb = null;
+    return (r && r.data && r.data.text) || '';
+  }, function (e) { ocrLogCb = null; throw e; });
+}
+function ocrLoadImage(file) {
+  return new Promise(function (res, rej) {
+    var url = URL.createObjectURL(file);
+    var im = new Image();
+    im.onload = function () { res({ img: im, url: url }); };
+    im.onerror = function () { URL.revokeObjectURL(url); rej(new Error('图片读取失败')); };
+    im.src = url;
+  });
+}
+/* 把一块截图区域灰度化并拉伸对比度（把浅灰小字加深），再交给识别引擎 */
+function ocrSliceCanvas(img, sy, sh, scale) {
+  var sw = img.naturalWidth;
+  var tw = Math.max(1, Math.round(sw * scale)), th = Math.max(1, Math.round(sh * scale));
+  var c = document.createElement('canvas'); c.width = tw; c.height = th;
+  var ctx = c.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, tw, th);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, 0, sy, sw, sh, 0, 0, tw, th);
+  var id = ctx.getImageData(0, 0, tw, th), d = id.data;
+  var hist = new Uint32Array(256), n = 0, i, y;
+  for (i = 0; i < d.length; i += 4) { y = (d[i] * 299 + d[i + 1] * 587 + d[i + 2] * 114) / 1000 | 0; hist[y]++; n++; }
+  function pct(p) { var acc = 0, t = n * p; for (var k = 0; k < 256; k++) { acc += hist[k]; if (acc >= t) return k; } return 255; }
+  var lo = pct(0.02), hi = pct(0.98), span = Math.max(30, hi - lo);
+  for (i = 0; i < d.length; i += 4) {
+    y = (d[i] * 299 + d[i + 1] * 587 + d[i + 2] * 114) / 1000 | 0;
+    var o = (y - lo) * 255 / span; o = o < 0 ? 0 : (o > 255 ? 255 : o);
+    d[i] = d[i + 1] = d[i + 2] = o;
+  }
+  ctx.putImageData(id, 0, 0);
+  return c;
+}
+/* 长截图切片规划：只在空白行处下刀，避免把一行字切成两半导致识别丢字 */
+function ocrPlanSlices(img) {
+  var w = img.naturalWidth, h = img.naturalHeight;
+  var MAX_SLICE = 2400, MIN_SLICE = 1300;
+  if (h <= MAX_SLICE) return [{ y: 0, h: h }];
+  var sw = Math.min(120, w), sh = Math.max(1, Math.round(h * sw / w));
+  var c = document.createElement('canvas'); c.width = sw; c.height = sh;
+  var ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, sw, sh);
+  var d = ctx.getImageData(0, 0, sw, sh).data;
+  var has = new Uint8Array(sh), y, x, i, dark, lum;
+  for (y = 0; y < sh; y++) {
+    dark = 0;
+    for (x = 0; x < sw; x++) {
+      i = (y * sw + x) * 4;
+      lum = (d[i] * 299 + d[i + 1] * 587 + d[i + 2] * 114) / 1000;
+      if (lum < 160) dark++;
+    }
+    has[y] = dark > Math.max(1, sw * 0.008) ? 1 : 0;
+  }
+  function blankSrc(srcY) {
+    var sy = Math.floor(srcY * sh / h);
+    for (var k = 0; k < 2; k++) {
+      var yy = sy + k;
+      if (yy >= sh) return true;
+      if (has[yy]) return false;
+    }
+    return true;
+  }
+  var ranges = [], start = 0, guard = 0;
+  while (h - start > MAX_SLICE && guard++ < 60) {
+    var target = Math.min(start + MAX_SLICE - 120, h - 200);
+    var best = -1;
+    for (var off = 0; off <= 380; off += 6) {
+      var c1 = target + off, c2 = target - off;
+      if (c1 < start + MIN_SLICE && c2 < start + MIN_SLICE) break;
+      if (c1 > start + MIN_SLICE && c1 < h - 120 && blankSrc(c1)) { best = c1; break; }
+      if (c2 > start + MIN_SLICE && c2 < h - 120 && blankSrc(c2)) { best = c2; break; }
+    }
+    if (best < 0) best = Math.min(h - 100, start + MAX_SLICE);
+    var cut = Math.round(best * sh / h) * h / sh;
+    cut = Math.max(start + MIN_SLICE, Math.min(h - 100, cut));
+    // 向上下微调，确保切点落在采样空白行内
+    var sy0 = Math.floor(best * sh / h);
+    if (sy0 + 1 < sh && blankSrc(best)) {
+      // 取该采样空白行的中部
+      cut = (sy0 + 0.5) * h / sh;
+    }
+    cut = Math.round(cut);
+    if (cut <= start + 300) cut = Math.min(h - 100, start + MAX_SLICE);
+    ranges.push({ y: start, h: cut - start });
+    start = cut;
+  }
+  if (start < h) ranges.push({ y: start, h: h - start });
+  return ranges;
+}
+/* 逐段识别单张截图（长截图自动切片），返回合并后的文本行 */
+async function ocrReadImage(file, onStep, isAborted) {
+  var loaded = await ocrLoadImage(file);
+  try {
+    var img = loaded.img, w = img.naturalWidth, h = img.naturalHeight;
+    if (!w || !h) throw new Error('图片尺寸异常');
+    var ranges = ocrPlanSlices(img);
+    var scale = 1.5;
+    if (w * scale > 1800) scale = 1800 / w;
+    onStep && onStep({ msg: '正在加载识别引擎（首次约几秒）…', pct: 0.02 });
+    var worker = await ensureOcrWorker();
+    var lines = [];
+    for (var i = 0; i < ranges.length; i++) {
+      if (isAborted && isAborted()) throw new Error('aborted');
+      var base = i / ranges.length;
+      var label = ranges.length > 1 ? '正在识别第 ' + (i + 1) + ' / ' + ranges.length + ' 段…' : '正在识别文字…';
+      onStep && onStep({ msg: label, pct: base });
+      var canvas = ocrSliceCanvas(img, ranges[i].y, ranges[i].h, scale);
+      var txt = await ocrRecognize(worker, canvas, function (m) {
+        if (m && m.status === 'recognizing text') onStep && onStep({ msg: label, pct: (i + (m.progress || 0)) / ranges.length });
+      });
+      String(txt || '').split(/\r?\n/).forEach(function (ln) {
+        var t = ln.replace(/\s+/g, ' ').trim();
+        if (t) lines.push(t);
+      });
+    }
+    return lines;
+  } finally {
+    try { URL.revokeObjectURL(loaded.url); } catch (e) {}
+  }
+}
+function ocrNormLine(s) { return String(s || '').replace(/[\s·:：,，.。()（）]/g, ''); }
+/* 相邻切片的重叠区域会产生重复行：按「前文后缀 = 新文前缀」去掉 */
+function appendOcrLines(lines, text) {
+  var ls = String(text || '').split(/\r?\n/).map(function (x) { return x.replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+  var maxK = Math.min(6, lines.length, ls.length), k = 0;
+  for (var n = maxK; n >= 1; n--) {
+    var ok = true;
+    for (var j = 0; j < n; j++) {
+      if (ocrNormLine(lines[lines.length - n + j]) !== ocrNormLine(ls[j])) { ok = false; break; }
+    }
+    if (ok) { k = n; break; }
+  }
+  return lines.concat(ls.slice(k));
+}
+function ocrMapItems(text, vtype) {
+  var s = fixOcrText(String(text || '')) + ' ' + String(vtype || '');
+  var set = {};
+  if (/常规保养|常规检查|健诊|全车检查|检查/.test(s)) set.check = 1;
+  if (/机油|机滤/.test(s)) set.oil = 1;
+  if (/齿轮油|变速器|变速箱|EHS/i.test(s)) set.ehs = 1;
+  if (/制动液|刹车油/.test(s)) set.brake = 1;
+  if (/防冻液|冷却液/.test(s)) set.coolant = 1;
+  if (/燃油滤|汽油滤/.test(s)) set.fuel = 1;
+  if (/火花塞/.test(s)) set.spark = 1;
+  if (/空调滤|空调格/.test(s)) set.aircon = 1;
+  if (/空气滤|空气格/.test(s)) set.air = 1;
+  if (/常规保养|首保|免费保养/.test(s)) { set.check = 1; set.oil = 1; }
+  if (!Object.keys(set).length) { set.check = 1; set.oil = 1; }
+  return S.rules.map(function (r) { return r.id; }).filter(function (id) { return set[id]; });
+}
+/* 从 OCR 文本里解析「保养记录 / 维修记录」列表：日期 + 第N次保养/维修 + 门店 + 总里程 */
+function ocrParseList(text) {
+  var lines = fixOcrText(String(text || '')).split(/\r?\n/).map(function (x) { return x.replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+  var DATE_RE = /(?:^|[^\d])(20\d{2})\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})\s*日?/;
+  var TAG_RE = /第\s*(\d+)\s*次\s*(保养|维修)/;
+  var KM_RE = /总里程\s*[:：]?\s*([0-9][0-9,\. ]{2,9})\s*(?:km|k m|公里)/i;
+  var KM_RE2 = /总里程\s*[:：]?\s*([0-9][0-9,\.]{2,8})/;
+  var VT_RE = /(常规保养|首保|免费保养|一般维修|事故维修|钣金喷漆|常规检查)/;
+  var raw = [], cur = null;
+  for (var i = 0; i < lines.length; i++) {
+    var line = lines[i];
+    var dm = line.match(DATE_RE);
+    if (dm) {
+      var mo = Number(dm[2]), da = Number(dm[3]);
+      if (mo >= 1 && mo <= 12 && da >= 1 && da <= 31) {
+        if (cur) raw.push(cur);
+        cur = { date: dm[1] + '-' + pad2(mo) + '-' + pad2(da), tag: '', tagType: '', totalKm: null, vtype: '', shopLines: [], lines: [] };
+        var tm = line.match(TAG_RE);
+        if (tm) { cur.tag = '第' + tm[1] + '次' + tm[2]; cur.tagType = tm[2]; }
+        continue;
+      }
+    }
+    if (!cur) continue;
+    cur.lines.push(line);
+    var t2 = line.match(TAG_RE);
+    if (t2 && !cur.tag) { cur.tag = '第' + t2[1] + '次' + t2[2]; cur.tagType = t2[2]; }
+    var km = line.match(KM_RE) || line.match(KM_RE2);
+    if (km && cur.totalKm === null) {
+      var num = parseInt(String(km[1]).replace(/[^\d]/g, ''), 10);
+      if (isFinite(num) && num >= 100) cur.totalKm = num;
+    }
+    var vt = line.match(VT_RE);
+    if (vt && !cur.vtype) cur.vtype = vt[1];
+    // 门店：出现在「常规保养 / 总里程」之前的中文行，去掉标签/按钮/噪音
+    if (cur.totalKm === null && !cur.vtype && !t2 && !VT_RE.test(line)) {
+      var clean = line.replace(/再次预约|预约|^[|>\-·\s]+|[|>\-·\s]+$/g, '').trim();
+      if (clean.length >= 2 && clean.length <= 28 && /[\u4e00-\u9fa5A-Za-z]/.test(clean) &&
+          !/^(服务档案|保养记录|维修记录|取送车记录|海洋|车型|车架号|第\d+次)/.test(clean) && !/^[\d\s:.-]+$/.test(clean)) {
+        cur.shopLines.push(clean);
+      }
+    }
+  }
+  if (cur) raw.push(cur);
+
+  var out = [], seen = {};
+  raw.forEach(function (r) {
+    var tagType = r.tagType || (/维修/.test(r.vtype) ? '维修' : '');
+    if (!tagType && !r.vtype && r.totalKm === null) return; // 误识别的孤行
+    var isRepair = tagType === '维修' || (!tagType && /维修/.test(r.vtype));
+    var all = r.lines.join(' ');
+    var shop = r.shopLines.join('').replace(/\($/, '').trim();
+    var items = isRepair ? [] : ocrMapItems(all, r.vtype);
+    var cost = null;
+    var cm = all.match(/(?:结算金额|总金额|实付金额|实付|费用)[^\d¥￥]{0,4}[¥￥]?\s*([\d,]+(?:\.\d+)?)/) || all.match(/[¥￥]\s*([\d,]+(?:\.\d+)?)/);
+    if (cm) { var c = parseFloat(cm[1].replace(/,/g, '')); if (isFinite(c) && c >= 0) cost = c; }
+    var warn = [];
+    if (r.totalKm === null) warn.push('未识别到总里程');
+    if (!shop) warn.push('未识别到门店');
+    if (!r.tag && !r.vtype) warn.push('未识别到保养/维修类型');
+    var key = r.date + '|' + (isRepair ? 'repair' : 'maint');
+    if (seen[key]) return;
+    seen[key] = 1;
+    var note = '精诚养护档案' + (isRepair ? '·维修' : '') + (r.tag ? ' · ' + r.tag : '') + (r.vtype ? ' ｜ 类型：' + r.vtype : '') + (cost !== null ? ' ｜ 结算 ¥' + cost : '') + ' ｜ 截图识别，请核对';
+    out.push({ date: r.date, type: isRepair ? 'repair' : 'maint', tag: r.tag, vtype: r.vtype, totalKm: r.totalKm, hevKm: null, shop: shop, cost: cost, items: items, note: note, warn: warn });
+  });
+  return out;
+}
+function ocrNum(s) {
+  var v = parseFloat(String(s == null ? '' : s).replace(/[^\d.]/g, ''));
+  return isFinite(v) ? v : null;
+}
+/* 「结算单详情」截图：维修项目 / 维修材料（名称 + ¥金额 + 数量）、总金额 / 折扣金额 / 结算金额 */
+function ocrParseSettle(lines) {
+  var out = { names: [], proj: [], mats: [], total: null, discount: null, pay: null, detail: '' };
+  var inMat = false, lastIt = null;
+  for (var i = 0; i < lines.length; i++) {
+    var line = lines[i].replace(/\s+/g, ' ').trim();
+    if (!line) continue;
+    var lm = line.match(/^(总金额|折扣金额|结算金额)\s*[:：]?\s*[¥￥]?\s*([\d,]+(?:\.\d+)?)\s*$/);
+    if (lm) {
+      var v = ocrNum(lm[2]);
+      if (lm[1] === '总金额') out.total = v;
+      else if (lm[1] === '折扣金额') out.discount = v;
+      else out.pay = v;
+      lastIt = null;
+      continue;
+    }
+    var qm = line.match(/^数量\s*[:：]?\s*(\d+(?:\.\d+)?)\s*$/);
+    if (qm) { if (lastIt) lastIt.qty = ocrNum(qm[1]); continue; }
+    if (/^维修材料/.test(line)) { inMat = true; lastIt = null; }
+    else if (/^维修项目/.test(line)) { inMat = false; lastIt = null; }
+    var im = line.match(/^(.{2,40}?)\s*[¥￥]\s*([\d,]+(?:\.\d+)?)\s*$/);
+    if (!im) continue;
+    var name = im[1].replace(/[\s·]+$/g, '').replace(/\s+[A-Za-z]$/, '').trim();
+    name = name.replace(/皮动机油/g, '发动机油').replace(/制动机油/g, '制动液');
+    if (!name || /^(维修项目|维修材料|总金额|折扣金额|结算金额|工时|工时单价|数量|物料单价|金额|单价|小计)/.test(name) || /物料|单价|工时/.test(name)) { lastIt = null; continue; }
+    if (/^[\d.,\s]+$/.test(name)) { lastIt = null; continue; }
+    var it = { name: name, price: ocrNum(im[2]), qty: null };
+    (inMat ? out.mats : out.proj).push(it);
+    out.names.push(name);
+    lastIt = it;
+  }
+  var all = out.proj.concat(out.mats);
+  out.detail = all.map(function (x) {
+    return x.name + (x.qty && x.qty > 1 ? '×' + x.qty : '') + (x.price !== null ? ' ¥' + x.price : '');
+  }).join('、');
+  return out;
+}
+/* 「记录详情」截图：维保类型 / 开单时间 / 进店里程 / 结算金额 */
+function ocrParseRecordDetail(lines) {
+  var r = { date: '', totalKm: null, cost: null, vtype: '', shop: '', tag: '' };
+  for (var i = 0; i < lines.length; i++) {
+    var line = lines[i].replace(/\s+/g, ' ').trim();
+    if (/开单时间/.test(line) && !r.date) {
+      var dm = line.match(/(20\d{2})\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})/);
+      if (!dm && i + 1 < lines.length) dm = lines[i + 1].match(/(20\d{2})\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})/);
+      if (dm) {
+        var mo = Number(dm[2]), da = Number(dm[3]);
+        if (mo >= 1 && mo <= 12 && da >= 1 && da <= 31) r.date = dm[1] + '-' + pad2(mo) + '-' + pad2(da);
+      }
+    }
+    if (/进店里程/.test(line) && r.totalKm === null) {
+      var km = line.match(/([\d][\d,\. ]{2,9})\s*(?:km|k m|公里)/i) || line.match(/([\d][\d,\.]{2,8})/);
+      if (!km && i + 1 < lines.length) km = lines[i + 1].match(/([\d][\d,\.]{2,8})/);
+      if (km) { var n = parseInt(String(km[1]).replace(/[^\d]/g, ''), 10); if (isFinite(n) && n >= 100) r.totalKm = n; }
+    }
+    if (/结算金额/.test(line) && r.cost === null) {
+      var cm = line.match(/[¥￥]?\s*([\d,]+(?:\.\d+)?)/);
+      if (cm) r.cost = ocrNum(cm[1]);
+    }
+    if (/维保类[型别]/.test(line)) {
+      var v = line.replace(/^.*?维保类[型别]\s*/, '').trim();
+      var vm = v.match(/(常规保养|首保|免费保养|一般维修|事故维修|钣金喷漆|常规检查|机电维修|钣喷维修|其他维修|保养|维修|检查)/);
+      if (!vm && i + 1 < lines.length) vm = lines[i + 1].match(/(常规保养|首保|免费保养|一般维修|事故维修|钣金喷漆|常规检查|机电维修|钣喷维修|其他维修|保养|维修|检查)/);
+      if (vm) r.vtype = vm[1];
+    }
+  }
+  return r;
+}
+/* 把「记录详情」片段（可附带「结算单详情」片段）整理成预览用的记录对象 */
+function ocrDetailToRecord(r, sf) {
+  var vt = r.vtype || '';
+  var names = sf ? sf.names.join(' ') : '';
+  var isRepair = /维修/.test(vt) || /一般维修|事故维修|钣金|喷漆/.test(names);
+  var items;
+  if (isRepair) items = [];
+  else if (sf && sf.names.length) items = ocrMapItems(names + ' ' + vt, vt);
+  else items = ocrMapItems(vt || '常规保养', vt);
+  var cost = r.cost !== null ? r.cost : (sf ? sf.pay : null);
+  var parts = ['精诚养护档案'];
+  if (sf) {
+    if (sf.proj.length) parts.push('项目：' + sf.proj.map(function (x) { return x.name; }).join('、'));
+    if (sf.mats.length) parts.push('材料：' + sf.mats.map(function (x) { return x.name + (x.qty && x.qty > 1 ? '×' + x.qty : ''); }).join('、'));
+  }
+  if (cost !== null) {
+    var ct = '结算 ¥' + cost;
+    if (sf && sf.total !== null && sf.discount !== null && sf.discount > 0) ct += '（原价 ¥' + sf.total + '，优惠 ¥' + sf.discount + '）';
+    parts.push(ct);
+  }
+  parts.push('截图识别，请核对');
+  var note = parts.join(' ｜ ');
+  var warn = [];
+  if (!r.date) warn.push('未识别到开单时间');
+  if (r.totalKm === null) warn.push('未识别到进店里程');
+  if (!vt) warn.push('未识别到维保类型（已默认按保养处理，请核对）');
+  if (!sf) warn.push('未识别到结算单明细（可再选「结算单详情」截图一起识别）');
+  return {
+    date: r.date || '', type: isRepair ? 'repair' : 'maint', tag: r.tag || '', vtype: vt,
+    totalKm: r.totalKm, hevKm: null, shop: r.shop || '', cost: cost, items: items,
+    detail: sf ? sf.detail : '', note: note, warn: warn
+  };
+}
+/* OCR 文本总入口：既支持「保养记录/维修记录」列表截图，也支持单条「记录详情」「结算单详情」截图（chunks 为每张图各自的识别行） */
+function ocrParseRecords(text, chunks) {
+  var rawChunks = (chunks && chunks.length) ? chunks : [String(text || '').split(/\r?\n/)];
+  var listTexts = [], recFrags = [], settleFrags = [];
+  rawChunks.forEach(function (ls) {
+    var lines = (ls || []).map(function (x) { return String(x || '').replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+    if (!lines.length) return;
+    var t = lines.join('\n');
+    if (/结算单详情/.test(t) || (/维修项目/.test(t) && /维修材料|总金额/.test(t) && /结算金额/.test(t))) {
+      settleFrags.push(ocrParseSettle(lines));
+    } else if (/记录详情/.test(t) || (/开单时间/.test(t) && /进店里程/.test(t))) {
+      recFrags.push(ocrParseRecordDetail(lines));
+    } else {
+      listTexts.push(t);
+    }
+  });
+  var out = listTexts.length ? ocrParseList(listTexts.join('\n')) : [];
+  var seen = {};
+  out.forEach(function (r) { seen[r.date + '|' + r.type] = 1; });
+  recFrags.forEach(function (r) {
+    var sf = null;
+    for (var i = 0; i < settleFrags.length; i++) {
+      var st = settleFrags[i];
+      if (!st._used && r.cost !== null && st.pay !== null && Math.abs(st.pay - r.cost) < 0.01) { st._used = true; sf = st; break; }
+    }
+    var rec = ocrDetailToRecord(r, sf);
+    var k = rec.date ? rec.date + '|' + rec.type : '';
+    if (k && seen[k]) return;
+    if (k) seen[k] = 1;
+    out.push(rec);
+  });
+  settleFrags.forEach(function (st) {
+    if (!st._used) out.push(ocrDetailToRecord({ date: '', totalKm: null, cost: null, vtype: '', shop: '', tag: '' }, st));
+  });
+  return out;
+}
+function ocrHevEstimate(total) {
+  var n = Number(total), p = S.profile;
+  if (!(n > 0) || !(Number(p.totalKm) > 0) || !(Number(p.hevKm) > 0)) return '';
+  return String(Math.min(n, Math.round(n * Number(p.hevKm) / Number(p.totalKm))));
+}
+function openOcrImport() {
+  if (!window.Tesseract) { toast('识别引擎未加载，请使用完整应用包'); return; }
+  pickFiles(function (files) { startOcrImportSheet(files); });
+}
+function startOcrImportSheet(files) {
+  var aborted = false;
+  var ov = openSheet(sheetHead('从截图识别保养记录', '离线识别，图片和文字都不会上传') + '<div id="ocr-body"></div>');
+  ov._onClose = function () { aborted = true; };
+  var body = $('#ocr-body', ov);
+  var lastProgMsg = '';
+  function showProgress(msg, pct) {
+    var w = Math.max(3, Math.min(100, Math.round((pct || 0) * 100)));
+    var m = document.getElementById('ocr-msg'), b = document.getElementById('ocr-bar');
+    if (!m || !b || !document.getElementById('ocr-prog')) {
+      body.innerHTML = '<div class="ocr-progress" id="ocr-prog">' +
+        '<div class="ocr-pmsg" id="ocr-msg">' + esc(msg || '') + '</div>' +
+        '<div class="ocr-pbar"><i id="ocr-bar" style="width:' + w + '%"></i></div>' +
+        '<div class="hint">识别在本机离线进行，请保持屏幕常亮、先不要关闭此窗口。长截图会自动分段识别，需要稍等一会儿。</div>' +
+      '</div>';
+      lastProgMsg = msg || '';
+      return;
+    }
+    if ((msg || '') !== lastProgMsg) { m.textContent = msg || ''; lastProgMsg = msg || ''; }
+    b.style.width = w + '%';
+  }
+  function showError(title, msg) {
+    body.innerHTML = '<div class="ocr-err"><div class="t">' + esc(title) + '</div><div class="s">' + esc(msg) + '</div>' +
+      '<div class="sheet-actions"><button type="button" class="btn btn-secondary" id="ocr-retry">重新选图</button><button type="button" class="btn btn-primary" id="ocr-manual">手动记一笔</button></div></div>';
+    $('#ocr-retry', ov).onclick = function () { closeSheet(ov); pickFiles(function (fs) { startOcrImportSheet(fs); }); };
+    $('#ocr-manual', ov).onclick = function () { closeSheet(ov); openRecordForm({}); };
+  }
+  showProgress('准备识别…', 0.01);
+  (async function () {
+    try {
+      var imgs = files.filter(function (f) { return f && (!f.type || f.type.indexOf('image/') === 0); });
+      if (!imgs.length) { showError('没有选到图片', '请选择手机相册里的截图（PNG / JPG）。'); return; }
+      var lines = [], chunks = [];
+      for (var fi = 0; fi < imgs.length; fi++) {
+        if (aborted) return;
+        var txtLines = await ocrReadImage(imgs[fi], function (p) {
+          var base = fi / imgs.length;
+          showProgress((imgs.length > 1 ? '第 ' + (fi + 1) + '/' + imgs.length + ' 张 · ' : '') + p.msg, (base + (p.pct || 0) / imgs.length) * 0.97);
+        }, function () { return aborted; });
+        txtLines.forEach(function (ln) { lines = lines.concat(ln ? [ln] : []); });
+        chunks.push(txtLines.filter(Boolean));
+      }
+      if (aborted) return;
+      showProgress('正在整理识别结果…', 0.98);
+      var parsed = ocrParseRecords(lines.join('\n'), chunks);
+      if (!parsed.length) {
+        showError('没有识别出保养记录', '请确认截图是比亚迪 App「服务档案 → 保养记录 / 维修记录」的列表页（能看到日期、“第N次保养/维修”、门店和“总里程 xxxx km”），或单条记录的「记录详情」/「结算单详情」截图；长截图也可以。');
+        return;
+      }
+      showOcrPreview(parsed);
+    } catch (err) {
+      if (err && err.message === 'aborted') return;
+      console.warn(err);
+      showError('识别失败', ((err && err.message) ? err.message + '。' : '') + '可以重新选图再试，或直接手动录入。');
+    }
+  })();
+
+  function showOcrPreview(parsed) {
+    var rows = parsed.map(function (r) {
+      var dup = S.records.some(function (x) { return x.date === r.date && (x.type === 'repair' ? 'repair' : 'maint') === r.type; });
+      var kmStr = r.totalKm === null ? '' : String(r.totalKm);
+      return { checked: !dup && !!kmStr, dup: dup, date: r.date || '', type: r.type, tag: r.tag, totalKm: kmStr, hevKm: ocrHevEstimate(kmStr), shop: r.shop || '', cost: r.cost === null ? '' : String(r.cost), note: r.note || '', items: r.items.slice(), detail: r.detail || '', warn: r.warn || [] };
+    });
+    function rowHTML(r, i) {
+      var isRep = r.type === 'repair';
+      var chips = S.rules.map(function (ru) {
+        var on = r.items.indexOf(ru.id) >= 0;
+        return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-chip="' + ru.id + '">' + esc(ru.name) + '</button>';
+      }).join('');
+      var warnTxt = (r.warn && r.warn.length) ? '<div class="hint" style="color:#b45309;margin:0 0 8px">识别提示：' + esc(r.warn.join('；')) + '，请手动补全</div>' : '';
+      return '<div class="ocr-item' + (r.dup ? ' dup' : '') + '" data-i="' + i + '">' +
+        '<div class="ocr-item-hd">' +
+          '<label class="ocr-chk"><input type="checkbox" data-f="checked"' + (r.checked ? ' checked' : '') + '>导入</label>' +
+          '<span class="ocr-tag ' + (isRep ? 'repair' : 'maint') + '" data-role="badge">' + (isRep ? '维修' : '保养') + '</span>' +
+          '<span class="ocr-sub">' + (r.tag ? esc(r.tag) : '类型请核对') + '</span>' +
+          (r.dup ? '<span class="ocr-tag dup">已有同日同类记录</span>' : '') +
+        '</div>' +
+        '<div class="grid2">' +
+          '<div class="field"><label>日期</label><input type="date" data-f="date" max="' + todayStr() + '" value="' + esc(r.date) + '"></div>' +
+          '<div class="field"><label>类型</label><div class="seg" data-role="typeseg">' +
+            '<button type="button" data-v="maint" class="' + (isRep ? '' : 'on') + '">保养</button>' +
+            '<button type="button" data-v="repair" class="' + (isRep ? 'on' : '') + '">维修</button>' +
+          '</div></div>' +
+        '</div>' +
+        '<div class="grid2">' +
+          '<div class="field"><label>总里程（km）</label><input type="number" inputmode="numeric" min="0" step="1" data-f="totalKm" value="' + esc(r.totalKm) + '"></div>' +
+          '<div class="field"><label>HEV 里程（km，可改）</label><input type="number" inputmode="numeric" min="0" step="1" data-f="hevKm" value="' + esc(r.hevKm) + '"></div>' +
+        '</div>' +
+        '<div class="grid2">' +
+          '<div class="field"><label>费用（元，可空）</label><input type="number" inputmode="decimal" min="0" step="0.01" data-f="cost" value="' + esc(r.cost) + '"></div>' +
+          '<div class="field"><label>门店（可空）</label><input type="text" maxlength="40" data-f="shop" value="' + esc(r.shop) + '"></div>' +
+        '</div>' +
+        '<div class="field" data-role="items-wrap" style="' + (isRep ? 'display:none' : '') + '"><label>保养项目（计入周期）</label><div class="chips">' + chips + '</div></div>' +
+        (r.detail ? '<div class="hint" style="margin:0 0 8px">结算单明细：' + esc(String(r.detail).slice(0, 240)) + '</div>' : '') +
+        warnTxt +
+      '</div>';
+    }
+    function checkedCount() { return rows.filter(function (r) { return r.checked; }).length; }
+    body.innerHTML = '<div class="ocr-psum">识别到 <b>' + rows.length + '</b> 条记录。请逐条核对：勾选要导入的，直接修改识别错误的日期、里程、门店等；HEV 里程按你当前里程比例估算，可改。核对完点底部「导入选中」。</div>' +
+      '<div id="ocr-list">' + rows.map(rowHTML).join('') + '</div>' +
+      '<div class="ocr-actions"><button type="button" class="btn btn-secondary" id="ocr-cancel">取消</button><button type="button" class="btn btn-primary" id="ocr-ok">导入选中（' + checkedCount() + '）</button></div>';
+    var list = $('#ocr-list', ov);
+    function ctxOf(t) {
+      var item = t && t.closest && t.closest('.ocr-item');
+      if (!item) return null;
+      var idx = Number(item.getAttribute('data-i'));
+      return { item: item, r: rows[idx], idx: idx };
+    }
+    list.addEventListener('input', function (e) {
+      var t = e.target, c = ctxOf(t); if (!c) return;
+      var f = t.getAttribute('data-f');
+      if (f === 'checked') { c.r.checked = !!t.checked; $('#ocr-ok', ov).textContent = '导入选中（' + checkedCount() + '）'; return; }
+      if (f === 'totalKm') {
+        c.r.totalKm = t.value;
+        var hk = c.item.querySelector('[data-f="hevKm"]');
+        if (hk && !hk.value) { c.r.hevKm = ocrHevEstimate(t.value); hk.value = c.r.hevKm; }
+        return;
+      }
+      if (f) c.r[f] = t.value;
+    });
+    list.addEventListener('click', function (e) {
+      var t = e.target;
+      var segBtn = t.closest && t.closest('[data-role="typeseg"] button');
+      var chip = t.closest && t.closest('[data-chip]');
+      var c = ctxOf(t); if (!c) return;
+      if (segBtn) {
+        c.r.type = segBtn.getAttribute('data-v') === 'repair' ? 'repair' : 'maint';
+        c.item.querySelectorAll('[data-role="typeseg"] button').forEach(function (x) { x.classList.toggle('on', x === segBtn); });
+        var isRep = c.r.type === 'repair';
+        var badge = c.item.querySelector('[data-role="badge"]');
+        badge.className = 'ocr-tag ' + (isRep ? 'repair' : 'maint');
+        badge.textContent = isRep ? '维修' : '保养';
+        c.item.querySelector('[data-role="items-wrap"]').style.display = isRep ? 'none' : '';
+        return;
+      }
+      if (chip) {
+        var id = chip.getAttribute('data-chip');
+        var k = c.r.items.indexOf(id);
+        if (k >= 0) c.r.items.splice(k, 1); else c.r.items.push(id);
+        chip.classList.toggle('on');
+      }
+    });
+    $('#ocr-cancel', ov).onclick = function () { closeSheet(ov); };
+    $('#ocr-ok', ov).onclick = function () {
+      var picked = [];
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i]; if (!r.checked) continue;
+        var no = i + 1;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(r.date)) return toast('第 ' + no + ' 条：请填写日期');
+        if (r.date > todayStr()) return toast('第 ' + no + ' 条：日期不能晚于今天');
+        var km = Number(r.totalKm);
+        if (String(r.totalKm).trim() === '' || !isFinite(km) || km <= 0) return toast('第 ' + no + ' 条：请填写总里程');
+        var hv = String(r.hevKm).trim() === '' ? Number(ocrHevEstimate(km) || 0) : Number(r.hevKm);
+        if (!isFinite(hv) || hv < 0) return toast('第 ' + no + ' 条：HEV 里程格式不对');
+        if (hv > km) return toast('第 ' + no + ' 条：HEV 里程不能大于总里程');
+        var isRep = r.type === 'repair';
+        if (!isRep && !r.items.length) return toast('第 ' + no + ' 条：保养记录请至少选一个保养项目');
+        var cost = null;
+        if (String(r.cost).trim() !== '') {
+          cost = Number(r.cost);
+          if (!isFinite(cost) || cost < 0) return toast('第 ' + no + ' 条：费用格式不对');
+          cost = Math.round(cost * 100) / 100;
+        }
+        var shop = String(r.shop || '').trim();
+        picked.push({
+          id: 'r_' + uid(), type: r.type, date: r.date, totalKm: Math.round(km), hevKm: Math.round(hv),
+          items: isRep ? [] : r.items.slice(), cost: cost, shop: shop,
+          shopType: /比亚迪|4S|4s|服务店/.test(shop) ? '4s' : (shop ? 'other' : '4s'),
+          note: String(r.note || '').trim(), attachments: [], createdAt: Date.now()
+        });
+      }
+      if (!picked.length) return toast('请至少勾选一条记录');
+      picked.forEach(function (rec) {
+        S.records.push(rec);
+        if (rec.totalKm > (Number(S.profile.totalKm) || 0)) { S.profile.totalKm = rec.totalKm; S.profile.mileUpdatedAt = todayStr(); }
+        if (rec.hevKm > (Number(S.profile.hevKm) || 0)) { S.profile.hevKm = rec.hevKm; S.profile.mileUpdatedAt = todayStr(); }
+      });
+      save();
+      closeSheet(ov);
+      recFilter = 'all';
+      setRoute('records');
+      render();
+      toast('已导入 ' + picked.length + ' 条记录');
+    };
+  }
+}
+
+/* ------------------------------ 弹窗：周期规则 ------------------------------ */
+function openRuleSheet(id) {
+  var r = S.rules.find(function (x) { return x.id === id; });
+  var d = dueMap()[id];
+  if (!r || !d) return;
+  var mL = metricLabel(r.metric);
+  var metric = r.metric;
+  var lastTxt = d.last ? d.last.date + '（' + mL + ' ' + fmtKm(metric === 'hev' ? d.last.hevKm : d.last.totalKm) + ' km）' : '还没做过，按首次周期算';
+
+  var ov = openSheet(sheetHead('编辑周期 · ' + esc(r.name)) +
+    '<div class="rule-info">' +
+      '<div><span>上次保养</span><b>' + lastTxt + '</b></div>' +
+      '<div><span>下次到期</span><b>' + d.dueDate + ' / ' + mL + ' ' + fmtKm(d.dueKm) + ' km</b></div>' +
+      '<div><span>当前状态</span><b class="rem-' + d.status + '">' + remText(d) + '</b></div>' +
+    '</div>' +
+    '<div class="field"><label>里程口径</label><div class="seg" id="rs-metric">' +
+      '<button type="button" data-v="total" class="' + (metric === 'total' ? 'on' : '') + '">总里程</button>' +
+      '<button type="button" data-v="hev" class="' + (metric === 'hev' ? 'on' : '') + '">HEV 里程</button>' +
+    '</div></div>' +
+    '<div class="rule-block-t">首次保养（从提车日期起算）</div>' +
+    '<div class="grid2">' +
+      '<div class="field"><label for="rs-fm">几个月后</label><input id="rs-fm" type="number" inputmode="numeric" min="1" max="240" step="1" value="' + r.firstM + '"></div>' +
+      '<div class="field"><label for="rs-fk">多少公里后</label><input id="rs-fk" type="number" inputmode="numeric" min="1" step="1" value="' + r.firstKm + '"></div>' +
+    '</div>' +
+    '<div class="rule-block-t">之后每次（从上次保养起算）</div>' +
+    '<div class="grid2">' +
+      '<div class="field"><label for="rs-m">间隔月数</label><input id="rs-m" type="number" inputmode="numeric" min="1" max="240" step="1" value="' + r.m + '"></div>' +
+      '<div class="field"><label for="rs-k">间隔公里</label><input id="rs-k" type="number" inputmode="numeric" min="1" step="1" value="' + r.km + '"></div>' +
+    '</div>' +
+    (r.note ? '<div class="hint" style="margin:-4px 0 12px">' + esc(r.note) + '</div>' : '') +
+    '<div class="sheet-actions">' +
+      '<button type="button" class="btn btn-secondary" id="rs-reset">恢复默认</button>' +
+      '<button type="button" class="btn btn-primary" id="rs-save">保存规则</button>' +
+    '</div>');
+
+  $all('#rs-metric button', ov).forEach(function (b) {
+    b.addEventListener('click', function () {
+      metric = b.getAttribute('data-v') === 'hev' ? 'hev' : 'total';
+      $all('#rs-metric button', ov).forEach(function (x) { x.classList.toggle('on', x === b); });
+    });
+  });
+
+  function readInts() {
+    var fm = Math.round(Number($('#rs-fm', ov).value)), fk = Math.round(Number($('#rs-fk', ov).value));
+    var m = Math.round(Number($('#rs-m', ov).value)), k = Math.round(Number($('#rs-k', ov).value));
+    if (!(fm >= 1 && fm <= 240)) return { err: '首次月数请填 1–240' };
+    if (!(fk >= 1 && fk <= 999999)) return { err: '首次公里数请填正整数' };
+    if (!(m >= 1 && m <= 240)) return { err: '间隔月数请填 1–240' };
+    if (!(k >= 1 && k <= 999999)) return { err: '间隔公里数请填正整数' };
+    return { fm: fm, fk: fk, m: m, k: k };
+  }
+
+  $('#rs-save', ov).addEventListener('click', function () {
+    var v = readInts();
+    if (v.err) return toast(v.err);
+    r.metric = metric; r.firstM = v.fm; r.firstKm = v.fk; r.m = v.m; r.km = v.k;
+    save();
+    closeSheet(ov); render(); toast('周期已更新');
+  });
+  $('#rs-reset', ov).addEventListener('click', function () {
+    var dr = defaultRules().find(function (x) { return x.id === id; });
+    if (!dr) return;
+    r.metric = dr.metric; r.firstM = dr.firstM; r.firstKm = dr.firstKm; r.m = dr.m; r.km = dr.km;
+    save();
+    closeSheet(ov); render(); toast('已恢复默认周期');
+  });
+}
+
+/* ------------------------------ 备份 / 导入 / 日历 ------------------------------ */
+function downloadBlob(blob, name) {
+  // In the Android APK wrapper: hand the file to the native bridge, which saves it into 下载 (Downloads).
+  try {
+    if (window.AndroidSave && typeof blob.text === 'function') {
+      blob.text().then(function (t) { window.AndroidSave.save(name, blob.type || 'application/octet-stream', t); });
+      return;
+    }
+  } catch (e) {}
+  var a = document.createElement('a');
+  var url = URL.createObjectURL(blob);
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 900);
+}
+
+async function exportBackup() {
+  try {
+    var atts = {};
+    for (var i = 0; i < S.records.length; i++) {
+      var list = S.records[i].attachments || [];
+      for (var j = 0; j < list.length; j++) {
+        var v = attCache[list[j].id] || await att.get(list[j].id);
+        if (v) atts[list[j].id] = v;
+      }
+    }
+    var payload = { app: 'songplus-care', v: 1, exportedAt: new Date().toISOString(), state: S, attachments: atts };
+    downloadBlob(new Blob([JSON.stringify(payload)], { type: 'application/json' }), '宋PLUS养车记备份_' + todayStr() + '.json');
+    S.settings.lastBackupAt = todayStr();
+    save(); render();
+    toast('备份已导出（含 ' + Object.keys(atts).length + ' 张截图）');
+  } catch (e) {
+    console.warn(e);
+    toast('导出失败，请重试');
+  }
+}
+
+(function () {
+  var inp = document.getElementById('importFile');
+  inp.addEventListener('change', async function () {
+    var f = inp.files && inp.files[0];
+    inp.value = '';
+    if (!f) return;
+    try {
+      var data = JSON.parse(await f.text());
+      if (!data || data.app !== 'songplus-care' || !data.state || !Array.isArray(data.state.records)) return toast('这不是有效的备份文件');
+      var cnt = data.state.records.length;
+      confirmSheet({
+        title: '导入备份？',
+        msg: '将用备份覆盖当前全部数据（备份含 ' + cnt + ' 条保养记录），当前数据会被替换且无法撤销。',
+        okText: '覆盖导入', danger: true,
+        onOk: async function () {
+          try {
+            var atts = data.attachments || {};
+            Object.keys(attCache).forEach(function (k) { delete attCache[k]; });
+            for (var k in atts) { await att.put(k, atts[k]); attCache[k] = atts[k]; }
+            S = normalize(data.state);
+            S.settings.onboarded = true;
+            save();
+            sheetStack.slice().forEach(function (o) { closeSheet(o); });
+            setRoute('home');
+            toast('已导入 ' + cnt + ' 条记录');
+          } catch (err) { console.warn(err); toast('导入失败，数据未改动'); }
+        }
+      });
+    } catch (err) {
+      console.warn(err);
+      toast('备份文件解析失败');
+    }
+  });
+})();
+
+function icsEsc(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+function exportICS() {
+  var due = dueList();
+  var d = new Date();
+  var stamp = d.getUTCFullYear() + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate()) + 'T' + pad2(d.getUTCHours()) + pad2(d.getUTCMinutes()) + pad2(d.getUTCSeconds()) + 'Z';
+  var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SongPlusCare//CN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:宋PLUS 保养提醒'];
+  due.forEach(function (x) {
+    var start = x.dueDate.replace(/-/g, '');
+    var end = addDays(x.dueDate, 1).replace(/-/g, '');
+    var mL = metricLabel(x.metric);
+    L.push('BEGIN:VEVENT');
+    L.push('UID:' + x.id + '-' + start + '@songplus-care');
+    L.push('DTSTAMP:' + stamp);
+    L.push('DTSTART;VALUE=DATE:' + start);
+    L.push('DTEND;VALUE=DATE:' + end);
+    L.push('SUMMARY:' + icsEsc('保养提醒：' + x.name + '（宋PLUS DM-i）'));
+    L.push('DESCRIPTION:' + icsEsc(remText(x) + '；到期 ' + x.dueDate + ' 或 ' + mL + ' ' + fmtKm(x.dueKm) + ' km（以先到者为准）'));
+    L.push('BEGIN:VALARM');
+    L.push('TRIGGER:-P3D');
+    L.push('ACTION:DISPLAY');
+    L.push('DESCRIPTION:' + icsEsc(x.name + ' 再过 3 天到期'));
+    L.push('END:VALARM');
+    L.push('END:VEVENT');
+  });
+  L.push('END:VCALENDAR');
+  downloadBlob(new Blob([L.join('\r\n')], { type: 'text/calendar;charset=utf-8' }), '宋PLUS保养提醒.ics');
+  toast('已生成 ' + due.length + ' 个日历事件');
+}
+
+/* ------------------------------ 全局交互 ------------------------------ */
+document.addEventListener('click', function (e) {
+  var attEl = e.target.closest && e.target.closest('[data-att]');
+  if (attEl) { openLightbox(attEl.getAttribute('data-att')); return; }
+  var tabEl = e.target.closest && e.target.closest('[data-tab]');
+  if (tabEl) { setRoute(tabEl.getAttribute('data-tab')); return; }
+  var el = e.target.closest && e.target.closest('[data-act]');
+  if (!el) return;
+  var act = el.getAttribute('data-act');
+  if (act === 'editMile') openMileSheet();
+  else if (act === 'editCar') openCarSheet();
+  else if (act === 'goPlan') setRoute('plan');
+  else if (act === 'newRecord') openRecordForm({ type: recFilter === 'repair' ? 'repair' : 'maint' });
+  else if (act === 'ocrImport') openOcrImport();
+  else if (act === 'recFilter') {
+    var rfv = el.getAttribute('data-f');
+    recFilter = rfv === 'repair' ? 'repair' : (rfv === 'maint' ? 'maint' : 'all');
+    render();
+  }
+  else if (act === 'recordFromPlan') {
+    var ids = dueList().filter(function (d) { return d.status !== 'ok'; }).map(function (d) { return d.id; });
+    openRecordForm({ items: ids });
+  }
+  else if (act === 'editRec') {
+    var rid = el.getAttribute('data-id');
+    var rec = S.records.find(function (x) { return x.id === rid; });
+    if (rec) openRecordForm({ record: rec });
+  }
+  else if (act === 'editRule') openRuleSheet(el.getAttribute('data-id'));
+  else if (act === 'exportJSON') exportBackup();
+  else if (act === 'importJSON') document.getElementById('importFile').click();
+  else if (act === 'exportICS') exportICS();
+  else if (act === 'saveRemind') {
+    var ds = ($('#st-days') || {}).value, ks = ($('#st-km') || {}).value, hs = ($('#st-hev') || {}).value;
+    var d1 = Math.round(Number(ds)), k1 = Math.round(Number(ks)), h1 = Math.round(Number(hs));
+    if (!(d1 >= 1 && d1 <= 365)) return toast('提前天数请填 1–365');
+    if (ks === '' || !(k1 >= 0 && k1 <= 100000)) return toast('提前总里程请填 0–100000');
+    if (hs === '' || !(h1 >= 0 && h1 <= 100000)) return toast('提前 HEV 里程请填 0–100000');
+    S.settings.remindDays = d1; S.settings.remindKm = k1; S.settings.remindHevKm = h1;
+    save(); render(); toast('提醒设置已保存');
+  }
+});
+
+/* ------------------------------ 启动 ------------------------------ */
+function boot() {
+  if (QA.seed) S = demoState();
+  route = QA.route || 'home';
+  renderTabs();
+  render();
+  if (!S.settings.onboarded || !S.profile.purchaseDate) openOnboarding();
+  if (QA.after === 'recordForm') openRecordForm({ items: ['check', 'oil'] });
+  if (QA.after === 'rule') openRuleSheet('oil');
+  if (QA.after === 'editRec') openRecordForm({ record: S.records[0] });
+  if (QA.after === 'mile') openMileSheet();
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+}
+boot();
+</script>
+</body>
+</html>

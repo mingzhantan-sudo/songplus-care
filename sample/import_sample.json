@@ -1,0 +1,203 @@
+{
+ "app": "songplus-care",
+ "v": 1,
+ "exportedAt": "2027-01-01T00:00:00.000Z",
+ "state": {
+  "v": 1,
+  "profile": {
+   "model": "宋PLUS DM-i",
+   "plate": "粤B·D12345",
+   "purchaseDate": "2024-01-15",
+   "totalKm": 32000,
+   "hevKm": 12000,
+   "mileUpdatedAt": "2026-12-28"
+  },
+  "rules": [
+   {
+    "id": "check",
+    "name": "整车常规检查",
+    "short": "检",
+    "cat": "整车",
+    "metric": "total",
+    "firstM": 6,
+    "firstKm": 3500,
+    "m": 12,
+    "km": 7500,
+    "note": "手册整车保养：冷却水管、制动系统、底盘紧固、高压线束与充电接口、故障码/软件更新等 12 个月或 7500km；转向、悬架、灯光、EPS 等 24 个月或 15000km"
+   },
+   {
+    "id": "oil",
+    "name": "机油及机滤",
+    "short": "油",
+    "cat": "发动机",
+    "metric": "hev",
+    "firstM": 6,
+    "firstKm": 3500,
+    "m": 12,
+    "km": 5000,
+    "note": "手册：更换机油及机油滤清器，首保 6 个月或 3500km，后续每 12 个月或 5000km（HEV 里程）"
+   },
+   {
+    "id": "aircon",
+    "name": "空调滤芯/滤网",
+    "short": "空",
+    "cat": "整车",
+    "metric": "total",
+    "firstM": 6,
+    "firstKm": 3500,
+    "m": 12,
+    "km": 7500,
+    "note": "手册：普通滤网 / 高效过滤器 / PM2.5 滤网 / 静电过滤器（装有时）首保 6 个月或 3500km、后续每 12 个月或 7500km 检查，脏污或异味时更换"
+   },
+   {
+    "id": "air",
+    "name": "空气滤清器滤芯",
+    "short": "气",
+    "cat": "发动机",
+    "metric": "hev",
+    "firstM": 42,
+    "firstKm": 18500,
+    "m": 48,
+    "km": 30000,
+    "note": "手册：更换空气滤清器滤芯，首次 42 个月或 18500km，后续每 48 个月或 30000km（HEV 里程）"
+   },
+   {
+    "id": "fuel",
+    "name": "燃油滤清器",
+    "short": "燃",
+    "cat": "发动机",
+    "metric": "hev",
+    "firstM": 30,
+    "firstKm": 13500,
+    "m": 36,
+    "km": 15000,
+    "note": "手册：更换燃油滤清器，首次 30 个月或 13500km，后续每 36 个月或 15000km（HEV 里程）"
+   },
+   {
+    "id": "spark",
+    "name": "火花塞",
+    "short": "火",
+    "cat": "发动机",
+    "metric": "hev",
+    "firstM": 42,
+    "firstKm": 18500,
+    "m": 48,
+    "km": 30000,
+    "note": "手册：火花塞，首次 42 个月或 18500km，后续每 48 个月或 30000km（HEV 里程）"
+   },
+   {
+    "id": "brake",
+    "name": "制动液",
+    "short": "刹",
+    "cat": "整车",
+    "metric": "total",
+    "firstM": 24,
+    "firstKm": 40000,
+    "m": 24,
+    "km": 40000,
+    "note": "手册：每 2 年或 40000km 更换制动液；另每 12 个月或 7500km 检查制动液"
+   },
+   {
+    "id": "coolant",
+    "name": "冷却液",
+    "short": "冷",
+    "cat": "整车",
+    "metric": "total",
+    "firstM": 48,
+    "firstKm": 100000,
+    "m": 48,
+    "km": 100000,
+    "note": "手册：更换发动机冷却液及电控冷却液，每 4 年或 100000km 更换长效有机酸型冷却液"
+   },
+   {
+    "id": "ehs",
+    "name": "EHS 齿轮油",
+    "short": "齿",
+    "cat": "整车",
+    "metric": "total",
+    "firstM": 48,
+    "firstKm": 60000,
+    "m": 48,
+    "km": 60000,
+    "note": "手册：EHS 专用齿轮油每 4 年或 60000km 换油，每次换油同步更换滤清器滤芯总成"
+   }
+  ],
+  "records": [
+   {
+    "id": "r_demo1",
+    "type": "maint",
+    "date": "2024-07-18",
+    "totalKm": 6200,
+    "hevKm": 3560,
+    "items": [
+     "check",
+     "oil"
+    ],
+    "cost": 0,
+    "shop": "比亚迪 4S 店",
+    "shopType": "4s",
+    "note": "首保免费，更换机油机滤，全车检查",
+    "attachments": [],
+    "createdAt": 1752800000000
+   },
+   {
+    "id": "r_demo2",
+    "type": "maint",
+    "date": "2025-06-15",
+    "totalKm": 18500,
+    "hevKm": 7200,
+    "items": [
+     "check",
+     "oil",
+     "aircon"
+    ],
+    "cost": 498,
+    "shop": "比亚迪 4S 店",
+    "shopType": "4s",
+    "note": "常规保养 + 更换空调滤芯",
+    "attachments": [],
+    "createdAt": 1760000000000
+   },
+   {
+    "id": "r_demo3",
+    "type": "repair",
+    "date": "2025-08-02",
+    "totalKm": 21000,
+    "hevKm": 8200,
+    "items": [],
+    "cost": 0,
+    "shop": "比亚迪 4S 店",
+    "shopType": "4s",
+    "note": "左前门玻璃升降器卡滞，质保免费更换总成",
+    "attachments": [],
+    "createdAt": 1765000000000
+   },
+   {
+    "id": "r_demo4",
+    "type": "maint",
+    "date": "2026-06-20",
+    "totalKm": 31500,
+    "hevKm": 11800,
+    "items": [
+     "check",
+     "oil",
+     "brake"
+    ],
+    "cost": 856,
+    "shop": "比亚迪 4S 店",
+    "shopType": "4s",
+    "note": "常规保养，更换制动液",
+    "attachments": [],
+    "createdAt": 1782000000000
+   }
+  ],
+  "settings": {
+   "remindDays": 30,
+   "remindKm": 1000,
+   "remindHevKm": 500,
+   "onboarded": true,
+   "lastBackupAt": null
+  }
+ },
+ "attachments": {}
+}

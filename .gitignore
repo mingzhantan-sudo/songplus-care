@@ -1,0 +1,24 @@
+# 签名文件与密码（绝对不能提交）
+*.keystore
+*.keystore.pass
+*.jks
+keystore.properties
+
+# 构建中间产物
+android/build/
+android/assets/
+android/gen/
+*.apk.tmp
+
+# 本地 SDK / 压缩包 / IDE / 系统文件
+sdk/
+*.zip
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 个人数据（只应保存在自己手机上）
+import_byd.json
+*.backup.json
+.workbuddy/
