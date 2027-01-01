@@ -37,7 +37,7 @@
 
 ## 安装（Android）
 
-1. 下载 [`release/songplus-care-v1.17.apk`](release/songplus-care-v1.17.apk)（或到 Releases 页面下载最新版）。
+1. 下载 [`release/songplus-care-v1.22.apk`](release/songplus-care-v1.22.apk)（或到 Releases 页面下载最新版）。
 2. 传到手机后点击安装，按提示允许「安装未知来源应用」。
 3. 要求 Android 7.0（API 24）及以上；首次打开先在引导页选车型（默认 2021 款宋PLUS DM-i），再填写提车日期、当前里程和 HEV 里程。
 

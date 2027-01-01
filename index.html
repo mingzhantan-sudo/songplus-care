@@ -112,6 +112,7 @@ h2{margin:0}
 .rem-soon{color:var(--amber)}
 .rem-ok{color:var(--green)}
 .rem-missedFirst{color:#5b6673}
+.rem-off{color:#5b6673}
 .chev{color:#c3cfda;flex:none;display:grid;place-items:center;align-self:center}
 .chev svg{width:18px;height:18px}
 .pill{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;line-height:1.5;flex:none}
@@ -296,6 +297,11 @@ input:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0
 .m-item .m-name{font-size:14.5px;font-weight:650;color:var(--ink);display:block}
 .m-item .m-sub{font-size:12px;color:var(--muted);display:block;margin-top:2px}
 .m-item .m-tick{color:var(--brand);font-weight:800;flex:none}
+.m-item .m-thumb{width:64px;height:36px;flex:none;display:grid;place-items:center;overflow:visible}
+.m-item .m-thumb img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 1px 2px rgba(15,40,60,.14))}
+.m-item .m-thumb.ph{width:28px;height:28px;border-radius:8px;background:var(--brand-soft);color:var(--brand-d)}
+.m-item .m-thumb.ph svg{width:16px;height:16px}
+.m-item .m-txt{flex:1;min-width:0;text-align:left}
 .m-cur{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f6f8fb;border-radius:14px;padding:12px 14px}
 .m-cur b{font-size:14.5px}
 .m-cur span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
@@ -414,10 +420,11 @@ function rulesFromModel(model) {
     }
     return { id: id, name: d.name, short: d.short, cat: d.cat, metric: d.metric, firstM: a[0], firstKm: a[1], m: a[2], km: a[3], note: note };
   });
-  // 「其他项目」：手册预设里不写，但给每辆车保留一条可改名的自定义项目（如 轮胎换位、汽油清净剂），没人用就删掉
+  // 「其他项目」：手册预设里不写，但给每辆车保留一条可改名的自定义项目（如 轮胎换位、汽油清净剂）。
+  // 默认不参与提醒（off:true）——没改过名/没设周期前不会出现在到期清单里；点开改名并设周期后才开始提醒。
   list.push({ id: 'other', name: RULE_DEFS.other.name, short: RULE_DEFS.other.short, cat: RULE_DEFS.other.cat, metric: RULE_DEFS.other.metric,
-    firstM: 24, firstKm: 20000, m: 24, km: 20000,
-    note: '自定义项目：点开可改名称与周期（如 轮胎换位、空调清洗、汽油清净剂）。不记它也不影响其他项目的提醒。' });
+    firstM: 24, firstKm: 20000, m: 24, km: 20000, off: true,
+    note: '自定义项目：点开可改名称与周期（如 轮胎换位、空调清洗、汽油清净剂）。默认可不提醒；改名并设了周期后按周期提醒。' });
   return list;
 }
 function defaultRules() { return rulesFromModel(modelById(DEFAULT_MODEL_ID)); }
@@ -464,6 +471,7 @@ function normalizeRule(r) {
   r.firstM = n(r.firstM, 6); r.firstKm = n(r.firstKm, 5000);
   r.m = n(r.m, 12); r.km = n(r.km, 5000);
   r.metric = r.metric === 'hev' ? 'hev' : 'total';
+  if (r.off) r.off = true;
   return r;
 }
 function normalize(d) {
@@ -503,11 +511,12 @@ function normalize(d) {
   // 每辆车始终包含车型预设的项目 + 「其他项目」（可改名的自定义项），再跟用户自己加的项目
   if (!model) {
     var seen0 = {};
-    saved.forEach(function (sr) { if (sr && sr.id) { seen0[sr.id] = 1; rulesOut.push(normalizeRule(Object.assign({}, sr))); } });
+    saved.forEach(function (sr) { if (sr && sr.id) { seen0[sr.id] = 1; if (sr.id === 'other' && !sr.off && (sr.name || RULE_DEFS.other.name) === RULE_DEFS.other.name) sr = Object.assign({}, sr, { off: true }); rulesOut.push(normalizeRule(Object.assign({}, sr))); } });
     defaultRules().forEach(function (dr) { if (!seen0[dr.id]) rulesOut.push(dr); });
   } else {
     preset.forEach(function (dr) {
       var sr = saved.find(function (r) { return r && r.id === dr.id; });
+      if (sr && dr.id === 'other' && sr.off !== false && (sr.name || RULE_DEFS.other.name) === RULE_DEFS.other.name) { sr = Object.assign({}, sr, { off: true }); }
       rulesOut.push(sr ? normalizeRule(Object.assign({}, dr, sr, { id: dr.id })) : dr);
     });
     saved.forEach(function (sr) {
@@ -753,6 +762,8 @@ function computeDue() {
   var p = S.profile, st = S.settings;
   var maintRecs = S.records.filter(function (r) { return r.type !== 'repair'; });
   return S.rules.map(function (r) {
+    // 「其他项目」默认不参与提醒：除非用户改过名（设了自定义项目）或记过这个项目
+    var isOtherOff = r.id === 'other' && (r.off === true || !r.name || r.name === RULE_DEFS.other.name);
     var last = null;
     for (var i = 0; i < maintRecs.length; i++) {
       var rec = maintRecs[i];
@@ -764,6 +775,11 @@ function computeDue() {
     // 已购车一段时间、但本机还没有任何保养记录：说明首保大概率已在 4S 店做过，只是没记进来。
     // 这时首保项不再按「提车日期 + 首保时间」显示「已超 N 天」，而是提示：首保期已过，请补记第一次保养，之后按常规间隔算。
     // （新买的车、还没到首保期时，仍按提车日期 + 首保时间/里程正常倒计时；有记录后一律以最新一条记录起算。）
+    if (isOtherOff && !last) {
+      return { id: r.id, name: r.name, short: r.short, cat: r.cat, metric: r.metric, note: r.note,
+        firstM: r.firstM, firstKm: r.firstKm, m: r.m, km: r.km, last: null, metricVal: 0, first: false, state: 'off',
+        dueDate: '', dueKm: 0, remDays: 0, remKm: 0, status: 'off' };
+    }
     var firstDueDate = addMonths(p.purchaseDate || today, r.firstM);
     var firstRemDays = daysBetween(today, firstDueDate);
     var firstRemKm = r.firstKm - metricVal;
@@ -808,7 +824,7 @@ function computeDue() {
   });
 }
 function sortDue(list) {
-  var rank = { overdue: 0, soon: 1, ok: 2, missedFirst: 3 };
+  var rank = { overdue: 0, soon: 1, ok: 2, missedFirst: 3, off: 4 };
   return list.slice().sort(function (a, b) {
     return (rank[a.status] - rank[b.status]) || (a.remDays - b.remDays) || (a.remKm - b.remKm);
   });
@@ -817,6 +833,7 @@ function dueList() { return sortDue(computeDue()); }
 function dueMap() { var m = {}; computeDue().forEach(function (d) { m[d.id] = d; }); return m; }
 
 function remText(d) {
+  if (d.state === 'off') return '未启用 · 点开改名并设周期后开始提醒';
   if (d.state === 'firstMissed') return '首保期已过 · 补记一次首保后按常规周期算';
   var parts = [];
   if (d.remDays < 0) parts.push('已超 ' + (-d.remDays) + ' 天');
@@ -827,11 +844,12 @@ function remText(d) {
   else parts.push('里程还剩 ' + fmtKm(d.remKm) + ' km');
   return parts.join(' · ');
 }
-function pillClass(st) { return st === 'overdue' ? 'pill-red' : (st === 'soon' ? 'pill-amber' : (st === 'missedFirst' ? 'pill-gray' : 'pill-green')); }
+function pillClass(st) { return st === 'overdue' ? 'pill-red' : (st === 'soon' ? 'pill-amber' : ((st === 'missedFirst' || st === 'off') ? 'pill-gray' : 'pill-green')); }
 function pillText(d, plain) {
   if (d.status === 'overdue') return '已到期';
   if (d.status === 'soon') return '快到期';
   if (d.status === 'missedFirst') return '待补记首保';
+  if (d.status === 'off') return '未启用';
   return plain ? '正常' : ('还剩 ' + d.remDays + ' 天');
 }
 function stats() {
@@ -1198,12 +1216,14 @@ function planRowHTML(d, compact) {
     '<span class="lrow-main">' +
       '<span class="lrow-top"><span class="lrow-t">' + esc(d.name) + '</span><span class="pill ' + pillClass(d.status) + '">' + pillText(d, true) + '</span></span>' +
       (compact ? '' : '<span class="lrow-s">每 ' + d.m + ' 个月 或 ' + mL + ' ' + fmtKm(d.km) + ' km</span>') +
-      (d.state === 'firstMissed'
-        ? '<span class="lrow-s2">首保 ' + d.firstM + ' 个月 / ' + mL + ' ' + fmtKm(d.firstKm) + ' km（已过）</span>' +
-          '<span class="lrow-rem rem-missedFirst">补记一次首保后按常规周期算</span>'
-        : '<span class="lrow-s2">下次 ' + d.dueDate + ' · ' + mL + ' ' + fmtKm(d.dueKm) + ' km</span>' +
-          '<span class="lrow-rem rem-' + d.status + '">' + remText(d) + '</span>') +
-      (compact ? '' : '<span class="lrow-last">' + (d.last ? '上次保养 ' + d.last.date : (d.state === 'firstMissed' ? '' : '还没做过，按首次周期计算')) + '</span>') +
+      (d.state === 'off'
+        ? '<span class="lrow-rem rem-off">' + remText(d) + '</span>'
+        : (d.state === 'firstMissed'
+          ? '<span class="lrow-s2">首保 ' + d.firstM + ' 个月 / ' + mL + ' ' + fmtKm(d.firstKm) + ' km（已过）</span>' +
+            '<span class="lrow-rem rem-missedFirst">补记一次首保后按常规周期算</span>'
+          : '<span class="lrow-s2">下次 ' + d.dueDate + ' · ' + mL + ' ' + fmtKm(d.dueKm) + ' km</span>' +
+            '<span class="lrow-rem rem-' + d.status + '">' + remText(d) + '</span>')) +
+      (compact ? '' : (d.state === 'off' ? '' : '<span class="lrow-last">' + (d.last ? '上次保养 ' + d.last.date : (d.state === 'firstMissed' ? '' : '还没做过，按首次周期计算')) + '</span>')) +
     '</span>' +
     '<span class="chev">' + ICON.chev + '</span>' +
   '</button>';
@@ -1213,7 +1233,7 @@ function viewPlan() {
   var due = dueList();
   var todo = due.filter(function (d) { return d.status === 'overdue' || d.status === 'soon'; });
   var missed = due.filter(function (d) { return d.state === 'firstMissed'; });
-  var rest = due.filter(function (d) { return d.status === 'ok'; });
+  var rest = due.filter(function (d) { return d.status === 'ok' || d.status === 'off'; });
   var od = todo.filter(function (d) { return d.status === 'overdue'; }).length;
   var sd = todo.length - od;
 
@@ -1315,7 +1335,7 @@ function viewSettings() {
     '<div class="bk-note" style="margin-top:8px">记录页的「截图 / 售后单照片识别导入」使用内置离线 OCR（Tesseract，中文+英文语言包），支持比亚迪 App 精诚养护档案截图（列表长图 / 记录详情 / 结算单详情）和手机拍摄或扫描的纸质「售后结算单」照片；识别结果会先列出来供你核对修改，再写入记录。</div>' +
     '<div class="bk-note" style="margin-top:8px">支持多辆车：右上角车辆按钮（设置 / 计划 / 记录页也有入口）可添加、切换、编辑、删除车辆；每辆车各自保存车型、周期、里程与记录，备份按当前车导出，导入时可选「作为新车」或「覆盖当前车」。计划页的「其他项目」可改名当作自定义保养项（如轮胎换位、汽油清净剂）。</div>' +
     '<div class="bk-note" style="margin-top:8px">在设置等页面按系统返回键（或从屏幕边缘右划）会先回到首页，再返回一次即彻底退出应用，不保留后台运行。</div>' +
-    '<div class="bk-last">迪克养车 v1.17 · 本地离线运行</div>' +
+    '<div class="bk-last">迪克养车 v1.22 · 本地离线运行</div>' +
   '</div>';
 }
 
@@ -1606,11 +1626,23 @@ function openModelPicker(opts) {
   function renderList() {
     var list = MODEL_LIST.filter(function (m) { return m.brand === group; });
     $('#mp-list', ov).innerHTML = list.map(function (m) {
+      var hasImg = m.brand !== '通用模板';
+      var thumb = hasImg
+        ? '<span class="m-thumb"><img src="img/cars/' + esc(m.id) + '.webp" alt="" loading="lazy"></span>'
+        : '<span class="m-thumb ph">' + ICON.car + '</span>';
       return '<button type="button" class="m-item' + (m.id === picked ? ' on' : '') + '" data-mid="' + esc(m.id) + '">' +
-        '<span><span class="m-name">' + esc(m.name) + '</span><span class="m-sub">' + esc([m.gen, m.engine, m.drive, m.years !== '—' ? m.years + '款' : ''].filter(Boolean).join(' · ')) + '</span></span>' +
+        thumb +
+        '<span class="m-txt"><span class="m-name">' + esc(m.name) + '</span><span class="m-sub">' + esc([m.gen, m.engine, m.drive, m.years !== '—' ? m.years + '款' : ''].filter(Boolean).join(' · ')) + '</span></span>' +
         (m.id === picked ? '<span class="m-tick">✓</span>' : '') +
       '</button>';
     }).join('');
+    // 图加载失败 → 用通用车图标兜底
+    $all('#mp-list .m-thumb img', ov).forEach(function (img) {
+      img.addEventListener('error', function () {
+        var p = img.parentNode; if (!p) return;
+        p.classList.add('ph'); p.innerHTML = ICON.car;
+      });
+    });
     $all('[data-mid]', ov).forEach(function (b) {
       b.addEventListener('click', function () { picked = b.getAttribute('data-mid'); renderList(); renderDetail(); });
     });
@@ -1778,10 +1810,15 @@ function openRecordForm(opts) {
   var newAttIds = [], removedAttIds = [];
   var due = dueMap();
 
-  var chipsHTML = S.rules.map(function (r) {
+  var chipsHTML = S.rules.filter(function (r) {
+    // 「其他项目」默认未启用（off）：记录表单里不显示，避免误勾；已启用（改过名）或该记录已勾选时显示
+    var d = due[r.id];
+    if (r.id === 'other' && d && d.state === 'off' && form.items.indexOf('other') < 0) return false;
+    return true;
+  }).map(function (r) {
     var d = due[r.id];
     var sel = form.items.indexOf(r.id) >= 0;
-    var dot = (d && d.status !== 'ok') ? '<i class="cdot ' + d.status + '"></i>' : '';
+    var dot = (d && d.status !== 'ok' && d.status !== 'off') ? '<i class="cdot ' + d.status + '"></i>' : '';
     return '<button type="button" class="chip ' + (sel ? 'on' : '') + '" data-chip="' + r.id + '">' + dot + esc(r.name) + '</button>';
   }).join('');
 
@@ -2883,13 +2920,13 @@ function openRuleSheet(id) {
   if (!r || !d) return;
   var mL = metricLabel(r.metric);
   var metric = r.metric;
-  var lastTxt = d.last ? d.last.date + '（' + mL + ' ' + fmtKm(metric === 'hev' ? d.last.hevKm : d.last.totalKm) + ' km）' : '还没做过，按首次周期算';
+  var lastTxt = d.last ? d.last.date + '（' + mL + ' ' + fmtKm(metric === 'hev' ? d.last.hevKm : d.last.totalKm) + ' km）' : (d.state === 'off' ? '未启用' : '还没做过，按首次周期算');
 
   var ov = openSheet(sheetHead('编辑周期 · ' + esc(r.name)) +
     (id === 'other' ? '<div class="field"><label for="rs-name">项目名称</label><input id="rs-name" type="text" maxlength="12" value="' + esc(r.name) + '" placeholder="如 轮胎换位、汽油清净剂"></div><div class="hint" style="margin:-8px 0 12px">改个名字，就能当作你自己加的保养项目来记（如 轮胎换位、空调清洗、汽油清净剂）。</div>' : '') +
     '<div class="rule-info">' +
       '<div><span>上次保养</span><b>' + lastTxt + '</b></div>' +
-      '<div><span>下次到期</span><b>' + d.dueDate + ' / ' + mL + ' ' + fmtKm(d.dueKm) + ' km</b></div>' +
+      '<div><span>下次到期</span><b>' + (d.state === 'off' ? '未启用（改名并设周期后开始提醒）' : (d.dueDate + ' / ' + mL + ' ' + fmtKm(d.dueKm) + ' km')) + '</b></div>' +
       '<div><span>当前状态</span><b class="rem-' + d.status + '">' + remText(d) + '</b></div>' +
     '</div>' +
     '<div class="field"><label>里程口径</label><div class="seg" id="rs-metric">' +
@@ -2935,9 +2972,12 @@ function openRuleSheet(id) {
     if (id === 'other' && $('#rs-name', ov)) {
       var nm = ($('#rs-name', ov).value || '').trim();
       if (!nm) return toast('请填写项目名称');
-      r.name = nm; var ru = RULE_DEFS.other; r.short = nm.slice(0, 1);
+      // 改名 → 作为自定义项目启用；名字保持默认 → 仍不算启用（避免只是点了下保存就被提醒）
+      if (nm !== RULE_DEFS.other.name) { r.name = nm; r.short = nm.slice(0, 1); delete r.off; }
+      else { r.name = RULE_DEFS.other.name; r.short = RULE_DEFS.other.short; r.off = true; }
     }
     r.metric = metric; r.firstM = v.fm; r.firstKm = v.fk; r.m = v.m; r.km = v.k;
+    if (id === 'other' && r.name !== RULE_DEFS.other.name) delete r.off;
     save();
     closeSheet(ov); render(); toast('周期已更新');
   });
@@ -2945,7 +2985,7 @@ function openRuleSheet(id) {
     var dr = defaultRules().find(function (x) { return x.id === id; });
     if (!dr) return;
     r.metric = dr.metric; r.firstM = dr.firstM; r.firstKm = dr.firstKm; r.m = dr.m; r.km = dr.km;
-    if (id === 'other') { r.name = RULE_DEFS.other.name; r.short = RULE_DEFS.other.short; }
+    if (id === 'other') { r.name = RULE_DEFS.other.name; r.short = RULE_DEFS.other.short; r.off = true; } else delete r.off;
     save();
     closeSheet(ov); render(); toast('已恢复默认周期');
   });

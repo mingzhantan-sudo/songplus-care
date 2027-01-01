@@ -2,6 +2,8 @@ package com.songplus.care;
 
 import android.app.Activity;
 import android.content.ContentValues;
+import android.view.Display;
+import android.hardware.display.DisplayManager;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
@@ -11,6 +13,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.provider.MediaStore;
 import android.view.View;
+import android.view.WindowManager;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.webkit.JavascriptInterface;
@@ -57,6 +60,7 @@ public class MainActivity extends Activity {
         web.setBackgroundColor(0xFFEEF1F5);
         web.setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(web);
+        applyHighRefreshRate();
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -68,7 +72,7 @@ public class MainActivity extends Activity {
         s.setBuiltInZoomControls(false);
         s.setTextZoom(100);
         s.setMediaPlaybackRequiresUserGesture(false);
-        s.setCacheMode(WebSettings.LOAD_DEFAULT);
+        s.setCacheMode(WebSettings.LOAD_NO_CACHE);
         s.setUserAgentString(s.getUserAgentString() + " SongPlusCareApp/1.0");
 
         web.addJavascriptInterface(new Bridge(), "AndroidSave");
@@ -95,9 +99,35 @@ public class MainActivity extends Activity {
             }
         });
 
-        web.loadUrl("https://" + HOST + "/index.html");
+        web.loadUrl("https://" + HOST + "/index.html?v=" + System.currentTimeMillis());
     }
 
+    /** 在支持的机型上请求最高刷新率（120Hz 等），提高滑动流畅度。 */
+    private void applyHighRefreshRate() {
+        try {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return;
+            Display disp = getDisplay();
+            if (disp == null && getWindowManager() != null) disp = getWindowManager().getDefaultDisplay();
+            if (disp == null) return;
+            Display.Mode cur = disp.getMode();
+            if (cur == null) return;
+            int bestId = cur.getModeId();
+            float bestRate = cur.getRefreshRate();
+            for (Display.Mode m : disp.getSupportedModes()) {
+                if (m.getRefreshRate() > bestRate) {
+                    bestRate = m.getRefreshRate();
+                    bestId = m.getModeId();
+                }
+            }
+            Window w = getWindow();
+            if (w != null) {
+                WindowManager.LayoutParams lp = w.getAttributes();
+                lp.preferredDisplayModeId = bestId;
+                w.setAttributes(lp);
+            }
+        } catch (Exception ignored) {
+        }
+    }
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         if (requestCode == REQ_FILE) {
