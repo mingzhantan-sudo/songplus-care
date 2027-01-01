@@ -296,6 +296,35 @@ input:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0
 .m-cur b{font-size:14.5px}
 .m-cur span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
 
+/* ---------- 多车辆 / 车库 ---------- */
+.gar-btn{display:inline-flex;align-items:center;gap:5px;flex:none;max-width:46vw;height:34px;padding:0 11px;border-radius:999px;border:0;background:var(--brand-soft);color:var(--brand-d);font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gar-btn svg{width:15px;height:15px;flex:none}
+.gar-btn .g-name{overflow:hidden;text-overflow:ellipsis;max-width:30vw}
+.gar-btn .g-cnt{flex:none;font-size:11px;font-weight:700;background:var(--brand-d);color:#fff;border-radius:999px;padding:1px 6px}
+.sec-act{display:flex;align-items:center;gap:8px;flex:none}
+.sec-link.sm{font-size:12.5px}
+.gar-item{display:flex;align-items:center;gap:10px;padding:12px;border:1.5px solid var(--line);border-radius:16px;background:#fff;margin-bottom:10px;cursor:pointer}
+.gar-item.on{border-color:var(--brand);background:var(--brand-soft)}
+.gar-ico{width:40px;height:40px;border-radius:12px;background:var(--brand-soft);color:var(--brand-d);display:grid;place-items:center;font-weight:800;font-size:16px;flex:none}
+.gar-main{flex:1;min-width:0}
+.gar-name{font-size:15px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gar-sub{font-size:12px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gar-badges{display:flex;gap:6px;flex:none;align-items:center}
+.gar-pill{font-size:11px;font-weight:700;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.gar-pill.red{background:#fee2e2;color:#b91c1c}
+.gar-pill.amber{background:#fef3c7;color:#92400e}
+.gar-pill.green{background:#dcfce7;color:#166534}
+.gar-cur-tag{font-size:11px;font-weight:700;color:var(--brand-d);background:#fff;border-radius:999px;padding:2px 7px;border:1px solid var(--brand);vertical-align:2px;margin-left:2px}
+.gar-more{flex:none;width:30px;height:34px;border:0;border-radius:10px;background:#f1f5f9;color:var(--ink2);font-size:18px;line-height:1;cursor:pointer;padding:0}
+.gar-add{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:46px;border:1.5px dashed #c3cfda;border-radius:14px;background:#f8fafc;color:var(--brand-d);font-size:14px;font-weight:700;cursor:pointer;margin-top:2px}
+.gar-add svg{width:17px;height:17px}
+.gar-manage{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.gar-mbtn{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer}
+.gar-mbtn.danger{color:#b91c1c;border-color:#fecaca}
+.ob-extra{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f6f8fb;border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--ink2)}
+.ob-extra .grp{display:flex;gap:6px;flex:none}
+.ob-extra .gar-mbtn{height:32px;padding:0 10px}
+
 @media (max-width:359px){
   .hero-big{font-size:32px}
   .mile-num{font-size:23px}
@@ -333,13 +362,14 @@ var ICON = {
   plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
   x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>',
   chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
-  cam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3.2l1.4-2h6.8l1.4 2H20v11H4z"/><circle cx="12" cy="13.4" r="3.1"/></svg>'
+  cam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3.2l1.4-2h6.8l1.4 2H20v11H4z"/><circle cx="12" cy="13.4" r="3.1"/></svg>',
+  car: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 16.5v-4l2.2-4.2A2 2 0 0 1 7.5 7h9a2 2 0 0 1 1.8 1.3l2.2 4.2v4"/><path d="M3.5 12.5h17"/><circle cx="7" cy="16.5" r="1.6"/><circle cx="17" cy="16.5" r="1.6"/></svg>'
 };
 
 /* ------------------------------ 默认规则 ------------------------------ */
 /* 标准来源：比亚迪 App → 用户手册 → 保养周期表（整车保养 43 项 / 发动机保养 8 项，整理见 manual_standard.json）。
  * 发动机类按 HEV 里程计，整车类按总里程计；时间与里程以先到者为准，表中周期自购买日起算。 */
-var RULE_DEFS = {"check":{"name":"整车常规检查","short":"检","cat":"整车","metric":"total"},"oil":{"name":"机油及机滤","short":"油","cat":"发动机","metric":"hev"},"aircon":{"name":"空调滤芯/滤网","short":"空","cat":"整车","metric":"total"},"air":{"name":"空气滤清器滤芯","short":"气","cat":"发动机","metric":"hev"},"fuel":{"name":"燃油滤清器","short":"燃","cat":"发动机","metric":"hev"},"spark":{"name":"火花塞","short":"火","cat":"发动机","metric":"hev"},"brake":{"name":"制动液","short":"刹","cat":"整车","metric":"total"},"coolant":{"name":"冷却液","short":"冷","cat":"整车","metric":"total"},"ehs":{"name":"EHS 齿轮油","short":"齿","cat":"整车","metric":"total"},"rgear":{"name":"后驱齿轮油","short":"后","cat":"传动","metric":"total"},"diff":{"name":"前驱差速器油","short":"差","cat":"传动","metric":"total"},"battcool":{"name":"电池冷却液","short":"电","cat":"整车","metric":"total"}};
+var RULE_DEFS = {"check":{"name":"整车常规检查","short":"检","cat":"整车","metric":"total"},"oil":{"name":"机油及机滤","short":"油","cat":"发动机","metric":"hev"},"aircon":{"name":"空调滤芯/滤网","short":"空","cat":"整车","metric":"total"},"air":{"name":"空气滤清器滤芯","short":"气","cat":"发动机","metric":"hev"},"fuel":{"name":"燃油滤清器","short":"燃","cat":"发动机","metric":"hev"},"spark":{"name":"火花塞","short":"火","cat":"发动机","metric":"hev"},"brake":{"name":"制动液","short":"刹","cat":"整车","metric":"total"},"coolant":{"name":"冷却液","short":"冷","cat":"整车","metric":"total"},"ehs":{"name":"EHS 齿轮油","short":"齿","cat":"整车","metric":"total"},"rgear":{"name":"后驱齿轮油","short":"后","cat":"传动","metric":"total"},"diff":{"name":"前驱差速器油","short":"差","cat":"传动","metric":"total"},"battcool":{"name":"电池冷却液","short":"电","cat":"整车","metric":"total"},"other":{"name":"其他项目","short":"他","cat":"整车","metric":"total"}};
 var MODEL_LIST = [{"id":"qin_plus_dmi_2123","name":"秦PLUS DM-i（2021–2023款）","brand":"王朝网","gen":"DM 4.0","engine":"1.5L","drive":"前驱","years":"2021–2023","rules":{"check":[6,3500,12,7500],"oil":[6,3500,12,5000],"aircon":[6,3500,12,7500],"air":[42,18500,48,20000],"fuel":[30,13500,36,15000],"spark":[42,18500,36,15000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"2023 冠军版用户手册","note":"","notes":{},"short":"秦PLUS DM-i（2021–2023款）"},{"id":"qin_plus_dmi_2026","name":"2026款 秦PLUS DM-i","brand":"王朝网","gen":"DM 5.0","engine":"1.5L","drive":"前驱","years":"2026","rules":{"check":[6,5000,12,20000],"oil":[6,5000,12,10000],"aircon":[6,5000,12,20000],"air":[18,15000,24,20000],"fuel":[120,150000,120,150000],"spark":[42,35000,48,40000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"2026款用户手册","note":"","notes":{},"short":"2026款 秦PLUS DM-i"},{"id":"qin_plus_dmi_g3","name":"第三代 秦PLUS DM-i","brand":"王朝网","gen":"DM 5.0","engine":"1.5L","drive":"前驱","years":"2027","rules":{"check":[6,5000,12,20000],"oil":[6,5000,12,10000],"aircon":[6,5000,12,20000],"air":[24,20000,24,20000],"fuel":[18,15000,24,20000],"spark":[42,35000,48,40000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"第三代用户手册","note":"","notes":{},"short":"第三代 秦PLUS DM-i"},{"id":"qin_l_dmi","name":"秦L DM-i（2024–2026款）","brand":"王朝网","gen":"DM 5.0","engine":"1.5L","drive":"前驱","years":"2024–2026","rules":{"check":[6,5000,12,20000],"oil":[6,5000,12,10000],"aircon":[6,5000,12,20000],"air":[24,20000,24,20000],"fuel":[18,15000,24,20000],"spark":[42,35000,48,40000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"2026款用户手册","note":"空气滤芯按 2026 款手册为首次 24 个月/20000km；2024–2025 款为首次 18 个月/15000km","notes":{},"short":"秦L DM-i（2024–2026款）"},{"id":"qin_max_dmi","name":"秦MAX DM-i","brand":"王朝网","gen":"DM 5.0","engine":"1.5L","drive":"前驱","years":"2026","rules":{"check":[6,5000,12,20000],"oil":[6,5000,12,10000],"aircon":[6,5000,12,20000],"air":[24,20000,24,20000],"fuel":[120,150000,120,150000],"spark":[42,35000,48,40000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"用户手册","note":"","notes":{},"short":"秦MAX DM-i"},{"id":"song_plus_dmi_2021","name":"宋PLUS DM-i（2021款）","brand":"王朝网","gen":"DM 4.0","engine":"1.5L","drive":"前驱","years":"2021","rules":{"check":[6,3500,12,7500],"oil":[6,3500,12,5000],"aircon":[6,3500,12,7500],"air":[42,18500,48,30000],"fuel":[30,13500,36,15000],"spark":[42,18500,48,30000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"2021款随车《保养服务手册》","note":"","notes":{"check":"手册整车保养：冷却水管、制动系统、底盘紧固、高压线束与充电接口、故障码/软件更新等 12 个月或 7500km；转向、悬架、灯光、EPS 等 24 个月或 15000km","oil":"手册：更换机油及机油滤清器，首保 6 个月或 3500km，后续每 12 个月或 5000km（HEV 里程）","aircon":"手册：普通滤网 / 高效过滤器 / PM2.5 滤网 / 静电过滤器（装有时）首保 6 个月或 3500km、后续每 12 个月或 7500km 检查，脏污或异味时更换","air":"手册：更换空气滤清器滤芯，首次 42 个月或 18500km，后续每 48 个月或 30000km（HEV 里程）","fuel":"手册：更换燃油滤清器，首次 30 个月或 13500km，后续每 36 个月或 15000km（HEV 里程）","spark":"手册：火花塞，首次 42 个月或 18500km，后续每 48 个月或 30000km（HEV 里程）","brake":"手册：每 2 年或 40000km 更换制动液；另每 12 个月或 7500km 检查制动液","coolant":"手册：更换发动机冷却液及电控冷却液，每 4 年或 100000km 更换长效有机酸型冷却液","ehs":"手册：EHS 专用齿轮油每 4 年或 60000km 换油，每次换油同步更换滤清器滤芯总成"},"short":"宋PLUS DM-i（2021款）"},{"id":"song_plus_dmi_2025","name":"宋PLUS DM-i（2025款 / 智驾版）","brand":"王朝网","gen":"DM 5.0","engine":"1.5L","drive":"前驱","years":"2025","rules":{"check":[6,5000,12,20000],"oil":[6,5000,12,10000],"aircon":[6,5000,12,20000],"air":[18,15000,24,20000],"fuel":null,"spark":[42,35000,48,40000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"2025款、智驾版用户手册","note":"该款手册未列燃油滤清器更换项（集成在燃油泵上，按需维护）","notes":{},"short":"宋PLUS DM-i（2025款 / 智驾版）"},{"id":"song_pro_dmi_2224","name":"宋Pro DM-i（2022–2024款 冠军版/荣耀版）","brand":"王朝网","gen":"DM 4.0","engine":"1.5L","drive":"前驱","years":"2022–2024","rules":{"check":[6,3500,12,7500],"oil":[6,3500,12,5000],"aircon":[6,3500,12,7500],"air":[42,18500,48,20000],"fuel":[30,13500,36,15000],"spark":[42,18500,48,20000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"冠军版&荣耀版用户手册","note":"","notes":{},"short":"宋Pro DM-i（2022–2024款 冠军版/荣耀版）"},{"id":"song_pro_dmi_g2","name":"第二代 宋Pro DM-i（2024–2025款）","brand":"王朝网","gen":"DM 5.0","engine":"1.5L","drive":"前驱","years":"2024–2025","rules":{"check":[6,5000,12,20000],"oil":[6,5000,12,10000],"aircon":[6,5000,12,20000],"air":[18,15000,24,20000],"fuel":null,"spark":[42,35000,48,40000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"第二代用户手册","note":"该款手册未列燃油滤清器更换项（集成在燃油泵上，按需维护）","notes":{},"short":"第二代 宋Pro DM-i（2024–2025款）"},{"id":"song_pro_dmi_2026","name":"2026款 宋Pro DM-i / 飞驰版","brand":"王朝网","gen":"DM 5.0","engine":"1.5L","drive":"前驱","years":"2026","rules":{"check":[6,5000,12,20000],"oil":[6,5000,12,10000],"aircon":[6,5000,12,20000],"air":[24,20000,24,20000],"fuel":[120,150000,120,150000],"spark":[42,35000,48,40000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"2026款、飞驰版用户手册","note":"","notes":{},"short":"2026款 宋Pro DM-i / 飞驰版"},{"id":"song_l_dmi","name":"宋L DM-i（2024–2026款）","brand":"王朝网","gen":"DM 5.0","engine":"1.5L","drive":"前驱","years":"2024–2026","rules":{"check":[6,5000,12,20000],"oil":[6,5000,12,10000],"aircon":[6,5000,12,20000],"air":[18,15000,24,20000],"fuel":[18,15000,24,20000],"spark":[42,35000,48,40000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"用户手册","note":"","notes":{},"short":"宋L DM-i（2024–2026款）"},{"id":"song_ultra_dmi","name":"宋Ultra DM-i","brand":"王朝网","gen":"DM 5.0","engine":"1.5L","drive":"前驱","years":"2026","rules":{"check":[6,5000,12,20000],"oil":[6,5000,12,10000],"aircon":[6,5000,12,20000],"air":[18,15000,24,20000],"fuel":null,"spark":[42,35000,48,40000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"用户手册","note":"该款手册未列燃油滤清器更换项（集成在燃油泵上，按需维护）","notes":{},"short":"宋Ultra DM-i"},{"id":"han_dmi_2024","name":"汉DM-i（2024款荣耀版）","brand":"王朝网","gen":"DM 4.0","engine":"1.5Ti","drive":"前驱","years":"2024","rules":{"check":[6,3500,12,7500],"oil":[6,3500,12,5000],"aircon":[6,3500,12,7500],"air":[42,18500,48,20000],"fuel":[30,13500,36,15000],"spark":[42,18500,48,20000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"2024款荣耀版用户手册","note":"","notes":{},"short":"汉DM-i（2024款荣耀版）"},{"id":"han_dmp_2024","name":"汉DM-p（2024款荣耀版）","brand":"王朝网","gen":"DM 4.0","engine":"1.5Ti","drive":"四驱","years":"2024","rules":{"check":[6,3500,12,7500],"oil":[6,3500,12,5000],"aircon":[6,3500,12,7500],"air":[42,18500,48,20000],"fuel":[30,13500,36,15000],"spark":[42,18500,48,20000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000],"rgear":[48,40000,48,40000],"battcool":[24,40000,24,100000]},"src":"2024款荣耀版用户手册","note":"后驱电动总成齿轮油手册仅规定每 40000km 换油（无时间间隔，按 4 年提醒）；动力电池冷却液带 * 号，按随车配置核对","notes":{},"short":"汉DM-p（2024款荣耀版）"},{"id":"han_dmi_2025","name":"2025款 汉DM-i","brand":"王朝网","gen":"DM 5.0","engine":"1.5Ti","drive":"前驱","years":"2025","rules":{"check":[6,5000,12,20000],"oil":[6,5000,12,10000],"aircon":[6,5000,12,20000],"air":[18,15000,24,20000],"fuel":[18,15000,24,20000],"spark":[42,35000,48,40000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"2025款用户手册","note":"","notes":{},"short":"2025款 汉DM-i"},{"id":"han_dmi_2026z","name":"汉DM-i 智驾版 / 长续航版","brand":"王朝网","gen":"DM 5.0","engine":"1.5Ti","drive":"前驱","years":"2025–2026","rules":{"check":[6,5000,12,20000],"oil":[6,5000,12,10000],"aircon":[6,5000,12,20000],"air":[18,15000,24,20000],"fuel":[120,150000,120,150000],"spark":[42,35000,48,40000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"智驾版、长续航版用户手册","note":"","notes":{},"short":"汉DM-i 智驾版 / 长续航版"},{"id":"han_l_dm","name":"汉L DM（DM-i / DM-p）","brand":"王朝网","gen":"DM 5.0","engine":"1.5Ti","drive":"前驱/四驱","years":"2025–2026","rules":{"check":[6,5000,12,20000],"oil":[6,5000,12,10000],"aircon":[6,5000,12,20000],"air":[18,15000,24,20000],"fuel":[18,15000,24,20000],"spark":[42,35000,48,40000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"汉L DM 用户手册","note":"","notes":{},"short":"汉L DM（DM-i / DM-p）"},{"id":"tang_dmi_2324","name":"唐DM-i（2023–2024款 冠军版/荣耀版）","brand":"王朝网","gen":"DM 4.0","engine":"1.5Ti","drive":"前驱","years":"2023–2024","rules":{"check":[6,3500,12,7500],"oil":[6,3500,12,5000],"aircon":[6,3500,12,7500],"air":[42,18500,48,20000],"fuel":[30,13500,36,15000],"spark":[42,18500,48,20000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"冠军版、荣耀版用户手册","note":"","notes":{},"short":"唐DM-i（2023–2024款 冠军版/荣耀版）"},{"id":"tang_dmp_2324","name":"唐DM-p（2023–2024款 冠军版/荣耀版）","brand":"王朝网","gen":"DM 4.0","engine":"1.5Ti","drive":"四驱","years":"2023–2024","rules":{"check":[6,3500,12,7500],"oil":[6,3500,12,5000],"aircon":[6,3500,12,7500],"air":[42,18500,48,20000],"fuel":[30,13500,36,15000],"spark":[42,18500,48,20000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000],"rgear":[48,40000,48,40000],"battcool":[24,40000,24,100000]},"src":"冠军版、荣耀版用户手册","note":"后驱电动总成齿轮油手册仅规定每 40000km 换油（无时间间隔，按 4 年提醒）","notes":{},"short":"唐DM-p（2023–2024款 冠军版/荣耀版）"},{"id":"tang_dmi_2025","name":"2025款 唐DM-i / 唐DM-i 智驾版","brand":"王朝网","gen":"DM 5.0","engine":"1.5Ti","drive":"前驱","years":"2025","rules":{"check":[6,5000,12,20000],"oil":[6,5000,12,10000],"aircon":[6,5000,12,20000],"air":[18,15000,24,20000],"fuel":[18,15000,24,20000],"spark":[42,35000,48,40000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"2025款、智驾版用户手册","note":"","notes":{},"short":"2025款 唐DM-i / 唐DM-i 智驾版"},{"id":"tang_l_dmi","name":"唐L DM-i","brand":"王朝网","gen":"DM 5.0","engine":"1.5Ti","drive":"前驱","years":"2025–2026","rules":{"check":[6,5000,12,20000],"oil":[6,5000,12,10000],"aircon":[6,5000,12,20000],"air":[18,15000,24,20000],"fuel":[120,150000,120,150000],"spark":[42,35000,48,40000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"唐L DM 用户手册","note":"","notes":{},"short":"唐L DM-i"},{"id":"tang_l_dmp","name":"唐L DM-p","brand":"王朝网","gen":"DM 5.0","engine":"1.5Ti","drive":"四驱","years":"2025–2026","rules":{"check":[6,5000,12,20000],"oil":[6,5000,12,10000],"aircon":[6,5000,12,20000],"air":[18,15000,24,20000],"fuel":[120,150000,120,150000],"spark":[42,35000,48,40000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000],"rgear":[48,60000,48,60000]},"src":"唐L DM 用户手册","note":"后驱电动总成齿轮油（*）为四驱 DM-p 车型项目","notes":{},"short":"唐L DM-p"},{"id":"xia_dmi","name":"夏（2025款）","brand":"王朝网","gen":"DM 5.0","engine":"1.5Ti","drive":"前驱","years":"2025","rules":{"check":[6,5000,12,20000],"oil":[6,5000,12,10000],"aircon":[6,5000,12,20000],"air":[18,15000,24,20000],"fuel":[120,150000,120,150000],"spark":[42,35000,48,40000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"夏用户手册","note":"","notes":{},"short":"夏（2025款）"},{"id":"destroyer05","name":"驱逐舰05（2022–2024款）","brand":"海洋网","gen":"DM 4.0","engine":"1.5L","drive":"前驱","years":"2022–2024","rules":{"check":[6,3500,12,7500],"oil":[6,3500,12,5000],"aircon":[6,3500,12,7500],"air":[42,18500,48,20000],"fuel":[30,13500,36,15000],"spark":[42,18500,48,30000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"驱逐舰05 23款用户手册","note":"","notes":{},"short":"驱逐舰05（2022–2024款）"},{"id":"frigate07","name":"护卫舰07（2022–2024款）","brand":"海洋网","gen":"DM 4.0","engine":"1.5Ti","drive":"前驱","years":"2022–2024","rules":{"check":[6,3500,12,7500],"oil":[6,3500,12,5000],"aircon":[6,3500,12,7500],"air":[42,18500,48,30000],"fuel":[30,13500,36,15000],"spark":[42,18500,48,30000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"护卫舰07用户手册","note":"","notes":{},"short":"护卫舰07（2022–2024款）"},{"id":"seal_dmi","name":"海豹DM-i（2023–2024款）","brand":"海洋网","gen":"DM 4.0","engine":"1.5L/1.5Ti","drive":"前驱","years":"2023–2024","rules":{"check":[6,3500,12,7500],"oil":[6,3500,12,5000],"aircon":[6,3500,12,7500],"air":[42,18500,48,20000],"fuel":[30,13500,36,15000],"spark":[42,18500,48,20000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"海豹DM-i用户手册","note":"","notes":{},"short":"海豹DM-i（2023–2024款）"},{"id":"seal06_dmi","name":"海豹06 DM-i（2024–2026款）","brand":"海洋网","gen":"DM 5.0","engine":"1.5L","drive":"前驱","years":"2024–2026","rules":{"check":[6,5000,12,20000],"oil":[6,5000,12,10000],"aircon":[6,5000,12,20000],"air":[18,15000,24,20000],"fuel":[18,15000,24,20000],"spark":[42,35000,48,40000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"海豹06 DM-i 用户手册","note":"","notes":{},"short":"海豹06 DM-i（2024–2026款）"},{"id":"seal06_dmi_tour","name":"海豹06 DM-i 旅行版","brand":"海洋网","gen":"DM 5.0","engine":"1.5L","drive":"前驱","years":"2025–2026","rules":{"check":[6,5000,12,20000],"oil":[6,5000,12,10000],"aircon":[6,5000,12,20000],"air":[18,15000,24,20000],"fuel":[120,150000,120,150000],"spark":[42,35000,48,40000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"旅行版用户手册","note":"","notes":{},"short":"海豹06 DM-i 旅行版"},{"id":"seal06_dmi_cx","name":"海豹06 DM-i 超享版 / 2027款","brand":"海洋网","gen":"DM 5.0","engine":"1.5L","drive":"前驱","years":"2026–2027","rules":{"check":[6,5000,12,20000],"oil":[6,5000,12,10000],"aircon":[6,5000,12,20000],"air":[24,20000,24,20000],"fuel":[18,15000,24,20000],"spark":[42,35000,48,40000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"超享版、2027款用户手册","note":"","notes":{},"short":"海豹06 DM-i 超享版 / 2027款"},{"id":"seal07_dmi","name":"海豹07 DM-i（2024–2026款）","brand":"海洋网","gen":"DM 5.0","engine":"1.5L/1.5Ti","drive":"前驱","years":"2024–2026","rules":{"check":[6,5000,12,20000],"oil":[6,5000,12,10000],"aircon":[6,5000,12,20000],"air":[18,15000,24,20000],"fuel":null,"spark":[42,35000,48,40000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"海豹07 DM-i 用户手册","note":"该款手册未列燃油滤清器更换项（集成在燃油泵上，按需维护）","notes":{},"short":"海豹07 DM-i（2024–2026款）"},{"id":"seal05_dmi","name":"海豹05 DM-i（2025–2026款）","brand":"海洋网","gen":"DM 5.0","engine":"1.5L","drive":"前驱","years":"2025–2026","rules":{"check":[6,5000,12,20000],"oil":[6,5000,12,10000],"aircon":[6,5000,12,20000],"air":[18,15000,24,20000],"fuel":null,"spark":[42,35000,48,40000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"海豹05 DM-i 用户手册","note":"该款手册未列燃油滤清器更换项（集成在燃油泵上，按需维护）","notes":{},"short":"海豹05 DM-i（2025–2026款）"},{"id":"seal08_dmi","name":"海豹08 DM-i","brand":"海洋网","gen":"DM 5.0","engine":"1.5Ti","drive":"前驱","years":"2026","rules":{"check":[6,5000,12,20000],"oil":[6,5000,12,10000],"aircon":[6,5000,12,20000],"air":[18,15000,24,20000],"fuel":[120,150000,120,150000],"spark":[42,35000,48,40000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"海豹08 DM-i 用户手册","note":"","notes":{},"short":"海豹08 DM-i"},{"id":"sealion05_dmi","name":"海狮05 DM-i（2025–2026款）","brand":"海洋网","gen":"DM 5.0","engine":"1.5L","drive":"前驱","years":"2025–2026","rules":{"check":[6,5000,12,20000],"oil":[6,5000,12,10000],"aircon":[6,5000,12,20000],"air":[18,15000,24,20000],"fuel":[120,150000,120,150000],"spark":[42,35000,48,40000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"海狮05 DM-i 用户手册","note":"","notes":{},"short":"海狮05 DM-i（2025–2026款）"},{"id":"sealion06_dmi","name":"海狮06 DM-i（2025–2026款）","brand":"海洋网","gen":"DM 5.0","engine":"1.5L","drive":"前驱","years":"2025–2026","rules":{"check":[6,5000,12,20000],"oil":[6,5000,12,10000],"aircon":[6,5000,12,20000],"air":[18,15000,24,20000],"fuel":[18,15000,24,20000],"spark":[42,35000,48,40000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"海狮06 DM-i 用户手册","note":"","notes":{},"short":"海狮06 DM-i（2025–2026款）"},{"id":"sealion07_dmi","name":"海狮07 DM-i（2025款）","brand":"海洋网","gen":"DM 5.0","engine":"1.5Ti","drive":"前驱","years":"2025","rules":{"check":[6,5000,12,20000],"oil":[6,5000,12,10000],"aircon":[6,5000,12,20000],"air":[18,15000,24,20000],"fuel":[18,15000,24,20000],"spark":[42,35000,48,40000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"海狮07 DM-i 用户手册","note":"","notes":{},"short":"海狮07 DM-i（2025款）"},{"id":"sealion08_dmi","name":"海狮08 DM-i","brand":"海洋网","gen":"DM 5.0","engine":"1.5Ti","drive":"前驱","years":"2026","rules":{"check":[6,5000,12,20000],"oil":[6,5000,12,10000],"aircon":[6,5000,12,20000],"air":[18,15000,24,20000],"fuel":[120,150000,120,150000],"spark":[42,35000,48,40000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"海狮08 DM-i 用户手册","note":"","notes":{},"short":"海狮08 DM-i"},{"id":"bao5","name":"豹5（含智驾版/长续航版）","brand":"方程豹","gen":"DMO","engine":"1.5T 纵置","drive":"四驱","years":"2024–2026","rules":{"check":[6,3500,12,20000],"oil":[6,3500,12,7500],"aircon":[6,3500,12,7500],"air":[18,11000,24,15000],"spark":[42,18500,48,22500],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"rgear":[48,60000,48,60000],"diff":[18,23500,48,60000]},"src":"豹5 用户手册（智驾版/长续航版）","note":"方程豹 DMO 平台：无燃油滤清器更换项；前驱/后驱齿轮油 4 年/60000km，前驱差速器油首次 18 个月/23500km；越野/多尘工况按手册另行加密保养","notes":{},"short":"豹5（含智驾版/长续航版）"},{"id":"bao8","name":"豹8（2024款）","brand":"方程豹","gen":"DMO","engine":"2.0T 纵置","drive":"四驱","years":"2024–2025","rules":{"check":[6,3500,12,20000],"oil":[6,3500,12,7500],"aircon":[6,3500,12,7500],"air":[18,11000,24,15000],"spark":[42,18500,48,22500],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"rgear":[48,60000,48,60000],"diff":[18,23500,48,60000]},"src":"豹8 用户手册","note":"方程豹 DMO 平台：无燃油滤清器更换项；前驱/后驱齿轮油 4 年/60000km，前驱差速器油首次 18 个月/23500km","notes":{},"short":"豹8（2024款）"},{"id":"tai7","name":"钛7（含 DM 长续航版）","brand":"方程豹","gen":"DM 5.0","engine":"1.5T","drive":"前驱","years":"2026","rules":{"check":[6,5000,12,20000],"oil":[6,5000,12,10000],"aircon":[6,5000,12,20000],"air":[18,15000,24,20000],"fuel":[120,150000,120,150000],"spark":[42,35000,48,40000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"钛7 用户手册","note":"","notes":{},"short":"钛7（含 DM 长续航版）"},{"id":"tpl_dm4","name":"其他 DM 4.0 车型（通用模板）","brand":"通用模板","gen":"DM 4.0","engine":"1.5L","drive":"前驱","years":"—","rules":{"check":[6,3500,12,7500],"oil":[6,3500,12,5000],"aircon":[6,3500,12,7500],"air":[42,18500,48,20000],"fuel":[30,13500,36,15000],"spark":[42,18500,48,20000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"按同平台车型手册整理的模板，请逐项核对后使用","note":"适用于未收录的 DM 4.0 车型（如 宋MAX DM-i、腾势/方程豹其他车型等），载入后请在「计划」页点项目逐项改成随车手册数值","notes":{},"short":"其他 DM 4.0 车型（通用模板）"},{"id":"tpl_dm5","name":"其他 DM 5.0 车型（通用模板）","brand":"通用模板","gen":"DM 5.0","engine":"1.5L","drive":"前驱","years":"—","rules":{"check":[6,5000,12,20000],"oil":[6,5000,12,10000],"aircon":[6,5000,12,20000],"air":[18,15000,24,20000],"fuel":[18,15000,24,20000],"spark":[42,35000,48,40000],"brake":[24,40000,24,40000],"coolant":[48,100000,48,100000],"ehs":[48,60000,48,60000]},"src":"按同平台车型手册整理的模板，请逐项核对后使用","note":"适用于未收录的 DM 5.0 车型，载入后请在「计划」页点项目逐项改成随车手册数值","notes":{},"short":"其他 DM 5.0 车型（通用模板）"}];
 /* 车型预设：RULE_DEFS 为各类保养项目元数据，MODEL_LIST 为按比亚迪官网用户手册「保养周期表」整理的车型周期预设。
  * 规则数组格式 [首次月数, 首次公里, 间隔月数, 间隔公里]；metric=hev 的项目按 HEV 里程计，其余按总里程计。 */
@@ -364,7 +394,7 @@ function rulesFromModel(model) {
   var m = ['一', '两', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
   function kmTxt(v) { var n = Math.round(v); return n >= 1000 ? n.toLocaleString('en-US') : String(n); }
   function mTxt(v) { return v % 12 === 0 || v <= 1 ? (v <= 1 ? '1' : m[v / 12 - 1] + ' 年') : v + ' 个月'; }
-  return ruleIdsOf(model).map(function (id) {
+  var list = ruleIdsOf(model).map(function (id) {
     var d = RULE_DEFS[id], a = model.rules[id];
     var note = (model.notes && model.notes[id]) || '';
     if (!note) {
@@ -374,21 +404,35 @@ function rulesFromModel(model) {
     }
     return { id: id, name: d.name, short: d.short, cat: d.cat, metric: d.metric, firstM: a[0], firstKm: a[1], m: a[2], km: a[3], note: note };
   });
+  // 「其他项目」：手册预设里不写，但给每辆车保留一条可改名的自定义项目（如 轮胎换位、汽油清净剂），没人用就删掉
+  list.push({ id: 'other', name: RULE_DEFS.other.name, short: RULE_DEFS.other.short, cat: RULE_DEFS.other.cat, metric: RULE_DEFS.other.metric,
+    firstM: 24, firstKm: 20000, m: 24, km: 20000,
+    note: '自定义项目：点开可改名称与周期（如 轮胎换位、空调清洗、汽油清净剂）。不记它也不影响其他项目的提醒。' });
+  return list;
 }
 function defaultRules() { return rulesFromModel(modelById(DEFAULT_MODEL_ID)); }
 function currentModel() { return modelById(S && S.profile && S.profile.modelId) || modelById(DEFAULT_MODEL_ID); }
-/* 换车型：按新车型预设替换全部周期规则（记录保留，但记录的保养项目会按新车型项目取交集） */
+/* 换车型：按新车型预设重设当前车的全部周期规则（记录保留，保养项目按新车型项目取交集；记录里的自定义项目标题保留） */
 function applyModel(id) {
   var m = modelById(id);
   if (!m) return false;
+  // 用户自己加的项目（不在任何车型预设里，或改过名的「其他项目」）换车型时保留
+  var presetIds = [];
+  MODEL_LIST.forEach(function (mm) { Object.keys(mm.rules).forEach(function (k) { presetIds.push(k); }); });
+  presetIds.push('other');
+  var keepCustom = S.rules.filter(function (r) { return r && r.id && (presetIds.indexOf(r.id) < 0 || (r.id === 'other' && r.name !== RULE_DEFS.other.name)); });
+  var oldIds = {};
+  S.rules.forEach(function (r) { oldIds[r.id] = r.name || r.id; });
   S.profile.modelId = m.id;
   S.profile.model = m.name;
   S.rules = rulesFromModel(m);
+  keepCustom.forEach(function (r) {
+    var ex = S.rules.find(function (x) { return x.id === r.id; });
+    if (ex) { ex.name = r.name; ex.short = r.short; } else S.rules.push(r);
+  });
   S.rulesModel = m.id;
   var ids = S.rules.map(function (r) { return r.id; });
-  S.records.forEach(function (r) {
-    if (r.type !== 'repair') r.items = (r.items || []).filter(function (x) { return ids.indexOf(x) >= 0; });
-  });
+  S.records.forEach(function (r) { if (r.type === 'repair') return; r.items = (r.items || []).filter(function (x) { return ids.indexOf(x) >= 0; }); });
   save();
   return true;
 }
@@ -446,12 +490,11 @@ function normalize(d) {
   var preset = model ? rulesFromModel(model) : [];
   var presetIds = preset.map(function (r) { return r.id; });
   var rulesOut = [];
+  // 每辆车始终包含车型预设的项目 + 「其他项目」（可改名的自定义项），再跟用户自己加的项目
   if (!model) {
     var seen0 = {};
     saved.forEach(function (sr) { if (sr && sr.id) { seen0[sr.id] = 1; rulesOut.push(normalizeRule(Object.assign({}, sr))); } });
     defaultRules().forEach(function (dr) { if (!seen0[dr.id]) rulesOut.push(dr); });
-  } else if (!saved.length) {
-    rulesOut = preset;
   } else {
     preset.forEach(function (dr) {
       var sr = saved.find(function (r) { return r && r.id === dr.id; });
@@ -497,17 +540,141 @@ function load() {
 }
 var S = load();
 
-function save() {
+/* ------------------------------ 多车辆（车库） ------------------------------ */
+/* 存储：localStorage[key = 'garage_' + 车辆ID] 各存一辆车的完整车辆状态（profile/rules/records/settings/...），
+ * localStorage['songplus_garage_v1'] 记录车库索引 { v:1, current: 当前车辆ID, ids: [车辆ID…] }。
+ * 方便起见：当前车的状态同时镜像到老键 songplus_care_v1，兼容旧备份与 v1.11 及以前的数据；老键优先时自动迁移进车库。
+ * 附件（截图）按记录 ID 存在 IndexedDB，换车不用搬。 */
+var GARAGE_KEY = 'songplus_garage_v1';
+var CAR_KEY_PREFIX = 'car_';
+function readCar(id) {
   try {
-    localStorage.setItem(KEY, JSON.stringify(S));
-    return true;
+    var raw = localStorage.getItem(CAR_KEY_PREFIX + id);
+    return raw ? normalize(JSON.parse(raw)) : null;
+  } catch (e) { return null; }
+}
+function writeCar(id, st) { localStorage.setItem(CAR_KEY_PREFIX + id, JSON.stringify(st)); }
+function readGarage() {
+  try {
+    var g = JSON.parse(localStorage.getItem(GARAGE_KEY) || 'null');
+    if (g && Array.isArray(g.ids) && g.ids.length) return g;
+  } catch (e) {}
+  return null;
+}
+function saveGarage() {
+  try { localStorage.setItem(GARAGE_KEY, JSON.stringify({ v: 1, current: curCarId, ids: carIds.slice() })); return true; } catch (e) { return false; }
+}
+var curCarId = '';
+var carIds = [];
+function carTitle(id, st) {
+  st = st || (id === curCarId ? S : readCar(id));
+  if (!st) return '车辆';
+  if (st.profile && st.profile.plate) return st.profile.plate;
+  var m = modelById(st.profile && st.profile.modelId);
+  return (m ? m.name : (st.profile && st.profile.model) || '未命名车辆') + '（未填车牌）';
+}
+function carShort(st) {
+  st = st || S;
+  var m = st.profile && modelById(st.profile.modelId);
+  return m ? m.name.replace(/（.*?）/g, '') : ((st.profile && st.profile.model) || '车辆');
+}
+function initGarage() {
+  var g = readGarage();
+  var item = null;
+  try { item = localStorage.getItem(KEY); } catch (e) {}
+  if (!g) {
+    // 首次升级：把老键里的数据迁成第一辆车
+    curCarId = 'c_' + uid();
+    carIds = [curCarId];
+    try { S = item ? normalize(JSON.parse(item)) : defaultState(); } catch (e) { S = defaultState(); }
+    try { writeCar(curCarId, S); saveGarage(); } catch (e) {}
+    return;
+  }
+  carIds = g.ids.filter(function (id) { return !!readCar(id); });
+  if (!carIds.length) { try { localStorage.removeItem(GARAGE_KEY); } catch (e) {} return initGarage(); }
+  curCarId = carIds.indexOf(g.current) >= 0 ? g.current : carIds[0];
+  var stored = readCar(curCarId);
+  // 当前车的镜像键（老键）每次都保持同步；若它存在且与车库副本不同，以老键为准（兼容直接改老键的旧脚本/旧版页面）
+  if (item) {
+    try { stored = normalize(JSON.parse(item)); writeCar(curCarId, stored); } catch (e) {}
+  }
+  S = stored || defaultState();
+}
+initGarage();
+function storeSetCar(id, st) {
+  // 写入指定车辆的状态（不切换当前车）
+  try { writeCar(id, st); } catch (e) { console.warn(e); }
+}
+function persist() {
+  if (!curCarId) { curCarId = 'c_' + uid(); carIds.push(curCarId); }
+  try {
+    writeCar(curCarId, S);
+    saveGarage();
   } catch (e) {
     console.warn('save failed', e);
     toast('保存失败：浏览器存储空间不足');
     return false;
   }
+  return true;
 }
-
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  return persist();
+}
+/* 切换当前车辆：把当前车写盘，载入目标车；老键镜像同步更新 */
+function switchCar(id) {
+  if (id === curCarId) return false;
+  if (carIds.indexOf(id) < 0) return false;
+  try { writeCar(curCarId, S); } catch (e) {}
+  var next = readCar(id);
+  if (!next) { toast('车辆数据读取失败'); return false; }
+  curCarId = id;
+  S = next;
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  saveGarage();
+  return true;
+}
+function addCar(opts) {
+  opts = opts || {};
+  var n = defaultState();
+  n.settings = Object.assign({}, S.settings, { onboarded: true, lastBackupAt: null });
+  if (opts.modelId && modelById(opts.modelId)) {
+    var m = modelById(opts.modelId);
+    n.profile.modelId = m.id; n.profile.model = m.name;
+    n.rules = rulesFromModel(m); n.rulesModel = m.id;
+  } else { n.rules = defaultRules(); n.rulesModel = DEFAULT_MODEL_ID; }
+  var id = 'c_' + uid();
+  try { writeCar(id, n); writeCar(curCarId, S); } catch (e) { console.warn(e); }
+  carIds.push(id);
+  saveGarage();
+  return id;
+}
+function removeCar(id) {
+  if (carIds.length <= 1) return false;
+  if (id === curCarId) {
+    var ix = carIds.indexOf(id);
+    var nextId = carIds[ix === 0 ? 1 : ix - 1];
+    switchCar(nextId);
+  }
+  var st = readCar(id);
+  if (st) (st.records || []).forEach(function (r) { (r.attachments || []).forEach(function (a) { att.del(a.id); delete attCache[a.id]; }); });
+  try { localStorage.removeItem(CAR_KEY_PREFIX + id); } catch (e) {}
+  carIds = carIds.filter(function (x) { return x !== id; });
+  saveGarage();
+  return true;
+}
+function carDueSummary(st) {
+  // 计算任意车辆状态的到期概况（不切换当前车）
+  var prev = S;
+  try {
+    S = st;
+    var d = dueList();
+    var od = d.filter(function (x) { return x.status === 'overdue'; }).length;
+    var sd = d.filter(function (x) { return x.status === 'soon'; }).length;
+    var rec = st.records || [];
+    return { n: d.length, overdue: od, soon: sd, next: d[0] || null, maint: rec.filter(function (r) { return r.type !== 'repair'; }).length, repair: rec.filter(function (r) { return r.type === 'repair'; }).length };
+  } finally { S = prev; }
+}
 /* QA 钩子：交付文件里保持关闭，仅截图自检时在副本中打开 */
 var QA = { seed: false, route: null, after: null };
 function demoState() {
@@ -781,7 +948,7 @@ function openSheet(inner, opts) {
   requestAnimationFrame(function () { requestAnimationFrame(function () { ov.classList.add('show'); }); });
   ov.addEventListener('click', function (e) { if (e.target === ov && !opts.locked) closeSheet(ov); });
   $all('[data-close]', ov).forEach(function (b) { b.addEventListener('click', function () { closeSheet(ov); }); });
-  ov._locked = !!opts.locked;
+  ov._locked = opts.locked || false;
   backExitArmed = false;
   sheetStack.push(ov);
   if (opts.onMount) opts.onMount(ov);
@@ -997,12 +1164,21 @@ function viewPlan() {
     '</div>';
   }
 
+  if (!due.length) {
+    return top.replace('</div>', '<div class="plan-sub" style="margin-top:6px">还没有保养项目：可点下方「为当前车更换车型」载入官方手册周期，或在设置里选择车型。</div></div>') +
+      '<div class="card list-card"><div class="mini-empty">没有保养项目</div></div>' +
+      '<button class="btn btn-ghost-line" data-act="pickModel">为当前车选择车型 / 载入官方手册周期</button>';
+  }
   return top +
     (todo.length ? '<div class="sec"><h2>建议项目</h2><span class="sec-note">已到期 / 即将到期</span></div><div class="card list-card">' + todo.map(function (d) { return planRowHTML(d, false); }).join('') + '</div>' : '') +
     '<div class="sec"><h2>' + (todo.length ? '未到期项目' : '全部项目') + '</h2><span class="sec-note">共 ' + due.length + ' 项 · 点项目可改周期</span></div>' +
     '<div class="card list-card">' + (rest.map(function (d) { return planRowHTML(d, true); }).join('') || '<div class="mini-empty">没有未到期的项目</div>') + '</div>' +
     '<div class="foot-note">当前车型：<b>' + esc(S.profile.model || '未选择') + '</b>' + (modelById(S.profile.modelId) ? '（周期依据 ' + esc(modelById(S.profile.modelId).src) + '）' : '') + '。周期参考比亚迪官网各车型用户手册「保养周期表」整理，不同年款可能有差异，请以随车手册和官方 App 为准；时间、里程以先到者为准，发动机类项目按 HEV 里程计算。</div>' +
-    '<button class="btn btn-ghost-line" data-act="pickModel">更换车型 / 重新载入该车型周期</button>' +
+    '<div class="gar-manage" style="margin-top:14px">' +
+      '<button type="button" class="gar-mbtn" data-act="openGarage">管理车辆（' + carIds.length + ' 辆）</button>' +
+      '<button type="button" class="gar-mbtn" data-act="addCar">＋ 添加车辆</button>' +
+    '</div>' +
+    '<button class="btn btn-ghost-line" style="margin-top:0" data-act="pickModel">为当前车更换车型 / 重新载入该车型周期</button>' +
     '<button class="btn btn-ghost-line" data-act="exportICS">把到期日加入手机日历（.ics）</button>';
 }
 
@@ -1013,6 +1189,10 @@ function viewSettings() {
     '<div class="car-row">' +
       '<div><div class="car-name">' + esc(p.model || '宋PLUS DM-i') + '</div><div class="car-sub">' + esc(p.plate || '未填车牌') + ' · ' + (p.purchaseDate ? '提车于 ' + p.purchaseDate : '未填提车日期') + '</div></div>' +
       '<button class="btn-mini" data-act="editCar">编辑</button>' +
+    '</div>' +
+    '<div class="gar-manage" style="margin-top:12px;margin-bottom:0">' +
+      '<button type="button" class="gar-mbtn" data-act="openGarage">' + ICON.car + ' 切换车辆（' + carIds.length + ' 辆）</button>' +
+      '<button type="button" class="gar-mbtn" data-act="addCar">＋ 添加车辆</button>' +
     '</div>' +
     '<div class="car-sub" style="margin-top:9px">' + (modelById(p.modelId) ? '周期预设：' + esc(modelById(p.modelId).brand) + ' · ' + esc(modelById(p.modelId).gen) + ' · 依据' + esc(modelById(p.modelId).src) : '未选择车型预设，使用已保存的周期规则') + '</div>' +
     '<button class="btn btn-ghost-line" style="margin-top:10px;height:42px;margin-bottom:0" data-act="pickModel">' + (modelById(p.modelId) ? '更换车型 / 重新载入官方手册周期' : '选择车型 / 载入官方手册周期') + '</button>' +
@@ -1037,9 +1217,9 @@ function viewSettings() {
 
   '<div class="sec"><h2>数据备份</h2></div>' +
   '<div class="card set-card">' +
-    '<div class="bk-note">所有记录和截图都只存在这台设备的浏览器里，不联网、不上传。清理浏览器数据或换手机前，请先导出备份，备份文件里连截图一起打包。</div>' +
+    '<div class="bk-note">所有车辆、记录和截图都只存在这台设备的浏览器里，不联网、不上传。备份按「当前车」导出（含截图）；导入时可选择「作为新车添加到车库」或「覆盖当前车辆」。换手机 / 清理浏览器数据前，请逐辆车导出备份。</div>' +
     '<div class="grid2" style="margin-top:12px">' +
-      '<button class="btn btn-secondary" data-act="exportJSON">导出备份</button>' +
+      '<button class="btn btn-secondary" data-act="exportJSON">导出备份（当前车）</button>' +
       '<button class="btn btn-secondary" data-act="importJSON">导入备份</button>' +
     '</div>' +
     '<div class="bk-last">' + (st.lastBackupAt ? '上次导出：' + st.lastBackupAt : '还没有导出过备份') + '</div>' +
@@ -1050,8 +1230,9 @@ function viewSettings() {
     '<div class="bk-note">养车记是给比亚迪混动车主自用的本地养车工具：记录每次保养和维修，并按时间、总里程、HEV 里程（先到为准）提醒下次该做哪些保养项目。默认车型为 <b>2021 款宋PLUS DM-i</b>，周期依据该车型随车《保养服务手册》中的「保养周期表」；同时内置了 ' + MODEL_LIST.filter(function (m) { return m.brand !== '通用模板'; }).length + ' 个比亚迪 DM / 方程豹混动车型的周期预设，数据整理自比亚迪官网用户手册的「保养周期表」，仅作提醒参考，请以随车手册、比亚迪官方 App 和 4S 店建议为准。</div>' +
     '<div class="bk-note" style="margin-top:8px"><b>仅适配比亚迪混动车型</b>（第四代 DM-i / DM-p、第五代 DM、方程豹 DMO），纯电车型不适用；不同年款存在差异，未收录的车型请选择「通用模板」后逐项核对。本工具为车主自制，与比亚迪官方无关。所有记录和截图只保存在本机，不联网、不上传，欢迎车友群内自行分享。</div>' +
     '<div class="bk-note" style="margin-top:8px">记录页的「截图 / 售后单照片识别导入」使用内置离线 OCR（Tesseract，中文+英文语言包），支持比亚迪 App 精诚养护档案截图（列表长图 / 记录详情 / 结算单详情）和手机拍摄或扫描的纸质「售后结算单」照片；识别结果会先列出来供你核对修改，再写入记录。</div>' +
+    '<div class="bk-note" style="margin-top:8px">支持多辆车：右上角车辆按钮（设置 / 计划 / 记录页也有入口）可添加、切换、编辑、删除车辆；每辆车各自保存车型、周期、里程与记录，备份按当前车导出，导入时可选「作为新车」或「覆盖当前车」。计划页的「其他项目」可改名当作自定义保养项（如轮胎换位、汽油清净剂）。</div>' +
     '<div class="bk-note" style="margin-top:8px">在设置等页面按系统返回键（或从屏幕边缘右划）会先回到首页，再返回一次即彻底退出应用，不保留后台运行。</div>' +
-    '<div class="bk-last">养车记 v1.11 · 本地离线运行</div>' +
+    '<div class="bk-last">养车记 v1.12 · 本地离线运行</div>' +
   '</div>';
 }
 
@@ -1060,19 +1241,20 @@ var route = 'home';
 function renderTopbar() {
   var tb = document.getElementById('topbar');
   var html = '';
+  var swBtn = '<button type="button" class="gar-btn" data-act="openGarage" title="切换车辆"><span>' + ICON.car + '</span><span class="g-name">' + esc(S.profile.plate ? S.profile.plate : carShort(S)) + '</span>' + (carIds.length > 1 ? '<span class="g-cnt">' + carIds.length + '</span>' : '') + '</button>';
   if (route === 'home') {
     var due = computeDue();
     var od = due.filter(function (d) { return d.status === 'overdue'; }).length;
     var sd = due.filter(function (d) { return d.status === 'soon'; }).length;
     var word = od ? '有 ' + od + ' 项保养已到期' : (sd ? '有 ' + sd + ' 项保养快到期' : '车况状态良好');
-    html = '<div class="tb-left"><div class="tb-eyebrow">养车记 · ' + esc(S.profile.model || '宋PLUS DM-i') + (S.profile.plate ? ' · ' + esc(S.profile.plate) : '') + '</div><div class="tb-title">' + greet() + '，' + word + '</div></div>';
+    html = '<div class="tb-left"><div class="tb-eyebrow">养车记 · ' + esc(S.profile.plate || carShort(S)) + (carIds.length > 1 ? ' · 第 ' + (carIds.indexOf(curCarId) + 1) + '/' + carIds.length + ' 辆' : '') + '</div><div class="tb-title">' + greet() + '，' + word + '</div></div>' + swBtn;
   } else if (route === 'records') {
     var st = stats();
-    html = '<div class="tb-left"><div class="tb-eyebrow">保养 ' + st.maintN + ' 次 · 维修 ' + st.repairN + ' 次 · 累计 ¥' + fmtMoney(st.totalCost) + '</div><div class="tb-title">保养与维修记录</div></div>';
+    html = '<div class="tb-left"><div class="tb-eyebrow">保养 ' + st.maintN + ' 次 · 维修 ' + st.repairN + ' 次 · 累计 ¥' + fmtMoney(st.totalCost) + '</div><div class="tb-title">保养与维修记录</div></div>' + swBtn;
   } else if (route === 'plan') {
-    html = '<div class="tb-left"><div class="tb-eyebrow">时间、里程以先到者为准</div><div class="tb-title">保养计划</div></div>';
+    html = '<div class="tb-left"><div class="tb-eyebrow">' + esc(S.profile.plate || carShort(S)) + (carIds.length > 1 ? ' · 第 ' + (carIds.indexOf(curCarId) + 1) + '/' + carIds.length + ' 辆 · ' : ' · ') + '先到者为准</div><div class="tb-title">保养计划</div></div>' + swBtn;
   } else {
-    html = '<div class="tb-left"><div class="tb-eyebrow">数据只保存在本机</div><div class="tb-title">设置</div></div>';
+    html = '<div class="tb-left"><div class="tb-eyebrow">数据只保存在本机</div><div class="tb-title">设置</div></div>' + swBtn;
   }
   tb.innerHTML = html;
 }
@@ -1108,6 +1290,14 @@ function handleBack() {
   // 引导页上还叠着确认框等弹层：先关掉上层
   if (hasLocked && sheetStack.length > 1) {
     closeSheet(sheetStack[sheetStack.length - 1]);
+    return 'handled';
+  }
+  if (hasLocked && sheetStack.length) {
+    // 唯一一个锁定弹层（引导页 / 添加车辆表单）：返回键不关闭它，只回首页（引导页）或什么都不做（表单）
+    var o = sheetStack[0];
+    if (o._locked === 'form') return 'handled';
+    if (route !== 'home') setRoute('home');
+    backExitArmed = true;
     return 'handled';
   }
   // 不在首页，或者开着弹层：一次返回先回到首页
@@ -1152,6 +1342,154 @@ function openMileSheet() {
   });
 }
 
+/* ------------------------------ 弹窗：车库（多车辆切换 / 管理） ------------------------------ */
+var garageRefreshCb = null;
+function openGarageSheet() {
+  var ov = openSheet(sheetHead('我的车辆', '数据只保存在本机 · 点车辆切换查看', true) + '<div id="gar-body"></div>');
+  garageRefreshCb = function () { if ($('#gar-body', ov)) renderGarage(); };
+  function renderGarage() {
+    var body = $('#gar-body', ov);
+    if (!body) return;
+    var rows = carIds.map(function (id) {
+      var st = id === curCarId ? S : readCar(id);
+      if (!st) return '';
+      var su = carDueSummary(st);
+      var acts = [];
+      if (su.overdue) acts.push('<span class="gar-pill red">' + su.overdue + ' 项已到期</span>');
+      if (su.soon) acts.push('<span class="gar-pill amber">' + su.soon + ' 项快到期</span>');
+      if (!su.overdue && !su.soon) acts.push('<span class="gar-pill green">' + (su.n ? '状态良好' : '暂无周期') + '</span>');
+      var cost = (st.records || []).reduce(function (a, r) { return (a || 0) + (Number(r.cost) || 0); }, 0);
+      var sub = [st.profile.model || '', st.profile.plate || '未填车牌', '已花 ¥' + fmtMoney(cost), (st.records || []).length + ' 条记录'].filter(Boolean).join(' · ');
+      return '<div class="gar-item' + (id === curCarId ? ' on' : '') + '" data-gid="' + esc(id) + '" role="button" tabindex="0">' +
+        '<div class="gar-ico">' + ICON.car + '</div>' +
+        '<div class="gar-main"><div class="gar-name">' + esc(carTitle(id, st)) + (id === curCarId ? ' <span class="gar-cur-tag">当前</span>' : '') + '</div><div class="gar-sub">' + esc(sub) + '</div></div>' +
+        '<div class="gar-badges">' + acts.join('') + '</div>' +
+        '<button type="button" class="gar-more" data-more="' + esc(id) + '" aria-label="管理这辆车">⋯</button>' +
+      '</div>';
+    }).join('');
+    body.innerHTML = rows +
+      '<button type="button" class="gar-add" id="gar-add">' + ICON.plus + '<span>添加一辆车</span></button>' +
+      '<div class="hint" style="margin-top:10px">每辆车各自保存车型、提车日期、里程、保养周期规则和记录（含截图）。点车辆切换；点右侧「⋯」可编辑、更换车型或删除。</div>';
+    $all('.gar-item', body).forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('[data-more]')) return;
+        var id = el.getAttribute('data-gid');
+        if (!id) return;
+        if (id === curCarId) { closeSheet(ov); return; }
+        if (!switchCar(id)) return;
+        closeSheet(ov);
+        setRoute('home');
+        toast('已切换到 ' + carTitle(id));
+      });
+    });
+    $all('[data-more]', body).forEach(function (b2) {
+      b2.addEventListener('click', function (e) { e.stopPropagation(); openCarManageSheet(b2.getAttribute('data-more')); });
+    });
+    $('#gar-add', body).addEventListener('click', function () { openAddCarFlow(); });
+  }
+  ov._garageRender = renderGarage;
+  renderGarage();
+}
+
+/* 车辆管理弹窗：编辑信息 / 重命名 / 删除 */
+function openCarManageSheet(id) {
+  if (id !== curCarId) { if (!switchCar(id)) return; }
+  var ov = openSheet(sheetHead('管理「' + esc(carTitle(id)) + '」') +
+    '<div class="rule-info">' +
+      '<div><span>车型</span><b>' + esc(S.profile.model || '未选择') + '</b></div>' +
+      '<div><span>车牌</span><b>' + esc(S.profile.plate || '未填') + '</b></div>' +
+      '<div><span>提车日期</span><b>' + (S.profile.purchaseDate || '未填') + '</b></div>' +
+      '<div><span>记录</span><b>' + S.records.length + ' 条</b></div>' +
+    '</div>' +
+    '<div class="sheet-actions" style="flex-wrap:wrap">' +
+      '<button type="button" class="btn btn-secondary" id="cm-info">编辑信息</button>' +
+      '<button type="button" class="btn btn-secondary" id="cm-model">更换车型</button>' +
+    '</div>' +
+    '<button type="button" class="btn btn-danger-ghost" id="cm-del" style="width:100%;margin-top:10px"' + (carIds.length <= 1 ? ' disabled' : '') + '>' + (carIds.length <= 1 ? '只有一辆车，不能删除' : '删除这辆车') + '</button>');
+  $('#cm-info', ov).addEventListener('click', function () { closeSheet(ov); openCarSheet(); });
+  $('#cm-model', ov).addEventListener('click', function () { closeSheet(ov); openModelPicker(); });
+  $('#cm-del', ov).addEventListener('click', function () {
+    if (carIds.length <= 1) return;
+    var nm = carTitle(id), n = S.records.length;
+    closeSheet(ov);
+    confirmSheet({
+      title: '删除「' + nm + '」？',
+      msg: '会同时删除这辆车的全部数据：' + n + ' 条记录及其截图、保养周期规则与车辆档案，且无法恢复。',
+      okText: '删除车辆', danger: true,
+      onOk: function () {
+        var wasCur = id === curCarId;
+        removeCar(id);
+        render();
+        toast('已删除「' + nm + '」');
+        if (typeof garageRefreshCb === 'function') { try { garageRefreshCb(); } catch (e) {} }
+        if (wasCur) setRoute('home');
+      }
+    });
+  });
+}
+
+/* 添加车辆：先选车型（带「从备份导入这辆车」入口），再填资料 */
+function openAddCarFlow() {
+  if (carIds.length >= 8) { toast('最多同时管理 8 辆车'); return; }
+  openModelPicker({ addCar: true, selectedId: DEFAULT_MODEL_ID, onPick: function (m) { openAddCarConfirm(m); } });
+}
+/* 车型选择的下一步：新建这辆车，或把备份文件导入成这辆车 */
+function openAddCarConfirm(m) {
+  closeSheet();
+  openAddCarOptions(m);
+}
+function openAddCarOptions(m) {
+  var ov = openSheet(sheetHead('添加「' + esc(m.name) + '」', '周期预设：' + m.gen + ' · ' + m.src) +
+    '<button type="button" class="btn btn-primary" id="ao-new">新建这辆车（填提车日期和里程）</button>' +
+    '<button type="button" class="btn btn-secondary" id="ao-import" style="margin-top:10px">从备份文件导入这辆车</button>' +
+    '<div class="hint" style="margin-top:10px">备份文件是之前在养车记「导出备份」得到的 JSON（含记录，可选含截图）。导入会新建一辆车，不影响现有车辆数据。</div>');
+  $('#ao-new', ov).addEventListener('click', function () { closeSheet(ov); openAddCarWizard(m.id); });
+  $('#ao-import', ov).addEventListener('click', function () { closeSheet(ov); addCarPendingModel = m.id; document.getElementById('importFile').click(); });
+}
+/* 添加车辆向导：新建 / 从备份导入（车型已选好） */
+function openAddCarWizard(modelId) {
+  var m = modelById(modelId) || modelById(DEFAULT_MODEL_ID);
+  var ov = openSheet(sheetHead('新车资料', '按这辆车的实际情况填写，之后可在设置里修改') +
+    '<div class="m-cur" style="margin-bottom:14px"><div><b>' + esc(m.name) + '</b><span>' + esc(m.src) + '</span></div></div>' +
+    '<form id="newCarForm" autocomplete="off">' +
+      '<div class="field"><label for="nc-date">提车日期</label><input id="nc-date" type="date" max="' + todayStr() + '" value=""></div>' +
+      '<div class="grid2">' +
+        '<div class="field"><label for="nc-total">当前总里程（km）</label><input id="nc-total" type="number" inputmode="numeric" min="0" step="1" placeholder="如 18400"></div>' +
+        '<div class="field"><label for="nc-hev">当前 HEV 里程（km）</label><input id="nc-hev" type="number" inputmode="numeric" min="0" step="1" placeholder="如 7850"></div>' +
+      '</div>' +
+      '<div class="field"><label for="nc-plate">车牌号（选填，建议填写便于分辨）</label><input id="nc-plate" type="text" maxlength="12" placeholder="如 粤B·D12345"></div>' +
+      '<button type="submit" class="btn btn-primary">添加并切换到这辆车</button>' +
+      '<button type="button" class="btn btn-text" id="nc-cancel">取消</button>' +
+    '</form>', { locked: true });
+  ov._cancel = function () { var f = garageRefreshCb; closeSheet(ov); garageRefreshCb = null; if (typeof f === 'function') { try { f(); } catch (e) {} } }; // 取消后刷新车库列表
+  $('#nc-cancel', ov).addEventListener('click', function () { ov._cancel(); });
+  $('#newCarForm', ov).addEventListener('submit', function (e) {
+    e.preventDefault();
+    var date = $('#nc-date', ov).value;
+    var ts = ($('#nc-total', ov).value || '').trim(), hs = ($('#nc-hev', ov).value || '').trim();
+    var total = ts === '' ? 0 : Number(ts), hev = hs === '' ? 0 : Number(hs);
+    if (!date) return toast('请选择提车日期');
+    if (date > todayStr()) return toast('提车日期不能晚于今天');
+    if (!isFinite(total) || total < 0) return toast('总里程格式不对');
+    if (!isFinite(hev) || hev < 0) return toast('HEV 里程格式不对');
+    if (hev > total) return toast('HEV 里程不能大于总里程');
+    try { writeCar(curCarId, S); } catch (err) {}
+    var id = addCar({ modelId: m.id });
+    var n = readCar(id) || defaultState();
+    n.profile.purchaseDate = date;
+    n.profile.totalKm = Math.round(total);
+    n.profile.hevKm = Math.round(hev);
+    n.profile.plate = ($('#nc-plate', ov).value || '').trim();
+    n.profile.mileUpdatedAt = todayStr();
+    n.settings.onboarded = true;
+    writeCar(id, n);
+    switchCar(id);
+    closeSheet(ov);
+    setRoute('home');
+    toast('已添加并切换到 ' + carTitle(id));
+  });
+}
+var addCarPendingModel = '';
 /* 弹窗：更换车型（设置页 / 计划页 / 引导页均使用）
  * 不传 opts.onboarding 时：选中新车型后确认 → 按新车型预设置设全部周期；
  * 传入 opts.onboarding 时：选中即回调 opts.onPick(model)，由引导页接管。 */
@@ -1162,7 +1500,8 @@ function openModelPicker(opts) {
   var picked = modelById(curId) ? curId : DEFAULT_MODEL_ID;
   var group = (modelById(picked) || MODEL_LIST[0]).brand;
 
-  var ov = openSheet(sheetHead(firstRun ? '选择你的车型' : '更换车型', firstRun ? '内置 ' + MODEL_LIST.filter(function (m) { return m.brand !== '通用模板'; }).length + ' 个车型的官方手册周期，选好即可使用' : '更换后会按新车型的官方手册周期重设全部保养项目') +
+  var addCar = !!opts.addCar;
+  var ov = openSheet(sheetHead(addCar ? '添加车辆 · 选择车型' : (firstRun ? '选择你的车型' : '更换车型'), addCar ? '选中后下一步填新车资料或从备份导入' : (firstRun ? '内置 ' + MODEL_LIST.filter(function (m) { return m.brand !== '通用模板'; }).length + ' 个车型的官方手册周期，选好即可使用' : '更换后会按新车型的官方手册周期重设全部保养项目')) +
     '<div class="m-src">周期数据整理自比亚迪官网 / 方程豹官网用户手册中的「保养周期表」（截至 2027-01）。覆盖王朝网、海洋网第四代 DM-i / DM-p、第五代 DM 与方程豹 DMO 混动车型；未收录的车型可选「通用模板」，载入后逐项核对。</div>' +
     '<div class="seg" id="mp-brand" style="height:42px">' + ['王朝网', '海洋网', '方程豹', '通用模板'].map(function (b) {
       return '<button type="button" data-b="' + b + '" class="' + (b === group ? 'on' : '') + '">' + (b === '通用模板' ? '模板' : b) + '</button>';
@@ -1171,7 +1510,7 @@ function openModelPicker(opts) {
     '<div id="mp-detail"></div>' +
     '<div class="sheet-actions">' +
       (firstRun ? '' : '<button type="button" class="btn btn-secondary" id="mp-cancel">取消</button>') +
-      '<button type="button" class="btn btn-primary" id="mp-ok">' + (firstRun ? '使用这个车型' : '使用此车型') + '</button>' +
+      '<button type="button" class="btn btn-primary" id="mp-ok">' + (addCar ? '下一步' : (firstRun ? '使用这个车型' : '使用此车型')) + '</button>' +
     '</div>');
 
   function renderList() {
@@ -1189,7 +1528,7 @@ function openModelPicker(opts) {
   function renderDetail() {
     var m = modelById(picked);
     if (!m) { $('#mp-detail', ov).innerHTML = ''; return; }
-    var lines = ruleIdsOf(m).map(function (id) {
+    var lines = ruleIdsOf(m).filter(function (id) { return id !== 'other'; }).map(function (id) {
       var d = RULE_DEFS[id], a = m.rules[id];
       var mL = d.metric === 'hev' ? 'HEV ' : '';
       return '<div><span>' + esc(d.name) + '</span><b>' + a[0] + '月/' + fmtKm(a[1]) + ' · 后每 ' + a[2] + '月/' + mL + fmtKm(a[3]) + '</b></div>';
@@ -1213,7 +1552,7 @@ function openModelPicker(opts) {
     if (sheetStack.indexOf(ov) < 0) return;
     var m = modelById(picked);
     if (!m) return;
-    if (opts.onPick) { opts.onPick(m); closeSheet(ov); return; }
+    if (opts.onPick) { closeSheet(ov); opts.onPick(m); return; }
     var cur = S.profile.modelId || '';
     closeSheet(ov);
     if (cur === m.id) {
@@ -1267,7 +1606,7 @@ function openCarSheet() {
 function openOnboarding() {
   var initModel = S.profile.modelId || DEFAULT_MODEL_ID;
   var ov = openSheet(sheetHead('欢迎使用养车记', '比亚迪混动车型 · 数据只存本机', true) +
-    '<div class="ob-intro">记保养、记维修、算下次该保养什么：先选好你的车（内置 ' + MODEL_LIST.filter(function (m) { return m.brand !== '通用模板'; }).length + ' 个比亚迪 DM / 方程豹混动车型的官方手册周期预设，默认 2021 款宋PLUS DM-i），再填提车日期和当前里程，就会按该车型手册「保养周期表」算好首保和每次常规保养的倒计时；之后每次保养照着清单记一笔就行。所有数据只保存在这台手机，不联网、不上传。</div>' +
+    '<div class="ob-intro">记保养、记维修、算下次该保养什么：先选好你的车（内置 ' + MODEL_LIST.filter(function (m) { return m.brand !== '通用模板'; }).length + ' 个比亚迪 DM / 方程豹混动车型的官方手册周期预设，默认 2021 款宋PLUS DM-i），再填提车日期和当前里程，就会按该车型手册「保养周期表」算好首保和每次常规保养的倒计时；之后每次保养照着清单记一笔就行。家里有多台车也没问题：用右上角的车辆按钮可以随时添加和切换。所有数据只保存在这台手机，不联网、不上传。</div>' +
     '<form id="obForm" autocomplete="off">' +
       '<div class="m-cur" id="ob-cur"><div><b id="ob-model-name">' + esc((modelById(initModel) || modelById(DEFAULT_MODEL_ID)).name) + '</b><span>' + esc(modelById(initModel) || modelById(DEFAULT_MODEL_ID)).gen + ' · ' + esc((modelById(initModel) || modelById(DEFAULT_MODEL_ID)).src) + '</span></div><button type="button" class="btn-mini" id="ob-pick">选车型</button></div>' +
       '<div class="hint" style="margin:8px 2px 14px" id="ob-model-hint">不选则默认使用 2021 款宋PLUS DM-i；点右上角可切换王朝 / 海洋 / 方程豹车型或通用模板。</div>' +
@@ -1320,8 +1659,7 @@ function openOnboarding() {
     closeSheet(ov); render(); toast('提车日期和里程之后可在「设置」里填');
   });
   $('#ob-import', ov).addEventListener('click', function () {
-    var inp = document.getElementById('importFile');
-    if (inp) inp.click();
+    openImportPickSheet();
   });
 }
 
@@ -2457,6 +2795,7 @@ function openRuleSheet(id) {
   var lastTxt = d.last ? d.last.date + '（' + mL + ' ' + fmtKm(metric === 'hev' ? d.last.hevKm : d.last.totalKm) + ' km）' : '还没做过，按首次周期算';
 
   var ov = openSheet(sheetHead('编辑周期 · ' + esc(r.name)) +
+    (id === 'other' ? '<div class="field"><label for="rs-name">项目名称</label><input id="rs-name" type="text" maxlength="12" value="' + esc(r.name) + '" placeholder="如 轮胎换位、汽油清净剂"></div><div class="hint" style="margin:-8px 0 12px">改个名字，就能当作你自己加的保养项目来记（如 轮胎换位、空调清洗、汽油清净剂）。</div>' : '') +
     '<div class="rule-info">' +
       '<div><span>上次保养</span><b>' + lastTxt + '</b></div>' +
       '<div><span>下次到期</span><b>' + d.dueDate + ' / ' + mL + ' ' + fmtKm(d.dueKm) + ' km</b></div>' +
@@ -2502,6 +2841,11 @@ function openRuleSheet(id) {
   $('#rs-save', ov).addEventListener('click', function () {
     var v = readInts();
     if (v.err) return toast(v.err);
+    if (id === 'other' && $('#rs-name', ov)) {
+      var nm = ($('#rs-name', ov).value || '').trim();
+      if (!nm) return toast('请填写项目名称');
+      r.name = nm; var ru = RULE_DEFS.other; r.short = nm.slice(0, 1);
+    }
     r.metric = metric; r.firstM = v.fm; r.firstKm = v.fk; r.m = v.m; r.km = v.k;
     save();
     closeSheet(ov); render(); toast('周期已更新');
@@ -2510,6 +2854,7 @@ function openRuleSheet(id) {
     var dr = defaultRules().find(function (x) { return x.id === id; });
     if (!dr) return;
     r.metric = dr.metric; r.firstM = dr.firstM; r.firstKm = dr.firstKm; r.m = dr.m; r.km = dr.km;
+    if (id === 'other') { r.name = RULE_DEFS.other.name; r.short = RULE_DEFS.other.short; }
     save();
     closeSheet(ov); render(); toast('已恢复默认周期');
   });
@@ -2541,15 +2886,84 @@ async function exportBackup() {
         if (v) atts[list[j].id] = v;
       }
     }
-    var payload = { app: 'songplus-care', v: 1, exportedAt: new Date().toISOString(), state: S, attachments: atts };
-    downloadBlob(new Blob([JSON.stringify(payload)], { type: 'application/json' }), '养车记备份_' + todayStr() + '.json');
+    // 车库摘要（多车恢复用：文件名与车辆概况；备份 state 仍是当前车的完整状态，保持向后兼容）
+    var garage = carIds.map(function (id) {
+      var st = id === curCarId ? S : readCar(id);
+      if (!st) return null;
+      return { current: id === curCarId, model: st.profile.model || '', modelId: st.profile.modelId || '', plate: st.profile.plate || '', purchaseDate: st.profile.purchaseDate || '', totalKm: st.profile.totalKm || 0, hevKm: st.profile.hevKm || 0, recordCount: (st.records || []).length };
+    }).filter(Boolean);
+    var payload = { app: 'songplus-care', v: 1, exportedAt: new Date().toISOString(), current: curCarId, state: S, garage: garage, attachments: atts };
+    var fname = '养车记备份_' + (S.profile.plate || carShort(S)) + '_' + todayStr() + '.json';
+    downloadBlob(new Blob([JSON.stringify(payload)], { type: 'application/json' }), fname);
     S.settings.lastBackupAt = todayStr();
     save(); render();
-    toast('备份已导出（含 ' + Object.keys(atts).length + ' 张截图）');
+    toast('备份已导出（' + carTitle(curCarId) + ' · ' + Object.keys(atts).length + ' 张截图）');
   } catch (e) {
     console.warn(e);
     toast('导出失败，请重试');
   }
+}
+
+/* 导入入口：选择「作为新车」还是「覆盖当前车辆」 */
+function openImportPickSheet() {
+  var ov = openSheet(sheetHead('导入备份', '备份文件来自养车记「导出备份」') +
+    '<div class="m-src" style="margin-bottom:12px">当前车库有 ' + carIds.length + ' 辆车（' + esc(carIds.map(function (id) { return carTitle(id); }).join('、')) + '）。</div>' +
+    '<button type="button" class="btn btn-primary" id="ip-add">作为新车添加到车库</button>' +
+    '<div class="hint" style="margin-top:7px">保留现有全部车辆，把备份还原成新的一辆车并切换过去（换手机后把每辆车的备份逐一导入）。</div>' +
+    '<button type="button" class="btn btn-secondary" id="ip-over" style="margin-top:14px">覆盖当前车辆（' + esc(carTitle(curCarId)) + '）</button>' +
+    '<div class="hint" style="margin-top:7px">用备份替换当前这辆车的记录与周期，其他车辆不受影响。</div>');
+  $('#ip-add', ov).addEventListener('click', function () { closeSheet(ov); importPickMode = 'addCar'; document.getElementById('importFile').click(); });
+  $('#ip-over', ov).addEventListener('click', function () { closeSheet(ov); importPickMode = 'overwrite'; document.getElementById('importFile').click(); });
+}
+var importPickMode = '';
+/* 导入备份：mode = 'overwrite'（覆盖当前车，老入口）| 'addCar'（备份作为新车加入车库）| 'addFromGarage'（从车库添加车辆，备份作为新车） */
+function importBackup(data, opts) {
+  opts = opts || {};
+  var mode = opts.mode || 'overwrite';
+  var st = normalize(data.state);
+  st.settings.onboarded = true;
+  var atts = data.attachments || {};
+  var attKeys = Object.keys(atts);
+  var cnt = (st.records || []).length;
+  var title = st.profile.plate || st.profile.model || '这辆车';
+  async function putAtts(targetState) {
+    for (var k in atts) { await att.put(k, atts[k]); attCache[k] = atts[k]; }
+  }
+  function finishAddCar(id, msg) {
+    switchCar(id);
+    setRoute('home');
+    toast(msg);
+  }
+  if (mode === 'overwrite') {
+    return (async function () {
+      try {
+        // 覆盖当前车辆
+        for (var k in atts) { await att.put(k, atts[k]); attCache[k] = atts[k]; }
+        S = st;
+        var savedId = curCarId;
+        S.profile.modelId = S.profile.modelId || ''; // 保留备份里的车型
+        save();
+        sheetStack.slice().forEach(function (o) { closeSheet(o); });
+        setRoute('home');
+        toast('已导入 ' + cnt + ' 条记录');
+      } catch (err) { console.warn(err); toast('导入失败，数据未改动'); }
+    })();
+  }
+  // 作为新车加入车库
+  return (async function () {
+    try {
+      try { writeCar(curCarId, S); } catch (e) {}
+      var id = addCar({});
+      // 用备份内容覆盖新车（保留备份里的车型与规则）
+      st.settings.onboarded = true;
+      writeCar(id, st);
+      await putAtts(st);
+      // 如果备份里带车库且当前车库只有一辆车、且文件名/备份 current 表明是多车备份，给出提示（不在这里自动批量恢复）
+      var multi = Array.isArray(data.garage) && data.garage.length > 1;
+      closeSheet();
+      finishAddCar(id, '已添加车辆「' + title + '」（' + cnt + ' 条记录' + (attKeys.length ? '，' + attKeys.length + ' 张截图' : '') + '）' + (multi ? '；备份含 ' + data.garage.length + ' 辆车，其余车辆请逐一导出后添加' : ''));
+    } catch (err) { console.warn(err); toast('导入失败，数据未改动'); }
+  })();
 }
 
 (function () {
@@ -2557,28 +2971,57 @@ async function exportBackup() {
   inp.addEventListener('change', async function () {
     var f = inp.files && inp.files[0];
     inp.value = '';
+    var pendingModel = addCarPendingModel;
+    addCarPendingModel = '';
     if (!f) return;
     try {
       var data = JSON.parse(await f.text());
       if (!data || data.app !== 'songplus-care' || !data.state || !Array.isArray(data.state.records)) return toast('这不是有效的备份文件');
       var cnt = data.state.records.length;
-      confirmSheet({
-        title: '导入备份？',
-        msg: '将用备份覆盖当前全部数据（备份含 ' + cnt + ' 条保养记录），当前数据会被替换且无法撤销。',
-        okText: '覆盖导入', danger: true,
-        onOk: async function () {
-          try {
-            var atts = data.attachments || {};
-            Object.keys(attCache).forEach(function (k) { delete attCache[k]; });
-            for (var k in atts) { await att.put(k, atts[k]); attCache[k] = atts[k]; }
-            S = normalize(data.state);
-            S.settings.onboarded = true;
-            save();
-            sheetStack.slice().forEach(function (o) { closeSheet(o); });
-            setRoute('home');
-            toast('已导入 ' + cnt + ' 条记录');
-          } catch (err) { console.warn(err); toast('导入失败，数据未改动'); }
-        }
+      var st0 = (function () { try { return normalize(data.state); } catch (e) { return null; } })();
+      var bTitle = st0 ? (st0.profile.plate || st0.profile.model || '这辆车') : '这辆车';
+      var modePick = importPickMode; importPickMode = '';
+      // 等待文件选择期间界面被关掉 → 只按已选模式直接执行
+      // 正在「添加车辆 → 从备份导入」：作为新车加入车库（不覆盖现有车辆）
+      if (pendingModel || modePick === 'addCar') {
+        if (carIds.length >= 8) return toast('最多同时管理 8 辆车');
+        confirmSheet({
+          title: '添加「' + bTitle + '」为一辆新车？',
+          msg: '备份含 ' + cnt + ' 条记录' + (Object.keys(data.attachments || {}).length ? '、' + Object.keys(data.attachments).length + ' 张截图' : '') + '，将作为一辆新车加入车库，现有车辆的数据不受影响。',
+          okText: '添加并切换',
+          onOk: function () { importBackup(data, { mode: 'addCar' }); }
+        });
+        return;
+      }
+      if (modePick === 'overwrite') {
+        confirmSheet({
+          title: '覆盖当前车辆？',
+          msg: '将用备份（' + bTitle + ' · ' + cnt + ' 条记录）替换「' + carTitle(curCarId) + '」的全部记录与周期规则，原数据无法恢复；其他车辆不受影响。',
+          okText: '覆盖导入', danger: true,
+          onOk: function () { importBackup(data, { mode: 'overwrite' }); }
+        });
+        return;
+      }
+      // 兜底：老入口（没有经过选择框）：询问是加入新车还是覆盖当前车
+      var current = carIds.length > 1;
+      var ov = openSheet(sheetHead('导入备份', '备份来自：' + esc(bTitle) + ' · ' + cnt + ' 条记录') +
+        '<div class="m-src" style="margin-bottom:12px">选择导入方式。' + (current ? '当前车库有 ' + carIds.length + ' 辆车。' : '') + '</div>' +
+        '<button type="button" class="btn btn-primary" id="ib-add">作为新车添加到车库</button>' +
+        '<button type="button" class="btn btn-secondary" id="ib-over" style="margin-top:10px">覆盖当前车辆（' + esc(carTitle(curCarId)) + '）</button>' +
+        '<div class="hint" style="margin-top:10px">「作为新车」保留现有全部车辆，把备份还原成第 ' + (carIds.length + 1) + ' 辆车并切换过去；「覆盖当前」会用备份替换' + esc(carTitle(curCarId)) + ' 的全部记录与周期。</div>');
+      $('#ib-add', ov).addEventListener('click', function () {
+        if (carIds.length >= 8) { toast('最多同时管理 8 辆车'); return; }
+        closeSheet(ov);
+        importBackup(data, { mode: 'addCar' });
+      });
+      $('#ib-over', ov).addEventListener('click', function () {
+        closeSheet(ov);
+        confirmSheet({
+          title: '覆盖当前车辆？',
+          msg: '将用备份（' + cnt + ' 条记录）替换「' + carTitle(curCarId) + '」的全部记录与周期规则，原数据无法恢复；其他车辆不受影响。',
+          okText: '覆盖导入', danger: true,
+          onOk: function () { importBackup(data, { mode: 'overwrite' }); }
+        });
       });
     } catch (err) {
       console.warn(err);
@@ -2646,8 +3089,10 @@ document.addEventListener('click', function (e) {
   }
   else if (act === 'editRule') openRuleSheet(el.getAttribute('data-id'));
   else if (act === 'pickModel') openModelPicker();
+  else if (act === 'openGarage') openGarageSheet();
+  else if (act === 'addCar') openAddCarFlow();
   else if (act === 'exportJSON') exportBackup();
-  else if (act === 'importJSON') document.getElementById('importFile').click();
+  else if (act === 'importJSON') openImportPickSheet();
   else if (act === 'exportICS') exportICS();
   else if (act === 'saveRemind') {
     var ds = ($('#st-days') || {}).value, ks = ($('#st-km') || {}).value, hs = ($('#st-hev') || {}).value;
