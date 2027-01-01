@@ -961,7 +961,7 @@ function viewSettings() {
     '<div class="bk-note" style="margin-top:8px"><b>仅适配 2021 款宋PLUS DM-i</b>，其他年款或其他车型不保证适用，请自行核对并修改周期规则。本工具为车主自制，与比亚迪官方无关。所有记录和截图只保存在本机，不联网、不上传，欢迎车友群内自行分享。</div>' +
     '<div class="bk-note" style="margin-top:8px">记录页的「截图 / 售后单照片识别导入」使用内置离线 OCR（Tesseract，中文+英文语言包），支持比亚迪 App 精诚养护档案截图（列表长图 / 记录详情 / 结算单详情）和手机拍摄或扫描的纸质「售后结算单」照片；识别结果会先列出来供你核对修改，再写入记录。</div>' +
     '<div class="bk-note" style="margin-top:8px">在设置等页面按系统返回键（或从屏幕边缘右划）会先回到首页，再返回一次即彻底退出应用，不保留后台运行。</div>' +
-    '<div class="bk-last">宋PLUS 养车记 v1.7 · 本地离线运行</div>' +
+    '<div class="bk-last">宋PLUS 养车记 v1.8 · 本地离线运行</div>' +
   '</div>';
 }
 
@@ -1811,7 +1811,7 @@ function ocrParseAfterSale(lines) {
 
   // 结算单号
   var cm = txt.match(/结算单[^\nA-Za-z0-9]{0,10}?(BYD[A-Za-z0-9]{10,24})/) || txt.match(/(BYD[A-Za-z0-9]{16,24})/);
-  if (cm) out.code = cm[1].toUpperCase();
+  if (cm) out.code = cm[1].toUpperCase().replace(/O/g, '0').replace(/I/g, '1'); // 单号不使用字母 O / I，纠正误识
 
   // 日期：优先「送修时间」，其次打印日期 / 交车离店时间；排除购车日期与建议的下次保养日期
   var dates = [], dre = /(20\d{2})\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})/g;
@@ -2176,7 +2176,7 @@ function startOcrImportSheet(files) {
         picked.push({
           id: 'r_' + uid(), type: r.type, date: r.date, totalKm: Math.round(km), hevKm: Math.round(hv),
           items: isRep ? [] : r.items.slice(), cost: cost, shop: shop,
-          shopType: /比亚迪|4S|4s|服务店/.test(shop) ? '4s' : (shop ? 'other' : '4s'),
+          shopType: /比亚迪|4S|4s|服务店|销售服务|汽车服务|授权|特约/.test(shop) ? '4s' : (shop ? 'other' : '4s'),
           note: String(r.note || '').trim(), attachments: [], createdAt: Date.now()
         });
       }
