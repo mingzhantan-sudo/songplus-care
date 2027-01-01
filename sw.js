@@ -1,5 +1,5 @@
 /* 迪克养车 · Service Worker（离线缓存应用外壳） */
-const CACHE = 'songplus-care-v21';
+const CACHE = 'songplus-care-v22';
 const ASSETS = [
   './',
   './index.html',

@@ -21,6 +21,7 @@
   --amber:#b45309; --amber-bg:#fef3c7; --red:#b91c1c; --red-bg:#fee2e2; --green:#047857; --green-bg:#d1fae5;
   --shadow:0 1px 2px rgba(15,31,46,.04),0 6px 18px rgba(15,31,46,.05);
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+  --top-safe:env(safe-area-inset-top);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
@@ -31,7 +32,7 @@ h2{margin:0}
 #app{max-width:520px;margin:0 auto;min-height:100vh;padding:0 16px calc(96px + env(safe-area-inset-bottom));position:relative}
 
 /* ---------- topbar ---------- */
-#topbar{position:sticky;top:0;z-index:30;margin:0 -16px;padding:calc(14px + env(safe-area-inset-top)) 20px 12px;background:rgba(238,241,245,.88);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+#topbar{position:sticky;top:0;z-index:30;margin:0 -16px;padding:calc(14px + var(--top-safe,env(safe-area-inset-top))) 20px 12px;background:rgba(238,241,245,.88);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
 .tb-eyebrow{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tb-title{font-size:21px;font-weight:800;letter-spacing:.005em;margin-top:3px;line-height:1.3}
 .tb-left{min-width:0}
@@ -1335,7 +1336,7 @@ function viewSettings() {
     '<div class="bk-note" style="margin-top:8px">记录页的「截图 / 售后单照片识别导入」使用内置离线 OCR（Tesseract，中文+英文语言包），支持比亚迪 App 精诚养护档案截图（列表长图 / 记录详情 / 结算单详情）和手机拍摄或扫描的纸质「售后结算单」照片；识别结果会先列出来供你核对修改，再写入记录。</div>' +
     '<div class="bk-note" style="margin-top:8px">支持多辆车：右上角车辆按钮（设置 / 计划 / 记录页也有入口）可添加、切换、编辑、删除车辆；每辆车各自保存车型、周期、里程与记录，备份按当前车导出，导入时可选「作为新车」或「覆盖当前车」。计划页的「其他项目」可改名当作自定义保养项（如轮胎换位、汽油清净剂）。</div>' +
     '<div class="bk-note" style="margin-top:8px">在设置等页面按系统返回键（或从屏幕边缘右划）会先回到首页，再返回一次即彻底退出应用，不保留后台运行。</div>' +
-    '<div class="bk-last">迪克养车 v1.23 · 本地离线运行</div>' +
+    '<div class="bk-last">迪克养车 v1.26 · 本地离线运行</div>' +
   '</div>';
 }
 
