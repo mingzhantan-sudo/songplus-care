@@ -839,7 +839,7 @@ function viewRecords() {
       '<div class="empty-t">还没有保养或维修记录</div>' +
       '<div class="empty-s">每次保养或维修后点「记一笔」，把日期、里程、项目和截图存进来；保养记录会让下次保养清单自动重新计算，维修记录只做存档，不影响倒计时。</div>' +
       '<button class="btn btn-primary" style="max-width:220px" data-act="newRecord">记第一笔</button>' +
-      '<button class="btn btn-ghost-line" style="max-width:260px;margin-top:10px" data-act="ocrImport">从精诚档案截图识别导入</button>' +
+      '<button class="btn btn-ghost-line" style="max-width:260px;margin-top:10px" data-act="ocrImport">截图 / 售后单照片识别导入</button>' +
     '</div>' +
     '<button class="fab" data-act="newRecord">' + ICON.plus + '<span>记一笔</span></button>';
   }
@@ -856,7 +856,7 @@ function viewRecords() {
   function fbtn(f, label, n) {
     return '<button type="button" data-act="recFilter" data-f="' + f + '" class="' + (recFilter === f ? 'on' : '') + '">' + label + '<span class="cnt">' + n + '</span></button>';
   }
-  var ocrBtn = '<button type="button" class="btn btn-ghost-line ocr-btn" data-act="ocrImport">从精诚档案截图识别导入</button>';
+  var ocrBtn = '<button type="button" class="btn btn-ghost-line ocr-btn" data-act="ocrImport">截图 / 售后单照片识别导入</button>';
   var bar = ocrBtn + '<div class="rec-filter" role="tablist">' + fbtn('all', '全部', all.length) + fbtn('maint', '保养', mN) + fbtn('repair', '维修', rN) + '</div>' +
     '<div class="rec-sum">保养 ' + mN + ' 次 · ¥' + fmtMoney(mCost) + '　｜　维修 ' + rN + ' 次 · ¥' + fmtMoney(rCost) + '</div>';
   var list = recs.length
@@ -959,9 +959,9 @@ function viewSettings() {
   '<div class="card set-card">' +
     '<div class="bk-note">宋PLUS 养车记是给 <b>2021 款宋PLUS DM-i</b> 车主自用的本地养车工具：记录每次保养和维修，并按时间、总里程、HEV 里程（先到为准）提醒下次该做哪些保养项目。默认的 9 项保养周期依据该车型随车《保养服务手册》中的「保养周期表」整理，仅作提醒参考；请以随车手册、比亚迪官方 App 和 4S 店建议为准。</div>' +
     '<div class="bk-note" style="margin-top:8px"><b>仅适配 2021 款宋PLUS DM-i</b>，其他年款或其他车型不保证适用，请自行核对并修改周期规则。本工具为车主自制，与比亚迪官方无关。所有记录和截图只保存在本机，不联网、不上传，欢迎车友群内自行分享。</div>' +
-    '<div class="bk-note" style="margin-top:8px">记录页的「从精诚档案截图识别导入」使用内置离线 OCR（Tesseract，中文+英文语言包），识别结果会先列出来供你核对修改，再写入记录。</div>' +
+    '<div class="bk-note" style="margin-top:8px">记录页的「截图 / 售后单照片识别导入」使用内置离线 OCR（Tesseract，中文+英文语言包），支持比亚迪 App 精诚养护档案截图（列表长图 / 记录详情 / 结算单详情）和手机拍摄或扫描的纸质「售后结算单」照片；识别结果会先列出来供你核对修改，再写入记录。</div>' +
     '<div class="bk-note" style="margin-top:8px">在设置等页面按系统返回键（或从屏幕边缘右划）会先回到首页，再返回一次即彻底退出应用，不保留后台运行。</div>' +
-    '<div class="bk-last">宋PLUS 养车记 v1.6 · 本地离线运行</div>' +
+    '<div class="bk-last">宋PLUS 养车记 v1.7 · 本地离线运行</div>' +
   '</div>';
 }
 
@@ -1366,7 +1366,13 @@ function fixOcrText(s) {
   return String(s || '')
     .replace(/[\uFF10-\uFF19]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
     .replace(/[\uFF21-\uFF3A\uFF41-\uFF5A]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
-    .replace(/：/g, ':').replace(/，/g, ',').replace(/。/g, '.');
+    .replace(/：/g, ':').replace(/，/g, ',').replace(/。/g, '.')
+    .replace(/皮动机油|发动的油|发动机袖/g, '发动机油')
+    .replace(/制动机油/g, '制动液')
+    .replace(/党规保养|当规保养|党元保养|常规保美|党规保美/g, '常规保养')
+    .replace(/党规检查|当规检查/g, '常规检查')
+    .replace(/行驶总里\s*程|行驶总里[和申]|驶总里[程申]/g, '行驶总里程')
+    .replace(/下次保养月期/g, '下次保养日期');
 }
 function ocrAsset(path) { return new URL('ocr/' + path, location.href).href; }
 function ocrSimd() {
@@ -1421,6 +1427,75 @@ function ocrSliceCanvas(img, sy, sh, scale) {
     y = (d[i] * 299 + d[i + 1] * 587 + d[i + 2] * 114) / 1000 | 0;
     var o = (y - lo) * 255 / span; o = o < 0 ? 0 : (o > 255 ? 255 : o);
     d[i] = d[i + 1] = d[i + 2] = o;
+  }
+  ctx.putImageData(id, 0, 0);
+  return c;
+}
+/* 拍摄/扫描的纸质单据（接近 A4 竖版比例的 JPG 大图）：整页识别，先去表格线，避免表格线干扰版面分析 */
+function ocrIsDocPhoto(w, h, file) {
+  if (!w || !h) return false;
+  var isJpeg = file && (/jpe?g/i.test(String(file.name || '')) || file.type === 'image/jpeg');
+  if (!isJpeg) return false;
+  var r = w / h;
+  return w >= 1200 && r >= 0.55 && r <= 0.9;
+}
+function ocrDocCanvas(img) {
+  var w = img.naturalWidth, h = img.naturalHeight;
+  var scale = Math.min(1800 / w, 3400 / h);
+  if (!(scale > 0)) scale = 1;
+  var tw = Math.max(1, Math.round(w * scale)), th = Math.max(1, Math.round(h * scale));
+  var c = document.createElement('canvas'); c.width = tw; c.height = th;
+  var ctx = c.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, tw, th);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, 0, 0, tw, th);
+  var id = ctx.getImageData(0, 0, tw, th), d = id.data, n = tw * th, i, j, x, y, k, x2, y2;
+  var gray = new Uint8Array(n);
+  for (i = 0, j = 0; j < n; i += 4, j++) gray[j] = (d[i] * 299 + d[i + 1] * 587 + d[i + 2] * 114) / 1000 | 0;
+  // 1. 找出长横线 / 长竖线（表格框线、下划线）并标记
+  var dark = new Uint8Array(n);
+  for (j = 0; j < n; j++) dark[j] = gray[j] < 170 ? 1 : 0;
+  var mark = new Uint8Array(n);
+  var Lh = Math.max(40, Math.round(tw * 0.035)), Lv = Math.max(40, Math.round(tw * 0.028));
+  for (y = 0; y < th; y++) {
+    var row = y * tw; x = 0;
+    while (x < tw) {
+      if (!dark[row + x]) { x++; continue; }
+      x2 = x; while (x2 < tw && dark[row + x2]) x2++;
+      if (x2 - x >= Lh) for (k = x; k < x2; k++) mark[row + k] = 1;
+      x = x2;
+    }
+  }
+  for (x = 0; x < tw; x++) {
+    y = 0;
+    while (y < th) {
+      if (!dark[y * tw + x]) { y++; continue; }
+      y2 = y; while (y2 < th && dark[y2 * tw + x]) y2++;
+      if (y2 - y >= Lv) for (k = y; k < y2; k++) mark[k * tw + x] = 1;
+      y = y2;
+    }
+  }
+  var mark2 = new Uint8Array(mark);
+  for (y = 0; y < th; y++) for (x = 0; x < tw; x++) {
+    if (!mark[y * tw + x]) continue;
+    if (x + 1 < tw) mark2[y * tw + x + 1] = 1;
+    if (x > 0) mark2[y * tw + x - 1] = 1;
+    if (y + 1 < th) mark2[(y + 1) * tw + x] = 1;
+    if (y > 0) mark2[(y - 1) * tw + x] = 1;
+  }
+  // 2. 剩余像素做对比度拉伸，表格线位置涂白
+  var hist = new Uint32Array(256), cnt = 0;
+  for (j = 0; j < n; j++) if (!mark2[j]) { hist[gray[j]]++; cnt++; }
+  var acc = 0, lo = 0, hi = 255, tLo = cnt * 0.02, tHi = cnt * 0.97;
+  for (k = 0; k < 256; k++) { acc += hist[k]; if (acc >= tLo) { lo = k; break; } }
+  acc = 0;
+  for (k = 0; k < 256; k++) { acc += hist[k]; if (acc >= tHi) { hi = k; break; } }
+  var span = Math.max(30, hi - lo);
+  for (j = 0; j < n; j++) {
+    var o;
+    if (mark2[j]) o = 255;
+    else { o = (gray[j] - lo) * 255 / span; o = o < 0 ? 0 : (o > 255 ? 255 : o); }
+    i = j * 4; d[i] = d[i + 1] = d[i + 2] = o;
   }
   ctx.putImageData(id, 0, 0);
   return c;
@@ -1480,31 +1555,38 @@ function ocrPlanSlices(img) {
   if (start < h) ranges.push({ y: start, h: h - start });
   return ranges;
 }
-/* 逐段识别单张截图（长截图自动切片），返回合并后的文本行 */
+/* 逐段识别单张图片：长截图自动切片；拍摄/扫描的纸质单据（如售后结算单照片）整页去线后按整块版面识别 */
 async function ocrReadImage(file, onStep, isAborted) {
   var loaded = await ocrLoadImage(file);
+  var worker = null, docMode = false;
   try {
     var img = loaded.img, w = img.naturalWidth, h = img.naturalHeight;
     if (!w || !h) throw new Error('图片尺寸异常');
-    var ranges = ocrPlanSlices(img);
+    docMode = ocrIsDocPhoto(w, h, file);
+    var ranges = docMode ? [{ y: 0, h: h }] : ocrPlanSlices(img);
     var scale = 1.5;
     if (w * scale > 1800) scale = 1800 / w;
     onStep && onStep({ msg: '正在加载识别引擎（首次约几秒）…', pct: 0.02 });
-    var worker = await ensureOcrWorker();
+    worker = await ensureOcrWorker();
+    if (docMode) { try { await worker.setParameters({ tessedit_pageseg_mode: '6' }); } catch (e) {} }
     var lines = [];
-    for (var i = 0; i < ranges.length; i++) {
-      if (isAborted && isAborted()) throw new Error('aborted');
-      var base = i / ranges.length;
-      var label = ranges.length > 1 ? '正在识别第 ' + (i + 1) + ' / ' + ranges.length + ' 段…' : '正在识别文字…';
-      onStep && onStep({ msg: label, pct: base });
-      var canvas = ocrSliceCanvas(img, ranges[i].y, ranges[i].h, scale);
-      var txt = await ocrRecognize(worker, canvas, function (m) {
-        if (m && m.status === 'recognizing text') onStep && onStep({ msg: label, pct: (i + (m.progress || 0)) / ranges.length });
-      });
-      String(txt || '').split(/\r?\n/).forEach(function (ln) {
-        var t = ln.replace(/\s+/g, ' ').trim();
-        if (t) lines.push(t);
-      });
+    try {
+      for (var i = 0; i < ranges.length; i++) {
+        if (isAborted && isAborted()) throw new Error('aborted');
+        var base = i / ranges.length;
+        var label = docMode ? '正在识别纸质单据（拍照件），约需半分钟…' : (ranges.length > 1 ? '正在识别第 ' + (i + 1) + ' / ' + ranges.length + ' 段…' : '正在识别文字…');
+        onStep && onStep({ msg: label, pct: base });
+        var canvas = docMode ? ocrDocCanvas(img) : ocrSliceCanvas(img, ranges[i].y, ranges[i].h, scale);
+        var txt = await ocrRecognize(worker, canvas, function (m) {
+          if (m && m.status === 'recognizing text') onStep && onStep({ msg: label, pct: (i + (m.progress || 0)) / ranges.length });
+        });
+        String(txt || '').split(/\r?\n/).forEach(function (ln) {
+          var t = ln.replace(/\s+/g, ' ').trim();
+          if (t) lines.push(t);
+        });
+      }
+    } finally {
+      if (docMode && worker) { try { await worker.setParameters({ tessedit_pageseg_mode: '3' }); } catch (e) {} }
     }
     return lines;
   } finally {
@@ -1713,16 +1795,178 @@ function ocrDetailToRecord(r, sf) {
     detail: sf ? sf.detail : '', note: note, warn: warn
   };
 }
-/* OCR 文本总入口：既支持「保养记录/维修记录」列表截图，也支持单条「记录详情」「结算单详情」截图（chunks 为每张图各自的识别行） */
+/* 「售后结算单」纸质照片 / 扫描件（比亚迪 DMS 结算单）：文字小、表格线多、识别噪点大，按关键词 + 邻近行取值 */
+function ocrParseAfterSale(lines) {
+  var ls = [], i, k;
+  for (i = 0; i < lines.length; i++) {
+    var ln = fixOcrText(String(lines[i] == null ? '' : lines[i])).replace(/\s+/g, ' ').trim();
+    if (ln) ls.push(ln);
+  }
+  var txt = ls.join('\n');
+  var out = { shop: '', code: '', date: '', vtype: '', totalKm: null, cost: null, discount: null, plate: '', nextKm: null, nextDate: '', detail: '', items: [], warn: [] };
+
+  // 门店（服务店）名称：抬头里的「XX汽车销售服务有限公司」
+  var sm = txt.match(/([\u4e00-\u9fa5]{2,24}(?:汽车销售服务|汽车销售|汽车维修服务|汽车服务|销售服务|汽贸)[\u4e00-\u9fa5]{0,8}有限(?:责任)?公司)/) || txt.match(/([\u4e00-\u9fa5]{2,16}(?:汽车|汽贸)[\u4e00-\u9fa5]{0,10}有限(?:责任)?公司)/);
+  if (sm) out.shop = sm[1].slice(0, 30);
+
+  // 结算单号
+  var cm = txt.match(/结算单[^\nA-Za-z0-9]{0,10}?(BYD[A-Za-z0-9]{10,24})/) || txt.match(/(BYD[A-Za-z0-9]{16,24})/);
+  if (cm) out.code = cm[1].toUpperCase();
+
+  // 日期：优先「送修时间」，其次打印日期 / 交车离店时间；排除购车日期与建议的下次保养日期
+  var dates = [], dre = /(20\d{2})\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})/g;
+  for (i = 0; i < ls.length; i++) {
+    var line = ls[i], m; dre.lastIndex = 0;
+    while ((m = dre.exec(line))) {
+      var mo = Number(m[2]), da = Number(m[3]);
+      if (mo < 1 || mo > 12 || da < 1 || da > 31) continue;
+      var dstr = m[1] + '-' + pad2(mo) + '-' + pad2(da);
+      var near = line.slice(Math.max(0, m.index - 16), m.index + m[0].length + 4);
+      var sc = 0;
+      if (/送修/.test(near)) sc += 6;
+      if (/打印/.test(near)) sc += 3;
+      if (/交车|离店/.test(near)) sc += 2;
+      if (/购车/.test(near)) sc -= 20;
+      if (/下次保养|预计|建议/.test(near)) sc -= 20;
+      if (i === 0) sc += 1;
+      dates.push({ d: dstr, sc: sc });
+    }
+  }
+  dates.sort(function (a, b) { return b.sc - a.sc || (a.d < b.d ? -1 : (a.d > b.d ? 1 : 0)); });
+  if (dates.length && dates[0].sc > 0) out.date = dates[0].d;
+
+  // 行驶总里程：找形如 23199.00 的数字，按同行 / 邻行关键词打分（合并单元格的行里常和「购车日期」同处一行）
+  var bestKm = -99, kmRe = /(?:^|[^\d])(\d{3,6})\s*[.。]\s*0{1,2}(?!\d)/g;
+  for (i = 0; i < ls.length; i++) {
+    var line2 = ls[i], prev2 = i > 0 ? ls[i - 1] : '', km; kmRe.lastIndex = 0;
+    while ((km = kmRe.exec(line2))) {
+      var kv = parseInt(km[1], 10);
+      if (!(kv >= 100 && kv <= 999999)) continue;
+      var win = prev2 + ' ' + line2;
+      var ks = 0;
+      if (/行驶总里[程申]|行驶总|总里程|总里/.test(win)) ks += 10;
+      if (/送修时间|交车|离店/.test(win)) ks += 4;
+      if (/购车/.test(line2)) ks += 5;
+      if (/下次保养|预计|建议/.test(win)) ks -= 20;
+      if (/优惠金额|工时费|材料费|附加费用|辅料|去零|单价|金额/.test(win)) ks -= 3;
+      if (kv < 500) ks -= 2;
+      if (ks > bestKm) { bestKm = ks; out.totalKm = kv; }
+    }
+  }
+  if (bestKm < 4) out.totalKm = null;
+
+  // 费用：合计金额 / 优惠金额（合计标签被识花时，在「费用统计」块里找形如「xx: 0.00」的独立行）
+  var f0 = -1, f1 = ls.length;
+  for (i = 0; i < ls.length; i++) {
+    if (f0 < 0 && /费用统计|工时费|材料费/.test(ls[i])) f0 = i;
+    if (f0 >= 0 && i > f0 && /总计人民币|大写|线上已支付/.test(ls[i])) { f1 = i; break; }
+  }
+  var feeLines = f0 >= 0 ? ls.slice(f0, f1 > f0 ? f1 : Math.min(ls.length, f0 + 8)) : [];
+  function feeVal(re) {
+    for (var q = 0; q < feeLines.length; q++) {
+      var mm = feeLines[q].match(re);
+      if (mm) { var v = parseFloat(mm[1].replace(/[\s,]/g, '')); if (isFinite(v)) return v; }
+    }
+    return null;
+  }
+  out.cost = feeVal(/合\s*计\s*金\s*额[^\d]{0,6}([\d,]+(?:\s*\.\s*\d{1,2})?)/);
+  if (out.cost === null) {
+    for (i = 0; i < feeLines.length; i++) {
+      var fs = feeLines[i];
+      if (/工时|材料|附加|辅料|去零|优惠|线上|备用|补助|合计/.test(fs)) continue;
+      var fm = fs.match(/^[^\d]{1,12}[:：]\s*([\d,]+(?:\s*\.\s*\d{1,2})?)\s*$/);
+      if (fm) { out.cost = parseFloat(fm[1].replace(/[\s,]/g, '')); break; }
+    }
+  }
+  if (out.cost === null) {
+    var big = txt.match(/总计人民币[^\n]{0,20}/);
+    if (big && /零元整|零元/.test(big[0])) out.cost = 0;
+  }
+  out.discount = feeVal(/优惠金额[^\d]{0,6}([\d,]+(?:\s*\.\s*\d{1,2})?)/);
+  if (out.cost === null) {
+    out.cost = feeVal(/线上已支付金额[^\d]{0,6}([\d,]+(?:\s*\.\s*\d{1,2})?)/);
+  }
+
+  // 维修类型（注意：「工单类型：维修」每张单都有，不能拿来判断）
+  var vm = txt.match(/维修类型[^\u4e00-\u9fa5A-Za-z]{0,6}([\u4e00-\u9fa5]{2,10})/);
+  if (vm) out.vtype = vm[1];
+  if (!out.vtype) {
+    var vf = txt.match(/(常规保养|首保|免费保养|一般维修|事故维修|钣金喷漆|常规检查|机电维修|钣喷维修)/);
+    if (vf) out.vtype = vf[1];
+  }
+  var isRepair = /维修|钣金|喷漆|保修|索赔/.test(out.vtype) && !/保养|检查|首保/.test(out.vtype);
+  out.items = isRepair ? [] : ocrMapItems(txt, out.vtype);
+
+  // 下次保养建议
+  var nm = txt.match(/下次保养里程[^\d]{0,6}([\d,]{4,7})/);
+  if (nm) { var nv = parseInt(nm[1].replace(/,/g, ''), 10); if (nv >= 500 && nv <= 999999) out.nextKm = nv; }
+  var nd = txt.match(/(?:预计)?下次保养(?:日|月)期[^\d]{0,6}(20\d{2})\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})/);
+  if (nd) out.nextDate = nd[1] + '-' + pad2(Number(nd[2])) + '-' + pad2(Number(nd[3]));
+
+  // 车牌（仅用于提示是否和当前车辆档案一致）
+  for (i = 0; i < ls.length; i++) {
+    if (!/车牌号?/.test(ls[i])) continue;
+    var pm = ls[i].match(/车牌号?[^\w\u4e00-\u9fa5]{0,8}([\u4e00-\u9fa5][A-Z][A-Z0-9]{5,6})(?![A-Z0-9])/);
+    if (pm) { out.plate = pm[1]; break; }
+  }
+  if (out.plate) {
+    var pa = out.plate.replace(/[^A-Za-z0-9\u4e00-\u9fa5]/g, '').toUpperCase();
+    var pb = String((S.profile && S.profile.plate) || '').replace(/[^A-Za-z0-9\u4e00-\u9fa5]/g, '').toUpperCase();
+    if (pb && pa !== pb) out.warn.push('识别到车牌 ' + out.plate + '，与当前车辆档案车牌 ' + S.profile.plate + ' 不同，请确认是否同一台车');
+  }
+
+  // 项目 / 材料名称（放进 preview 的明细里方便核对）
+  var det = [], seenD = {}, partRes = [/(车辆健诊服务)/, /(售后服务六件套)/, /(发动机油[^\s|,、]{0,24})/, /(机油滤清器[^\s|,、]{0,10})/, /(燃油清净剂[^\s|,、]{0,8})/, /(火花塞[^\s|,、]{0,12})/, /(空气滤[^\s|,、]{0,10})/, /(空调滤[^\s|,、]{0,10})/, /(制动液|刹车油)/, /(防冻液|冷却液)/, /(变速器油|齿轮油|EHS[^\s|,、]{0,8})/i];
+  for (i = 0; i < ls.length && det.length < 6; i++) {
+    if (/费用统计|维修建议|总计人民币/.test(ls[i]) && det.length) break;
+    for (k = 0; k < partRes.length; k++) {
+      var dm = ls[i].match(partRes[k]);
+      if (dm) {
+        var dn = dm[1].replace(/[._\-。，,]+$/, '').trim();
+        if (dn.length >= 2 && !seenD[dn] && det.length < 6) { seenD[dn] = 1; det.push(dn); }
+      }
+    }
+  }
+  out.detail = det.join('、');
+  return out;
+}
+/* 把售后结算单的解析结果整理成预览用的记录对象 */
+function ocrAfterSaleToRecord(pa) {
+  var vt = pa.vtype || '';
+  var isRepair = /维修|钣金|喷漆|保修|索赔/.test(vt) && !/保养|检查|首保/.test(vt);
+  var items = isRepair ? [] : (pa.items || []);
+  var cost = pa.cost;
+  var parts = ['售后结算单'];
+  if (pa.code) parts.push('单号 ' + pa.code);
+  if (vt) parts.push('类型：' + vt);
+  if (cost !== null) parts.push('合计 ¥' + cost + (pa.discount ? '（优惠 ¥' + pa.discount + '）' : ''));
+  if (pa.nextKm || pa.nextDate) parts.push('4S 建议下次保养 ' + [pa.nextKm ? pa.nextKm + ' km' : '', pa.nextDate].filter(Boolean).join(' / '));
+  parts.push('拍照识别，请核对');
+  var warn = [];
+  if (!pa.date) warn.push('未识别到送修 / 打印日期');
+  if (pa.totalKm === null) warn.push('未识别到行驶总里程');
+  if (!vt) warn.push('未识别到维修类型（已默认按保养处理，请核对）');
+  if (!pa.shop) warn.push('未识别到服务店名称');
+  if (cost === null) warn.push('未识别到合计金额，可手动填写');
+  if (pa.warn && pa.warn.length) warn = warn.concat(pa.warn);
+  return {
+    date: pa.date || '', type: isRepair ? 'repair' : 'maint', tag: vt || '', vtype: vt,
+    totalKm: pa.totalKm, hevKm: null, shop: pa.shop || '', cost: cost, items: items,
+    detail: pa.detail || '', note: parts.join(' ｜ '), warn: warn
+  };
+}
+/* OCR 文本总入口：既支持「保养记录/维修记录」列表截图，也支持单条「记录详情」「结算单详情」截图、纸质售后结算单照片（chunks 为每张图各自的识别行） */
 function ocrParseRecords(text, chunks) {
   var rawChunks = (chunks && chunks.length) ? chunks : [String(text || '').split(/\r?\n/)];
-  var listTexts = [], recFrags = [], settleFrags = [];
+  var listTexts = [], recFrags = [], settleFrags = [], afterSaleFrags = [];
   rawChunks.forEach(function (ls) {
     var lines = (ls || []).map(function (x) { return String(x || '').replace(/\s+/g, ' ').trim(); }).filter(Boolean);
     if (!lines.length) return;
     var t = lines.join('\n');
     if (/结算单详情/.test(t) || (/维修项目/.test(t) && /维修材料|总金额/.test(t) && /结算金额/.test(t))) {
       settleFrags.push(ocrParseSettle(lines));
+    } else if (/结算单号|服务店代码|工单类型|行驶总里程/.test(t) && /结算单|维修项目|维修材料/.test(t)) {
+      afterSaleFrags.push(ocrParseAfterSale(lines));
     } else if (/记录详情/.test(t) || (/开单时间/.test(t) && /进店里程/.test(t))) {
       recFrags.push(ocrParseRecordDetail(lines));
     } else {
@@ -1747,6 +1991,13 @@ function ocrParseRecords(text, chunks) {
   settleFrags.forEach(function (st) {
     if (!st._used) out.push(ocrDetailToRecord({ date: '', totalKm: null, cost: null, vtype: '', shop: '', tag: '' }, st));
   });
+  afterSaleFrags.forEach(function (pa) {
+    var rec = ocrAfterSaleToRecord(pa);
+    var k = rec.date ? rec.date + '|' + rec.type : '';
+    if (k && seen[k]) return;
+    if (k) seen[k] = 1;
+    out.push(rec);
+  });
   return out;
 }
 function ocrHevEstimate(total) {
@@ -1760,7 +2011,7 @@ function openOcrImport() {
 }
 function startOcrImportSheet(files) {
   var aborted = false;
-  var ov = openSheet(sheetHead('从截图识别保养记录', '离线识别，图片和文字都不会上传') + '<div id="ocr-body"></div>');
+  var ov = openSheet(sheetHead('从截图 / 售后单照片识别记录', '离线识别，图片和文字都不会上传') + '<div id="ocr-body"></div>');
   ov._onClose = function () { aborted = true; };
   var body = $('#ocr-body', ov);
   var lastProgMsg = '';
@@ -1771,7 +2022,7 @@ function startOcrImportSheet(files) {
       body.innerHTML = '<div class="ocr-progress" id="ocr-prog">' +
         '<div class="ocr-pmsg" id="ocr-msg">' + esc(msg || '') + '</div>' +
         '<div class="ocr-pbar"><i id="ocr-bar" style="width:' + w + '%"></i></div>' +
-        '<div class="hint">识别在本机离线进行，请保持屏幕常亮、先不要关闭此窗口。长截图会自动分段识别，需要稍等一会儿。</div>' +
+        '<div class="hint">识别在本机离线进行，请保持屏幕常亮、先不要关闭此窗口。长截图会自动分段识别；拍摄的纸质售后结算单整页识别约需半分钟。</div>' +
       '</div>';
       lastProgMsg = msg || '';
       return;
@@ -1804,7 +2055,7 @@ function startOcrImportSheet(files) {
       showProgress('正在整理识别结果…', 0.98);
       var parsed = ocrParseRecords(lines.join('\n'), chunks);
       if (!parsed.length) {
-        showError('没有识别出保养记录', '请确认截图是比亚迪 App「服务档案 → 保养记录 / 维修记录」的列表页（能看到日期、“第N次保养/维修”、门店和“总里程 xxxx km”），或单条记录的「记录详情」/「结算单详情」截图；长截图也可以。');
+        showError('没有识别出保养记录', '请确认图片是比亚迪 App「服务档案 → 保养记录 / 维修记录」的列表页（能看到日期、“第N次保养/维修”、门店和“总里程 xxxx km”）、单条记录的「记录详情」/「结算单详情」截图，或整页拍全的纸质「售后结算单」照片（含结算单号、送修时间、行驶总里程即可）；长截图也可以。');
         return;
       }
       showOcrPreview(parsed);
@@ -1827,7 +2078,7 @@ function startOcrImportSheet(files) {
         var on = r.items.indexOf(ru.id) >= 0;
         return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-chip="' + ru.id + '">' + esc(ru.name) + '</button>';
       }).join('');
-      var warnTxt = (r.warn && r.warn.length) ? '<div class="hint" style="color:#b45309;margin:0 0 8px">识别提示：' + esc(r.warn.join('；')) + '，请手动补全</div>' : '';
+      var warnTxt = (r.warn && r.warn.length) ? '<div class="hint" style="color:#b45309;margin:0 0 8px">识别提示：' + esc(r.warn.join('；')) + (r.warn.some(function (w) { return /^未识别/.test(w); }) ? '，请手动补全' : '') + '</div>' : '';
       return '<div class="ocr-item' + (r.dup ? ' dup' : '') + '" data-i="' + i + '">' +
         '<div class="ocr-item-hd">' +
           '<label class="ocr-chk"><input type="checkbox" data-f="checked"' + (r.checked ? ' checked' : '') + '>导入</label>' +
