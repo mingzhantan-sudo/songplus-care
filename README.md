@@ -1,4 +1,4 @@
-# 养车记 · 比亚迪混动保养提醒
+# 迪克养车 · 比亚迪混动保养提醒
 
 **一款给比亚迪混动车主的手机养车本：记保养、记维修、按官方手册周期算下次该保养什么。** 默认车型为 2021 款宋PLUS DM-i，并内置 **39 个比亚迪 DM / 方程豹混动车型**的官方手册周期预设（王朝网、海洋网第四代 DM-i / DM-p、第五代 DM 与方程豹 DMO）。数据只保存在手机本地，不联网、不上传；Android 版是 WebView 壳 + 内置网页（离线可用），也可以直接用浏览器打开网页版。
 
@@ -37,7 +37,7 @@
 
 ## 安装（Android）
 
-1. 下载 [`release/songplus-care-v1.15.apk`](release/songplus-care-v1.15.apk)（或到 Releases 页面下载最新版）。
+1. 下载 [`release/songplus-care-v1.16.apk`](release/songplus-care-v1.16.apk)（或到 Releases 页面下载最新版）。
 2. 传到手机后点击安装，按提示允许「安装未知来源应用」。
 3. 要求 Android 7.0（API 24）及以上；首次打开先在引导页选车型（默认 2021 款宋PLUS DM-i），再填写提车日期、当前里程和 HEV 里程。
 

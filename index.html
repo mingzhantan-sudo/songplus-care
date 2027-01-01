@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>养车记 · 比亚迪混动保养提醒</title>
+<title>迪克养车 · 比亚迪混动保养提醒</title>
 <meta name="theme-color" content="#0c3640">
 <meta name="color-scheme" content="light">
 <meta name="format-detection" content="telephone=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="养车记">
+<meta name="apple-mobile-web-app-title" content="迪克养车">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -355,7 +355,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0
 'use strict';
 
 /* ======================================================================
- *  养车记 · 单页本地应用（宋PLUS DM-i 等多款比亚迪混动车型）
+ *  迪克养车 · 单页本地应用（宋PLUS DM-i 等多款比亚迪混动车型）
  *  数据：localStorage（结构化数据） + IndexedDB（截图附件）
  * ====================================================================== */
 
@@ -1243,12 +1243,12 @@ function viewSettings() {
 
   '<div class="sec"><h2>关于</h2></div>' +
   '<div class="card set-card">' +
-    '<div class="bk-note">养车记是给比亚迪混动车主自用的本地养车工具：记录每次保养和维修，并按时间、总里程、HEV 里程（先到为准）提醒下次该做哪些保养项目。默认车型为 <b>2021 款宋PLUS DM-i</b>，周期依据该车型随车《保养服务手册》中的「保养周期表」；同时内置了 ' + MODEL_LIST.filter(function (m) { return m.brand !== '通用模板'; }).length + ' 个比亚迪 DM / 方程豹混动车型的周期预设，数据整理自比亚迪官网用户手册的「保养周期表」，仅作提醒参考，请以随车手册、比亚迪官方 App 和 4S 店建议为准。</div>' +
+    '<div class="bk-note">迪克养车是给比亚迪混动车主自用的本地养车工具：记录每次保养和维修，并按时间、总里程、HEV 里程（先到为准）提醒下次该做哪些保养项目。默认车型为 <b>2021 款宋PLUS DM-i</b>，周期依据该车型随车《保养服务手册》中的「保养周期表」；同时内置了 ' + MODEL_LIST.filter(function (m) { return m.brand !== '通用模板'; }).length + ' 个比亚迪 DM / 方程豹混动车型的周期预设，数据整理自比亚迪官网用户手册的「保养周期表」，仅作提醒参考，请以随车手册、比亚迪官方 App 和 4S 店建议为准。</div>' +
     '<div class="bk-note" style="margin-top:8px"><b>仅适配比亚迪混动车型</b>（第四代 DM-i / DM-p、第五代 DM、方程豹 DMO），纯电车型不适用；不同年款存在差异，未收录的车型请选择「通用模板」后逐项核对。本工具为车主自制，与比亚迪官方无关。所有记录和截图只保存在本机，不联网、不上传，欢迎车友群内自行分享。</div>' +
     '<div class="bk-note" style="margin-top:8px">记录页的「截图 / 售后单照片识别导入」使用内置离线 OCR（Tesseract，中文+英文语言包），支持比亚迪 App 精诚养护档案截图（列表长图 / 记录详情 / 结算单详情）和手机拍摄或扫描的纸质「售后结算单」照片；识别结果会先列出来供你核对修改，再写入记录。</div>' +
     '<div class="bk-note" style="margin-top:8px">支持多辆车：右上角车辆按钮（设置 / 计划 / 记录页也有入口）可添加、切换、编辑、删除车辆；每辆车各自保存车型、周期、里程与记录，备份按当前车导出，导入时可选「作为新车」或「覆盖当前车」。计划页的「其他项目」可改名当作自定义保养项（如轮胎换位、汽油清净剂）。</div>' +
     '<div class="bk-note" style="margin-top:8px">在设置等页面按系统返回键（或从屏幕边缘右划）会先回到首页，再返回一次即彻底退出应用，不保留后台运行。</div>' +
-    '<div class="bk-last">养车记 v1.15 · 本地离线运行</div>' +
+    '<div class="bk-last">迪克养车 v1.16 · 本地离线运行</div>' +
   '</div>';
 }
 
@@ -1264,7 +1264,7 @@ function renderTopbar() {
     var od = due.filter(function (d) { return d.status === 'overdue'; }).length;
     var sd = due.filter(function (d) { return d.status === 'soon'; }).length;
     var word = od ? '有 ' + od + ' 项保养已到期' : (sd ? '有 ' + sd + ' 项保养快到期' : '车况状态良好');
-    html = '<div class="tb-left"><div class="tb-eyebrow">养车记 · ' + esc(S.profile.plate || carShort(S)) + (carIds.length > 1 ? ' · 第 ' + (carIds.indexOf(curCarId) + 1) + '/' + carIds.length + ' 辆' : '') + '</div><div class="tb-title">' + greet() + '，' + word + '</div></div>' + swBtn;
+    html = '<div class="tb-left"><div class="tb-eyebrow">迪克养车 · ' + esc(S.profile.plate || carShort(S)) + (carIds.length > 1 ? ' · 第 ' + (carIds.indexOf(curCarId) + 1) + '/' + carIds.length + ' 辆' : '') + '</div><div class="tb-title">' + greet() + '，' + word + '</div></div>' + swBtn;
   } else if (route === 'records') {
     var st = stats();
     html = '<div class="tb-left"><div class="tb-eyebrow">保养 ' + st.maintN + ' 次 · 维修 ' + st.repairN + ' 次 · 累计 ¥' + fmtMoney(st.totalCost) + '</div><div class="tb-title">保养与维修记录</div></div>' + swBtn;
@@ -1465,7 +1465,7 @@ function openAddCarOptions(m) {
   var ov = openSheet(sheetHead('添加「' + esc(m.name) + '」', '周期预设：' + m.gen + ' · ' + m.src) +
     '<button type="button" class="btn btn-primary" id="ao-new">新建这辆车（填提车日期和里程）</button>' +
     '<button type="button" class="btn btn-secondary" id="ao-import" style="margin-top:10px">从备份文件导入这辆车</button>' +
-    '<div class="hint" style="margin-top:10px">备份文件是之前在养车记「导出备份」得到的 JSON（含记录，可选含截图）。导入会新建一辆车，不影响现有车辆数据。</div>');
+    '<div class="hint" style="margin-top:10px">备份文件是之前在迪克养车「导出备份」得到的 JSON（含记录，可选含截图）。导入会新建一辆车，不影响现有车辆数据。</div>');
   $('#ao-new', ov).addEventListener('click', function () { closeSheet(ov); openAddCarWizard(m.id); });
   $('#ao-import', ov).addEventListener('click', function () { closeSheet(ov); addCarPendingModel = m.id; document.getElementById('importFile').click(); });
 }
@@ -1629,7 +1629,7 @@ function openCarSheet() {
 function openOnboarding() {
   var initModel = S.profile.modelId || DEFAULT_MODEL_ID;
   var im = modelById(initModel) || modelById(DEFAULT_MODEL_ID);
-  var ov = openSheet(sheetHead('欢迎使用养车记', '比亚迪混动车型 · 数据只存本机', true) +
+  var ov = openSheet(sheetHead('欢迎使用迪克养车', '比亚迪混动车型 · 数据只存本机', true) +
     '<div class="ob-intro">记保养、记维修、算下次该保养什么：先选好你的车（内置 ' + MODEL_LIST.filter(function (m) { return m.brand !== '通用模板'; }).length + ' 个比亚迪 DM / 方程豹混动车型的官方手册周期预设，默认 2021 款宋PLUS DM-i），再填提车日期和当前里程，就会按该车型手册「保养周期表」算好首保和每次常规保养的倒计时；之后每次保养照着清单记一笔就行。家里有多台车也没问题：用右上角的车辆按钮可以随时添加和切换。所有数据只保存在这台手机，不联网、不上传。</div>' +
     '<form id="obForm" autocomplete="off">' +
       '<div class="m-cur" id="ob-cur"><div><b id="ob-model-name">' + esc(im.name) + '</b><span>' + esc(im.gen) + ' · ' + esc(im.src) + '</span></div><button type="button" class="btn-mini" id="ob-pick">选车型</button></div>' +
@@ -2917,7 +2917,7 @@ async function exportBackup() {
       return { current: id === curCarId, model: st.profile.model || '', modelId: st.profile.modelId || '', plate: st.profile.plate || '', purchaseDate: st.profile.purchaseDate || '', totalKm: st.profile.totalKm || 0, hevKm: st.profile.hevKm || 0, recordCount: (st.records || []).length };
     }).filter(Boolean);
     var payload = { app: 'songplus-care', v: 1, exportedAt: new Date().toISOString(), current: curCarId, state: S, garage: garage, attachments: atts };
-    var fname = '养车记备份_' + (S.profile.plate || carShort(S)) + '_' + todayStr() + '.json';
+    var fname = '迪克养车备份_' + (S.profile.plate || carShort(S)) + '_' + todayStr() + '.json';
     downloadBlob(new Blob([JSON.stringify(payload)], { type: 'application/json' }), fname);
     S.settings.lastBackupAt = todayStr();
     save(); render();
@@ -2930,7 +2930,7 @@ async function exportBackup() {
 
 /* 导入入口：选择「作为新车」还是「覆盖当前车辆」 */
 function openImportPickSheet() {
-  var ov = openSheet(sheetHead('导入备份', '备份文件来自养车记「导出备份」') +
+  var ov = openSheet(sheetHead('导入备份', '备份文件来自迪克养车「导出备份」') +
     '<div class="m-src" style="margin-bottom:12px">当前车库有 ' + carIds.length + ' 辆车（' + esc(carIds.map(function (id) { return carTitle(id); }).join('、')) + '）。</div>' +
     '<button type="button" class="btn btn-primary" id="ip-add">作为新车添加到车库</button>' +
     '<div class="hint" style="margin-top:7px">保留现有全部车辆，把备份还原成新的一辆车并切换过去（换手机后把每辆车的备份逐一导入）。</div>' +
@@ -3059,7 +3059,7 @@ function exportICS() {
   var due = dueList();
   var d = new Date();
   var stamp = d.getUTCFullYear() + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate()) + 'T' + pad2(d.getUTCHours()) + pad2(d.getUTCMinutes()) + pad2(d.getUTCSeconds()) + 'Z';
-  var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SongPlusCare//CN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:养车记保养提醒'];
+  var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SongPlusCare//CN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:迪克养车保养提醒'];
   due.forEach(function (x) {
     var start = x.dueDate.replace(/-/g, '');
     var end = addDays(x.dueDate, 1).replace(/-/g, '');
@@ -3079,7 +3079,7 @@ function exportICS() {
     L.push('END:VEVENT');
   });
   L.push('END:VCALENDAR');
-  downloadBlob(new Blob([L.join('\r\n')], { type: 'text/calendar;charset=utf-8' }), '养车记保养提醒.ics');
+  downloadBlob(new Blob([L.join('\r\n')], { type: 'text/calendar;charset=utf-8' }), '迪克养车保养提醒.ics');
   toast('已生成 ' + due.length + ' 个日历事件');
 }
 
