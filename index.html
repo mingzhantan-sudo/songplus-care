@@ -961,7 +961,7 @@ function viewSettings() {
     '<div class="bk-note" style="margin-top:8px"><b>仅适配 2021 款宋PLUS DM-i</b>，其他年款或其他车型不保证适用，请自行核对并修改周期规则。本工具为车主自制，与比亚迪官方无关。所有记录和截图只保存在本机，不联网、不上传，欢迎车友群内自行分享。</div>' +
     '<div class="bk-note" style="margin-top:8px">记录页的「截图 / 售后单照片识别导入」使用内置离线 OCR（Tesseract，中文+英文语言包），支持比亚迪 App 精诚养护档案截图（列表长图 / 记录详情 / 结算单详情）和手机拍摄或扫描的纸质「售后结算单」照片；识别结果会先列出来供你核对修改，再写入记录。</div>' +
     '<div class="bk-note" style="margin-top:8px">在设置等页面按系统返回键（或从屏幕边缘右划）会先回到首页，再返回一次即彻底退出应用，不保留后台运行。</div>' +
-    '<div class="bk-last">宋PLUS 养车记 v1.8 · 本地离线运行</div>' +
+    '<div class="bk-last">宋PLUS 养车记 v1.9 · 本地离线运行</div>' +
   '</div>';
 }
 
@@ -1891,14 +1891,14 @@ function ocrParseAfterSale(lines) {
   var vm = txt.match(/维修类型[^\u4e00-\u9fa5A-Za-z]{0,6}([\u4e00-\u9fa5]{2,10})/);
   if (vm) out.vtype = vm[1];
   if (!out.vtype) {
-    var vf = txt.match(/(常规保养|首保|免费保养|一般维修|事故维修|钣金喷漆|常规检查|机电维修|钣喷维修)/);
-    if (vf) out.vtype = vf[1];
+    var vf = txt.match(/(常规保养|首保|免费保养|商城保养|基础保养|一般维修|事故维修|钣金喷漆|常规检查|机电维修|钣喷维修)/);
+    if (vf) out.vtype = vf[1].replace(/^商城保养$/, '常规保养');
   }
   var isRepair = /维修|钣金|喷漆|保修|索赔/.test(out.vtype) && !/保养|检查|首保/.test(out.vtype);
   out.items = isRepair ? [] : ocrMapItems(txt, out.vtype);
 
   // 下次保养建议
-  var nm = txt.match(/下次保养里程[^\d]{0,6}([\d,]{4,7})/);
+  var nm = txt.match(/下次保养[^\d]{0,8}([\d,]{4,7})(?![\d\-/])/);
   if (nm) { var nv = parseInt(nm[1].replace(/,/g, ''), 10); if (nv >= 500 && nv <= 999999) out.nextKm = nv; }
   var nd = txt.match(/(?:预计)?下次保养(?:日|月)期[^\d]{0,6}(20\d{2})\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})/);
   if (nd) out.nextDate = nd[1] + '-' + pad2(Number(nd[2])) + '-' + pad2(Number(nd[3]));
@@ -1965,7 +1965,9 @@ function ocrParseRecords(text, chunks) {
     var t = lines.join('\n');
     if (/结算单详情/.test(t) || (/维修项目/.test(t) && /维修材料|总金额/.test(t) && /结算金额/.test(t))) {
       settleFrags.push(ocrParseSettle(lines));
-    } else if (/结算单号|服务店代码|工单类型|行驶总里程/.test(t) && /结算单|维修项目|维修材料/.test(t)) {
+    } else if (!/记录详情/.test(t) && !(/开单时间/.test(t) && /进店里程/.test(t)) &&
+               ((/结算单号|服务店代码|工单类型|行驶总里程|服务店盖章/.test(t) && /结算单|维修项目|维修材料/.test(t)) ||
+                (/维修项目/.test(t) && /维修材料|材料名称|材料编码/.test(t) && /结算单|费用统计|合计金额|总计人民币|工时费|优惠金额|打印日期|服务顾问|服务店|下次保养|维修建议/.test(t)))) {
       afterSaleFrags.push(ocrParseAfterSale(lines));
     } else if (/记录详情/.test(t) || (/开单时间/.test(t) && /进店里程/.test(t))) {
       recFrags.push(ocrParseRecordDetail(lines));
